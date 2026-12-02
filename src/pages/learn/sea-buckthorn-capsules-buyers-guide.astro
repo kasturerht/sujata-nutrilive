@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     question: 'What is the price of sea buckthorn capsules in India?',
-    answer: `Sujata Himalayan sea buckthorn capsules cost ${formatINR(sbPrice)} for ${capsules} capsules, which lasts ${days} days at 2 capsules a day: about ${money(perDay)} per day. Shipping is free and cash on delivery is available; UPI payment takes 10% off.`
+    answer: `Sujata sea buckthorn capsules cost ${formatINR(sbPrice)} for ${capsules} capsules, which lasts ${days} days at 2 capsules a day: about ${money(perDay)} per day. Shipping is free and cash on delivery is available; UPI payment takes 10% off.`
   },
   {
     question: 'Are sea buckthorn capsules better than sea buckthorn juice?',
@@ -110,7 +110,7 @@ const formats = [
       <div class="mt-6 rounded-2xl border-2 border-emerald-500/50 bg-[#02231A]/95 p-5">
         <p class="text-[10px] font-black uppercase tracking-wider text-amber-300 mb-2">Quick answer</p>
         <p class="text-sm sm:text-base text-gray-100 leading-relaxed">
-          Sea buckthorn capsules hold an extract of the Himalayan sea buckthorn berry and seed (<em>Hippophae rhamnoides</em>), a source of Omega-7 plus Omega 3, 6 and 9.
+          Sea buckthorn capsules hold an extract of the sea buckthorn plant (<em>Hippophae rhamnoides</em>). Ours list omega 3, 6 and 9 fatty acids and vitamin C per capsule on the label.
           The usual serving is <strong class="text-white">1 capsule twice a day after meals</strong>. Sujata's {capsules}-capsule bottle costs <strong class="text-emerald-300">{formatINR(sbPrice)}</strong>,
           about <strong class="text-emerald-300">{money(perDay)} a day</strong>.
         </p>
@@ -129,6 +129,7 @@ const formats = [
           <li><strong>Omega-7 (palmitoleic acid).</strong> Sea buckthorn fruit oil is one of the few plant sources with a meaningful amount of this fatty acid; most plant oils contain almost none.</li>
           <li><strong>Omega 3, 6 and 9.</strong> The seed oil adds alpha-linolenic acid (Omega-3), linoleic acid (Omega-6) and oleic acid (Omega-9).</li>
           <li><strong>Natural antioxidants.</strong> The berries contain carotenoids, vitamin E and flavonoids. They are also rich in vitamin C, though an oil-based extract keeps less of it than the fresh juice.</li>
+          <li><strong>What our label says.</strong> Each Sujata capsule holds 500 mg sea buckthorn extract powder. Per capsule the label lists omega-3 70.1 mg, omega-6 137 mg, omega-9 96.3 mg and vitamin C 4.5 mg. It does not list an omega-7 figure, so we do not quote one.</li>
         </ul>
         <p class="leading-relaxed">Each Sujata capsule contains <strong>500 mg of sea buckthorn fruit and seed extract</strong> in a vegetarian shell. It is a food supplement: it adds these nutrients to your diet and is not intended to diagnose, treat or cure any condition.</p>
       </section>
@@ -136,8 +137,8 @@ const formats = [
       <LearnBuyCard
         handle="sujata-sea-buckthorn-capsules"
         placement="sb-capsule-guide-top"
-        badge="Himalayan sea buckthorn · 60 veg caps"
-        heading="Sujata Himalayan Sea Buckthorn Capsules"
+        badge="sea buckthorn · 60 veg caps"
+        heading="Sujata Sea Buckthorn Capsules"
         pitch="500 mg fruit and seed extract per capsule, vegetarian shell, no added sugar. One capsule twice a day after meals."
         points={[`${capsules} capsules = ${days}-day supply`, 'Free shipping and cash on delivery', '10% off with UPI']}
       />
@@ -167,7 +168,7 @@ const formats = [
         <p class="leading-relaxed">Many brands sell sea buckthorn capsules in India. Use these checks on any of them, including ours.</p>
         <ol class="list-decimal pl-5 space-y-3 leading-relaxed">
           <li><strong>Extract amount per capsule.</strong> The label should state the milligrams of sea buckthorn per capsule (ours: 500 mg). Vague wording like "proprietary blend" hides the dose.</li>
-          <li><strong>Fruit and seed, not just one.</strong> Fruit oil carries most of the Omega-7; seed oil carries most of the Omega 3 and 6. A fruit-and-seed extract gives you both.</li>
+          <li><strong>Extract powder or oil.</strong> The label should say which form is inside. Ours is extract powder in a veg capsule, not an oil softgel.</li>
           <li><strong>Vegetarian shell.</strong> Many capsules use gelatin. If you are vegetarian, look for HPMC or pullulan on the label.</li>
           <li><strong>No added sugar or fillers you do not need.</strong> Read the full ingredient list, not just the front label.</li>
           <li><strong>FSSAI licence number on the pack.</strong> Every legally sold supplement in India must show one (ours: #{BRAND_CONFIG.fssaiNumber}).</li>

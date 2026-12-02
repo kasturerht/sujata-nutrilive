@@ -1,0 +1,105 @@
+---
+// Sea buckthorn product page: everything here is copied from the bottle label (SEA_BUCKTHORN_LABEL) or
+// from store policy. No origin, extraction-method, omega-7 or health-benefit claims (owner decision 02-12-2026).
+// Anchors #label-facts, #how-to-take and #who-should-not are linked from the guides.
+import { SEA_BUCKTHORN_LABEL as L } from '../config/lab-reports.mjs';
+import { formatINR } from '../lib/catalog';
+
+interface Props { price: number; perDay: string }
+const { price, perDay } = Astro.props;
+
+const facts: Array<[string, string]> = [
+  ['Form', L.form],
+  ['Per capsule', L.perCapsule],
+  ['Pack', `${L.count} vegetarian capsules`],
+  ['Serving size', `${L.servingSize} (${L.servingsPerContainer} servings per bottle)`],
+  ['Suggested use', L.dose],
+  ['Best before', L.bestBefore],
+  ['MRP', `₹${L.mrp} (inclusive of all taxes). Our price: ${formatINR(price)}`],
+  ['Manufactured by', `${L.manufacturer} (Manufacturer FSSAI Lic. ${L.manufacturerFssai})`],
+  ['Marketed by', `${L.marketer} (FSSAI Central License ${L.brandFssai})`],
+];
+---
+<section id="label-facts" class="w-full py-16 md:py-24 border-t border-black/[0.05] bg-[#FAF9F6] scroll-mt-24">
+  <div class="max-w-[70rem] mx-auto px-5 lg:px-12 space-y-12">
+
+    <header class="max-w-2xl">
+      <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-700">From the bottle label</span>
+      <h2 class="text-3xl sm:text-4xl font-black text-[#111827] font-['Playfair_Display'] mt-1">What's in each capsule</h2>
+      <p class="text-sm text-gray-600 mt-2">These are the facts printed on the bottle. About {perDay.replace('/day', ' a day')} at the label dose.</p>
+    </header>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl border border-black/[0.06] overflow-hidden">
+        <table class="w-full text-left text-sm">
+          <caption class="sr-only">Sujata Sea Buckthorn Capsules label facts</caption>
+          <tbody class="divide-y divide-gray-100">
+            {facts.map(([k, v]) => (
+              <tr><th scope="row" class="py-3 px-4 w-[34%] font-bold text-gray-900 align-top">{k}</th><td class="py-3 px-4 text-gray-700">{v}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-black/[0.06] overflow-hidden">
+        <table class="w-full text-left text-sm">
+          <caption class="text-left px-4 pt-4 pb-2 font-bold text-gray-900">Nutritional information (label)</caption>
+          <thead><tr class="text-[11px] uppercase tracking-wider text-gray-400 border-b border-gray-100"><th class="py-2 px-4">Nutrient</th><th class="py-2 px-4">Per capsule (0.5 g)</th><th class="py-2 px-4">Per 100 g</th></tr></thead>
+          <tbody class="divide-y divide-gray-100">
+            {L.nutrition.map(([n, a, b]) => (
+              <tr><td class="py-2 px-4 text-gray-900">{n}</td><td class="py-2 px-4 text-gray-700">{a}</td><td class="py-2 px-4 text-gray-500">{b}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div id="how-to-take" class="bg-white rounded-2xl border border-black/[0.06] p-6 scroll-mt-24">
+        <h3 class="text-xl font-black text-[#111827] font-['Playfair_Display']">How to take</h3>
+        <ul class="mt-3 space-y-2 text-sm text-gray-700 list-disc pl-5">
+          <li>{L.dose.charAt(0).toUpperCase() + L.dose.slice(1)}.</li>
+          <li>Serving size is {L.servingSize}, so one bottle of {L.count} lasts {L.servingsPerContainer} days.</li>
+          <li>Do not take more than the label dose. Store in a cool, dry place with the lid closed.</li>
+        </ul>
+      </div>
+
+      <div id="who-should-not" class="bg-white rounded-2xl border border-black/[0.06] p-6 scroll-mt-24">
+        <h3 class="text-xl font-black text-[#111827] font-['Playfair_Display']">Ask your doctor first if you</h3>
+        <ul class="mt-3 space-y-2 text-sm text-gray-700 list-disc pl-5">
+          <li>are pregnant or breastfeeding;</li>
+          <li>take blood-thinning medicines, or have surgery coming up;</li>
+          <li>have a medical condition or take any regular medicine;</li>
+          <li>have ever reacted to sea buckthorn.</li>
+        </ul>
+        <p class="mt-3 text-xs text-gray-500">Keep out of reach of children. This is a food supplement, not a medicine, and is not intended to diagnose, treat, cure or prevent any disease.</p>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-black/[0.06] p-6">
+      <h3 class="text-xl font-black text-[#111827] font-['Playfair_Display']">How to compare sea buckthorn capsules</h3>
+      <p class="mt-2 text-sm text-gray-600">Read these five lines on any brand's label before you buy:</p>
+      <ol class="mt-3 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-gray-700 list-decimal pl-5">
+        <li><strong>Form:</strong> extract powder capsule or oil softgel. Ours is an extract capsule.</li>
+        <li><strong>Amount per capsule:</strong> ours is 500 mg extract.</li>
+        <li><strong>Capsules per day</strong> on the label: ours is 2.</li>
+        <li><strong>Price per day:</strong> pack price ÷ days it lasts. Ours is about {perDay.replace('/day', ' a day')}.</li>
+        <li><strong>FSSAI number</strong> printed on the pack, and who manufactures it.</li>
+      </ol>
+      <p class="mt-4 text-sm text-gray-600">Want a longer comparison? Read our <a href="/learn/sea-buckthorn-capsules-buyers-guide" class="text-emerald-700 underline underline-offset-2">guide to choosing the best sea buckthorn capsules in India</a>.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div lang="hi" class="bg-white rounded-2xl border border-black/[0.06] p-6">
+        <h3 class="text-xl font-black text-[#111827]">सी बकथॉर्न कैप्सूल: लेबल की जानकारी</h3>
+        <p class="mt-2 text-sm text-gray-700 leading-relaxed">हर वेज कैप्सूल (0.5 ग्राम) में 500 मि.ग्रा. सी बकथॉर्न एक्सट्रैक्ट है। लेबल के अनुसार दिन में दो बार 1 कैप्सूल, भोजन के बाद पानी के साथ लें, या चिकित्सक के निर्देशानुसार। 60 कैप्सूल की बोतल 30 दिन चलती है। कीमत {formatINR(price)}, कैश ऑन डिलीवरी उपलब्ध।</p>
+        <p class="mt-3 text-sm"><a href="/learn/sea-buckthorn-in-hindi" class="text-emerald-700 underline underline-offset-2">सी बकथॉर्न के बारे में हिंदी में पूरी जानकारी पढ़ें</a></p>
+      </div>
+      <div lang="mr" class="bg-white rounded-2xl border border-black/[0.06] p-6">
+        <h3 class="text-xl font-black text-[#111827]">सी बकथॉर्न कॅप्सूल: लेबलवरील माहिती</h3>
+        <p class="mt-2 text-sm text-gray-700 leading-relaxed">प्रत्येक व्हेज कॅप्सूलमध्ये (0.5 ग्रॅम) 500 मि.ग्रॅ. सी बकथॉर्न अर्क असतो. लेबलनुसार दिवसातून दोन वेळा 1 कॅप्सूल, जेवणानंतर पाण्यासोबत घ्या, किंवा डॉक्टरांनी सांगितल्याप्रमाणे. 60 कॅप्सूलची बाटली 30 दिवस पुरते. किंमत {formatINR(price)}, कॅश ऑन डिलिव्हरी उपलब्ध.</p>
+      </div>
+    </div>
+
+  </div>
+</section>

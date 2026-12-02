@@ -5,6 +5,22 @@
 import type { APIRoute } from 'astro';
 import { BRAND_CONFIG } from '../config/brand';
 import { resolveDynamicProductEntity } from '../lib/product-entity-resolver';
+import { SEA_BUCKTHORN_LABEL } from '../config/lab-reports.mjs';
+
+const SB = SEA_BUCKTHORN_LABEL;
+const FEED_OVERRIDES: Record<string, { title: string; description: string; highlights: string[] }> = {
+  'sujata-sea-buckthorn-capsules': {
+    title: 'Sujata Sea Buckthorn Capsules – 500mg Extract, 60 Veg Capsules',
+    description: `Sujata Sea Buckthorn Capsules: 60 vegetarian capsules. ${SB.perCapsule}. Suggested use (label): ${SB.dose}. Serving size ${SB.servingSize}, ${SB.servingsPerContainer} servings per bottle. Per capsule (label): energy 4.3 kcal, total fat 0.47 g, omega-3 fatty acid 0.0701 g, omega-6 fatty acid 0.137 g, omega-9 fatty acid 0.0963 g, vitamin C 4.5 mg, vitamin E 0.35 mg, vitamin A 3.55 mcg, sugar 0 g. Best before ${SB.bestBefore}. Manufactured by ${SB.manufacturer} (Manufacturer FSSAI Lic. ${SB.manufacturerFssai}). Marketed by Sujata Nutrilive Agrotech, Nashik (FSSAI Central License ${SB.brandFssai}). Free delivery and cash on delivery across India.`,
+    highlights: [
+      '500 mg sea buckthorn extract per 0.5 g capsule',
+      '60 vegetarian capsules: 30 days at 1 capsule twice a day',
+      'Extract powder capsule, not an oil softgel',
+      '0 g sugar per capsule (label)',
+      `FSSAI Central License ${SB.brandFssai}`,
+    ],
+  },
+};
 import { scrubClaims } from '../lib/claims-guard';
 
 export const prerender = false;
@@ -157,6 +173,10 @@ export const GET: APIRoute = async () => {
       ? scrubbedDesc
       : `${compliantTitle} by Sujata Nutrilive, made in India. Free shipping and cash on delivery across India.`;
 
+    // Label-fact overrides (bottle label, 02-12-2026). Shopify's title + variant title doubled "(60 Capsules)"
+    // and its description carried claims, so these items are written from the label instead.
+    const override = FEED_OVERRIDES[p.handle];
+
     for (const vEdge of variantEdges) {
       const variant = vEdge.node;
       if (!variant) continue;
@@ -173,7 +193,8 @@ export const GET: APIRoute = async () => {
 
       // Variant title formatting (if not default title)
       const isDefaultTitle = !variant.title || variant.title.toLowerCase() === 'default title';
-      const itemTitle = isDefaultTitle ? compliantTitle : `${compliantTitle} (${variant.title})`;
+      const itemTitle = override?.title || (isDefaultTitle ? compliantTitle : `${compliantTitle} (${variant.title})`);
+      const itemDesc = override?.description || compliantDesc;
 
       const isAvailable = variant.availableForSale ?? p.availableForSale;
       const entity = resolveDynamicProductEntity(p, variant);
@@ -183,7 +204,7 @@ export const GET: APIRoute = async () => {
       <g:id>${escapeXml(variantId)}</g:id>
       <g:item_group_id>${escapeXml(p.handle)}</g:item_group_id>
       <g:title>${escapeXml(itemTitle)}</g:title>
-      <g:description>${escapeXml(compliantDesc.slice(0, 500))}</g:description>
+      <g:description>${escapeXml(itemDesc.slice(0, 5000))}</g:description>
       <g:link>${escapeXml(productUrl)}</g:link>
       <g:image_link>${escapeXml(imageUrl)}</g:image_link>
       <g:condition>new</g:condition>
@@ -195,6 +216,7 @@ export const GET: APIRoute = async () => {
       ${entity.gtin ? `<g:gtin>${escapeXml(entity.gtin)}</g:gtin>` : ''}
       <g:product_type>${escapeXml(entity.productType)}</g:product_type>
       <g:google_product_category>${googleCategory}</g:google_product_category>
+      ${(override?.highlights || []).map((h) => `<g:product_highlight>${escapeXml(h)}</g:product_highlight>`).join('')}
       <g:custom_label_0>${escapeXml(entity.customLabels.label0)}</g:custom_label_0>
       <g:custom_label_1>${escapeXml(entity.customLabels.label1)}</g:custom_label_1>
       <g:custom_label_2>${escapeXml(entity.customLabels.label2)}</g:custom_label_2>

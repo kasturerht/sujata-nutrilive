@@ -134,8 +134,8 @@ export function resolveDynamicProductEntity(
 
   if (handle.includes('buckthorn') || productTitle.includes('buckthorn')) {
     aboutEntities.push(
-      { '@type': 'Thing', name: 'Hippophae (Sea Buckthorn)', sameAs: 'https://www.wikidata.org/wiki/Q161678' },
-      { '@type': 'Thing', name: 'Palmitoleic Acid (Omega-7)', sameAs: 'https://www.wikidata.org/wiki/Q418486' }
+      // No omega-7 entity: the bottle label lists omega 3, 6 and 9 only (02-12-2026).
+      { '@type': 'Thing', name: 'Hippophae (Sea Buckthorn)', sameAs: 'https://www.wikidata.org/wiki/Q161678' }
     );
   }
 
@@ -209,7 +209,8 @@ export function resolveDynamicProductEntity(
 
   // 6. Dynamic Google Merchant Center Categorization & Custom Labels
   let productType = 'Health & Wellness > Vitamins & Supplements > Cellular Superfoods';
-  let label0 = 'Cold-Pressed Sub-40C';
+  // Custom labels are campaign buckets in a public feed: plain product-line names only, no process claims.
+  let label0 = 'Spirulina';
 
   if (handle.includes('soap') || handle.includes('facewash') || handle.includes('facepack') || handle.includes('cream')) {
     productType = 'Beauty & Personal Care > Skin Care > Superfood Facial Care';
@@ -223,6 +224,13 @@ export function resolveDynamicProductEntity(
   } else if (handle.includes('b12')) {
     productType = 'Health & Wellness > Vitamins & Minerals > Plant-Based Vitamin B12';
     label0 = 'Fermented Plant-Origin B12';
+  } else if (handle.includes('combo')) {
+    label0 = 'Combo';
+  } else if (handle.includes('buckthorn')) {
+    productType = 'Health & Wellness > Vitamins & Supplements > Sea Buckthorn Capsules';
+    label0 = 'Sea Buckthorn';
+  } else if (handle.includes('moringa')) {
+    label0 = 'Moringa';
   }
 
   return {
@@ -236,9 +244,9 @@ export function resolveDynamicProductEntity(
     productType,
     customLabels: {
       label0,
-      label1: 'Zero Synthetic Binders',
-      label2: 'FSSAI Statutory Certified',
-      label3: 'Direct D2C Manufacturer'
+      label1: /capsule/.test(handle) ? 'Capsules' : /tablet/.test(handle) ? 'Tablets' : /powder/.test(handle) ? 'Powder' : 'Other',
+      label2: isCosmeticHandle ? 'Cosmetic' : 'FSSAI Central License',
+      label3: 'Sujata D2C'
     },
     hasCredentials: credentialsForProduct,
     aboutEntities

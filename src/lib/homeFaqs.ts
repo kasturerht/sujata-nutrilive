@@ -35,11 +35,11 @@ export const homeFaqs: HomeFaq[] = [
   },
   {
     question: "Why choose Sea Buckthorn capsules over bottled sea buckthorn juice?",
-    answer: "Many bottled sea buckthorn juices are pasteurised and diluted, and often contain added sugar or preservatives to mask the berry's sour taste. Sujata Sea Buckthorn comes in vegetarian capsules with no added sugar and no preservatives, so a fixed daily serving is simple to take."
+    answer: "It depends on your routine. A capsule gives a fixed amount (500 mg sea buckthorn extract in each Sujata veg capsule) and is easy to carry; juices vary by brand in sugar, preservatives and storage, so read the juice label. Our capsule label lists 0 g sugar per capsule."
   },
   {
     question: "सी बकथॉर्न क्या है और इसे क्यों लिया जाता है?",
-    answer: "सी बकथॉर्न (Sea Buckthorn) हिमालय के ऊंचे इलाकों में उगने वाली एक बेरी है। इसमें प्राकृतिक ओमेगा-7 (Palmitoleic Acid), ओमेगा 3, 6, 9 और विटामिन C पाए जाते हैं। लोग इसे मुख्य रूप से त्वचा की प्राकृतिक चमक और रोज़मर्रा के पोषण के लिए लेते हैं। सुजाता सी बकथॉर्न कैप्सूल में कोई अतिरिक्त चीनी या प्रिज़र्वेटिव नहीं है।",
+    answer: "सी बकथॉर्न (Hippophae rhamnoides) ठंडे इलाकों में उगने वाली एक नारंगी बेरी है, जिसे रोज़मर्रा के पोषण के लिए लिया जाता है। सुजाता सी बकथॉर्न के हर वेज कैप्सूल में 500 मि.ग्रा. एक्सट्रैक्ट है; लेबल पर प्रति कैप्सूल ओमेगा 3, 6, 9, विटामिन C और 0 ग्राम शुगर दर्ज है। लेबल के अनुसार दिन में दो बार 1 कैप्सूल, भोजन के बाद लें।",
     lang: 'hi'
   },
   {

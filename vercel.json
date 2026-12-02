@@ -168,7 +168,7 @@
     },
     {
       "source": "/learn/sea-buckthorn-for-fatty-liver-and-diabetes",
-      "destination": "/learn/pure-himalayan-sea-buckthorn-buying-guide",
+      "destination": "/learn/sea-buckthorn-capsules-buyers-guide",
       "permanent": true
     },
     {
@@ -189,6 +189,16 @@
     {
       "source": "/product/spirulin-powder",
       "destination": "/product/sujata-spirulina-tablets",
+      "permanent": true
+    },
+    {
+      "source": "/learn/pure-himalayan-sea-buckthorn-buying-guide",
+      "destination": "/learn/sea-buckthorn-capsules-buyers-guide",
+      "permanent": true
+    },
+    {
+      "source": "/learn/sea-buckthorn-benefits-for-skin-in-hindi",
+      "destination": "/learn/sea-buckthorn-in-hindi",
       "permanent": true
     }
   ],

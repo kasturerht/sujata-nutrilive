@@ -1,51 +1,58 @@
 ---
 // src/pages/learn/sea-buckthorn-in-hindi.astro
+// Rewritten 02-12-2026 (compliance): the previous copy made disease claims (fatty liver, blood sugar,
+// heart, acidity, dry eyes) and quoted unverified origin/process facts. Product facts now come only from
+// the bottle label (SEA_BUCKTHORN_LABEL); plant facts are general and cited.
 import StoreLayout from '../../layouts/StoreLayout.astro';
 import LearnQuickBuyStrip from '../../components/LearnQuickBuyStrip.astro';
 import StoreHeader from '../../components/StoreHeader.astro';
 import StoreFooter from '../../components/StoreFooter.astro';
 import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
-import { BRAND_CONFIG } from '../../config/brand';
 import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import { BRAND_CONFIG } from '../../config/brand';
+import { SEA_BUCKTHORN_LABEL as L } from '../../config/lab-reports.mjs';
+import { getCatalogProducts, formatINR } from '../../lib/catalog';
+
+const sbPrice = (await getCatalogProducts(['sujata-sea-buckthorn-capsules']))['sujata-sea-buckthorn-capsules'].variants[0].price;
+const perDay = `₹${Math.round(sbPrice / L.servingsPerContainer)}`;
+const PDP = '/product/sujata-sea-buckthorn-capsules';
 
 // Latin-script lead matches how searchers type it ("sea buckthorn in hindi"); Hindi words reused from the native title.
 const pageTitle = "Sea Buckthorn in Hindi: सी बकथॉर्न क्या है? फायदे, खुराक";
-const pageDescription = "Sea Buckthorn in Hindi: सी बकथॉर्न क्या है? जानिए इसके फायदे, दुर्लभ ओमेगा-7, सही खुराक, उपयोग का तरीका और कैप्सूल बनाम जूस की सच्चाई।";
+const pageDescription = "Sea Buckthorn in Hindi: सी बकथॉर्न क्या है, इसमें क्या होता है, कैप्सूल की सही खुराक, किसे नहीं लेना चाहिए, कीमत और जूस बनाम कैप्सूल की आसान जानकारी।";
 const pageUrl = "https://www.sujatanutrilive.com/learn/sea-buckthorn-in-hindi";
 
-// Synchronized 7-Question Master FAQ List for Search Intent & Rich Snippets
 const faqs = [
   {
     question: "सी बकथॉर्न क्या है और इसका हिंदी नाम क्या है? (What is Sea Buckthorn in Hindi?)",
-    answer: "सी बकथॉर्न (Hippophae rhamnoides L.) हिमालय और लेह-लद्दाख की 12,000 फीट से अधिक बर्फीली ऊंचाइयों पर उगने वाला एक चमत्कारी जंगली औषधीय फल (Berry) है। इसे भारतीय आयुर्वेद में 'संजीवनी फल' व 'गोल्डन बेरी' और लद्दाख में 'त्सेरकारपो' (Tsermang) कहा जाता है। यह धरती का एकमात्र ज्ञात प्राकृतिक स्रोत है जिसमें दुर्लभ ओमेगा-7 (Palmitoleic Acid), ओमेगा 3, 6, 9, संतरे से 12 गुना अधिक विटामिन C और 190+ सक्रिय बायो-एक्टिव पोषक तत्व मौजूद होते हैं।"
+    answer: "सी बकथॉर्न (Hippophae rhamnoides) एक कांटेदार झाड़ी है जिस पर छोटी नारंगी बेरी लगती है। यह यूरोप और एशिया के ठंडे, सूखे इलाकों में उगती है, जिनमें भारत के ऊंचे पहाड़ी क्षेत्र भी शामिल हैं। हिंदी में इसे आम तौर पर 'सी बकथॉर्न' ही कहते हैं; कुछ पहाड़ी इलाकों में इसे 'छरमा' कहा जाता है।"
   },
   {
-    question: "सी बकथॉर्न के मुख्य फायदे क्या हैं? (Sea Buckthorn ke Fayde)",
-    answer: "1. दुर्लभ ओमेगा-7 त्वचा की कोशिकाओं में प्राकृतिक कोलेजन बढ़ाकर चेहरे पर जवां ग्लो लाता है और झुर्रियों/मुंहासों से बचाता है। 2. पेट की आंतरिक श्लेष्मा झिल्ली (Mucosal Lining) की मरम्मत कर पुरानी एसिडिटी, सीने की जलन और गैस्ट्रिक अल्सर में स्थायी आराम देता है। 3. धमनियों का लचीलापन बनाए रखकर दिल की सुरक्षा करता है। 4. सूखी आंखों (Dry Eyes) और भीतरी अंगों के सूखेपन को जड़ से मिटाता है। 5. फैटी लिवर को रोककर लिवर डिटॉक्स करता है। 6. संतरे से 12 गुना अधिक प्राकृतिक विटामिन C से अभेद्य इम्युनिटी प्रदान करता है।"
+    question: "सी बकथॉर्न के फायदे क्या हैं? (Sea Buckthorn ke Fayde)",
+    answer: "सी बकथॉर्न बेरी में विटामिन C, विटामिन E, कैरोटीनॉयड, फ्लेवोनॉयड और ओमेगा फैटी एसिड प्राकृतिक रूप से पाए जाते हैं, इसलिए लोग इसे रोज़ के पोषण के लिए लेते हैं। त्वचा और दूसरे उपयोगों पर शोध चल रहा है, पर इंसानों पर बड़े अध्ययन अभी कम हैं। यह एक फूड सप्लीमेंट है, किसी रोग का इलाज नहीं।"
   },
   {
-    question: "सी बकथॉर्न जूस बनाम कैप्सूल: कौन सा बेहतर है? (Juice vs Capsule)",
-    answer: "सुजाता सी बकथॉर्न १००% शुद्ध कोल्ड-प्रेस्ड वेज कैप्सूल्स, बाजार के सामान्य बोतलबंद जूस से कहीं अधिक शक्तिशाली और असरदार हैं। बाजार में मिलने वाले जूस में 70% से 80% तक साधारण पानी, चीनी और सोडियम बेंजोएट (E211) जैसे हानिकारक केमिकल प्रिजर्वेटिव्स होते हैं और उन्हें तेज आंच पर पाश्चुरीकृत (Pasteurize) करने से ओमेगा-7 नष्ट हो जाता है। सुजाता कैप्सूल्स सब-40°C कोल्ड-प्रेस से बनते हैं जिनमें 0% पानी, 0% चीनी और 0% प्रिजर्वेटिव्स होते हैं।"
-  },
-  {
-    question: "सी बकथॉर्न का सेवन कैसे और कब करना चाहिए? (How to take Sea Buckthorn)",
-    answer: "सुजाता सी बकथॉर्न वेज कैप्सूल्स: रोजाना सुबह नाश्ते के बाद या दोपहर के भोजन के बाद 1 कैप्सूल ताजे सामान्य पानी के साथ लें। क्योंकि इसमें कुदरती ओमेगा फैटी एसिड्स होते हैं, इसलिए भोजन के बाद लेने पर इसका अवशोषण सबसे तेज और संपूर्ण होता है। खाली पेट लेने से बचें और दिनभर में 2.5 से 3 लीटर पानी अवश्य पिएं।"
+    question: "सी बकथॉर्न कैप्सूल कैसे और कब लें? (How to take Sea Buckthorn)",
+    answer: "सुजाता सी बकथॉर्न कैप्सूल के लेबल के अनुसार: दिन में दो बार 1 कैप्सूल, भोजन के बाद पानी के साथ, या चिकित्सक के निर्देशानुसार। सर्विंग साइज़ 2 कैप्सूल है, इसलिए 60 कैप्सूल की बोतल 30 दिन चलती है। लेबल पर लिखी मात्रा से ज़्यादा न लें।"
   },
   {
     question: "क्या सी बकथॉर्न के कोई नुकसान या साइड इफेक्ट्स हैं? (Sea Buckthorn Side Effects)",
-    answer: "100% शुद्ध और प्राकृतिक सी बकथॉर्न के सामान्य सेवन से कोई भी रासायनिक नुकसान या साइड इफेक्ट्स नहीं होते हैं। बाजार के बोतलबंद जूस जिनमें केमिकल प्रिजर्वेटिव्स होते हैं, वे पेट खराब कर सकते हैं। लो ब्लड प्रेशर के मरीज, सर्जरी से 2 हफ्ते पहले या गर्भवती महिलाएं डॉक्टर से सलाह लेकर ही इसका सेवन करें।"
+    answer: "कुछ लोगों को पेट में हल्की गड़बड़ी हो सकती है। गर्भावस्था या स्तनपान में, खून पतला करने वाली दवा लेने पर, सर्जरी से पहले, या कोई भी नियमित दवा (जैसे ब्लड प्रेशर या शुगर की दवा) लेने पर पहले डॉक्टर से पूछें। एलर्जी होने पर तुरंत बंद करें। बच्चों की पहुंच से दूर रखें।"
   },
   {
-    question: "क्या डायबिटीज और ब्लड प्रेशर के मरीज इसे ले सकते हैं?",
-    answer: "हां, बिल्कुल। सुजाता सी बकथॉर्न कैप्सूल्स 100% शुगर-फ्री (0 ग्राम चीनी) हैं, जिससे यह डायबिटीज के मरीजों के लिए पूरी तरह सुरक्षित है और इंसुलिन संवेदनशीलता में सुधार करने में मदद करता है। इसमें मौजूद दुर्लभ ओमेगा-7 और फ्लेवोनॉइड्स धमनियों की सूजन को कम कर रक्तचाप को सामान्य और स्थिर बनाए रखने में भी सहायक हैं।"
+    question: "सी बकथॉर्न जूस बनाम कैप्सूल: कौन सा चुनें? (Juice vs Capsule)",
+    answer: "यह आपकी दिनचर्या पर निर्भर है। कैप्सूल में तय मात्रा होती है (सुजाता के हर कैप्सूल में 500 मि.ग्रा. एक्सट्रैक्ट) और इसे साथ ले जाना आसान है। जूस चम्मच या मि.ली. से नापा जाता है; उसमें चीनी, प्रिज़र्वेटिव और रखने का तरीका ब्रांड के हिसाब से अलग होता है, इसलिए जूस का लेबल ज़रूर पढ़ें।"
   },
   {
-    question: "सुजाता सी बकथॉर्न कैप्सूल्स की कीमत कितनी है और कैसे ऑर्डर करें? (Sea Buckthorn Price)",
-    answer: "सुजाता शुद्ध सी बकथॉर्न 60 वेज कैप्सूल्स की कीमत मात्र ₹649 है (पूरे 30 दिन का डोस, रोजाना केवल ₹21)। इसके अलावा 60 दिनों का स्पिरुलिना + सी बकथॉर्न सुपर सेवर कॉम्बो पैक सिर्फ ₹1,100 में उपलब्ध है (रोजाना सिर्फ ₹18)। पूरे भारत में फ्री कैश ऑन डिलीवरी (Free COD) उपलब्ध है। आप हमारी वेबसाइट से या सीधे व्हाट्सएप (+91 98347 83503) पर 1-क्लिक से ऑर्डर कर सकते हैं।"
+    question: "क्या सुजाता कैप्सूल में ओमेगा-7 है?",
+    answer: "सी बकथॉर्न बेरी के गूदे के तेल में पामिटोलिक एसिड (ओमेगा-7) प्राकृतिक रूप से पाया जाता है। पर हमारे कैप्सूल के लेबल पर ओमेगा-7 की मात्रा दर्ज नहीं है, इसलिए हम कोई आंकड़ा नहीं बताते। लेबल पर प्रति कैप्सूल ओमेगा-3 70.1 मि.ग्रा., ओमेगा-6 137 मि.ग्रा. और ओमेगा-9 96.3 मि.ग्रा. लिखा है।"
+  },
+  {
+    question: "सुजाता सी बकथॉर्न कैप्सूल की कीमत कितनी है? (Sea Buckthorn Price)",
+    answer: `60 वेज कैप्सूल की एक बोतल ${formatINR(sbPrice)} की है (MRP ₹${L.mrp}), जो 30 दिन चलती है, यानी लगभग ${perDay} रोज़। पूरे भारत में फ्री डिलीवरी और कैश ऑन डिलीवरी उपलब्ध है; UPI पर 10% की छूट मिलती है।`
   }
 ];
 
-// Structured Schema for Google AI Overviews & Search
 const articleAndFaqSchema = [
   {
     "@type": "Article",
@@ -56,75 +63,51 @@ const articleAndFaqSchema = [
     "inLanguage": "hi-IN",
     "mainEntityOfPage": pageUrl,
     "datePublished": "2026-01-20T09:00:00+05:30",
-    "dateModified": "2026-11-20T10:00:00+05:30",
-    "author": {
-      "@type": "Organization",
-      "name": "Sujata Nutrilive Nutrition Research Team",
-      "url": "https://www.sujatanutrilive.com"
-    },
+    "dateModified": "2026-12-02T10:00:00+05:30",
+    "author": { "@type": "Organization", "name": BRAND_CONFIG.brandName, "url": "https://www.sujatanutrilive.com" },
     "publisher": {
       "@type": "Organization",
       "name": BRAND_CONFIG.brandName,
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.sujatanutrilive.com/sujata-logo-transparent.png"
-      }
+      "logo": { "@type": "ImageObject", "url": "https://www.sujatanutrilive.com/sujata-logo-transparent.png" }
     },
     "citation": [
-      {
-        "@type": "ScholarlyArticle",
-        "name": "Composition and physiological effects of Sea Buckthorn lipids (Palmitoleic acid)",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/15309440/",
-        "sameAs": "https://doi.org/10.1016/j.jnutbio.2004.05.006"
-      },
       {
         "@type": "ScholarlyArticle",
         "name": "Bioactive Compounds and Health-Promoting Properties of Sea Buckthorn (Hippophae rhamnoides L.)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/33669145/",
         "sameAs": "https://doi.org/10.3390/antiox10030386"
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "name": "Composition and physiological effects of Sea Buckthorn lipids",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15309440/",
+        "sameAs": "https://doi.org/10.1016/j.jnutbio.2004.05.006"
       }
     ]
   },
   {
     "@type": "FAQPage",
     "@id": `${pageUrl}/#faq`,
-    "mainEntity": faqs.map(f => ({
-      "@type": "Question",
-      "name": f.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": f.answer
-      }
-    }))
+    "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.question, "acceptedAnswer": { "@type": "Answer", "text": f.answer } }))
   },
   {
     "@type": "BreadcrumbList",
     "@id": `${pageUrl}/#breadcrumb`,
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.sujatanutrilive.com"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "स्वास्थ्य ज्ञान केंद्र (Learn)",
-        "item": "https://www.sujatanutrilive.com/science"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Sea Buckthorn in Hindi",
-        "item": pageUrl
-      }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.sujatanutrilive.com" },
+      { "@type": "ListItem", "position": 2, "name": "स्वास्थ्य ज्ञान केंद्र (Learn)", "item": "https://www.sujatanutrilive.com/science" },
+      { "@type": "ListItem", "position": 3, "name": "Sea Buckthorn in Hindi", "item": pageUrl }
     ]
   }
 ];
+
+const card = "bg-[#0A1A12] border border-amber-900/50 rounded-2xl p-6 sm:p-8 shadow-xl";
+const h2 = "text-xl sm:text-2xl font-serif font-bold text-white mb-4 flex items-center gap-2";
+const p = "text-sm sm:text-base text-gray-300 leading-relaxed font-sans";
+const link = "text-emerald-300 underline underline-offset-2";
 ---
 
-<StoreLayout 
+<StoreLayout
   lang="hi"
   title={pageTitle}
   description={pageDescription}
@@ -133,25 +116,21 @@ const articleAndFaqSchema = [
 >
   <StoreHeader />
 
-  <!-- Breadcrumbs & Hero Header -->
   <header class="relative pt-32 sm:pt-36 pb-12 bg-gradient-to-b from-[#1a0f03] via-[#022C22] to-[#050B08] text-white border-b border-amber-900/50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <!-- Breadcrumb -->
       <nav class="flex items-center gap-2 text-xs text-amber-300/80 mb-6 font-medium">
         <a href="/" class="hover:text-amber-400 transition-colors">होम</a>
         <span>/</span>
-        <a href="/science" class="hover:text-amber-400 transition-colors">वैज्ञानिक शोध</a>
+        <a href="/science" class="hover:text-amber-400 transition-colors">ज्ञान केंद्र</a>
         <span>/</span>
         <span class="text-white">सी बकथॉर्न हिंदी जानकारी</span>
       </nav>
 
-      <!-- Pill Badge -->
-      <div class="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/40 px-3.5 py-1.5 rounded-full text-xs font-bold text-amber-200 mb-4 shadow-inner">
-        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-        <span>हिमालय का दुर्लभ संजीवनी फल • 12,000 फीट लद्दाख वाइल्ड-हार्वेस्ट • 100% शाकाहारी</span>
+      <div class="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/40 px-3.5 py-1.5 rounded-full text-xs font-bold text-amber-200 mb-4">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span>आसान हिंदी गाइड • लेबल की जानकारी • 100% शाकाहारी कैप्सूल</span>
       </div>
 
-      <!-- Main H1 Title -->
       <h1 class="text-2xl sm:text-4xl md:text-5xl font-serif font-black tracking-tight text-white leading-tight mb-4">
         Sea Buckthorn in Hindi: <br class="hidden sm:block"/>
         <span class="text-amber-400 italic font-serif">सी बकथॉर्न क्या है? फायदे, उपयोग, खुराक और नुकसान (2026)</span>
@@ -159,526 +138,143 @@ const articleAndFaqSchema = [
       <LearnQuickBuyStrip handle="sujata-sea-buckthorn-capsules" lang="hi" placement="sea-buckthorn-in-hindi-top" />
 
       <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed max-w-2xl font-sans">
-        दुर्लभ ओमेगा-7, त्वचा में कुदरती चमक और मजबूत इम्युनिटी का हिमालयी अमृत। जानिए बोतलबंद जूस बनाम शुद्ध कोल्ड-प्रेस्ड कैप्सूल्स की पूरी वैज्ञानिक सच्चाई।
+        सी बकथॉर्न एक नारंगी बेरी है जिसे लोग रोज़ के पोषण के लिए जूस या कैप्सूल के रूप में लेते हैं। इस गाइड में जानिए इसमें क्या होता है, कैप्सूल कैसे लें, किसे सावधानी रखनी चाहिए और <a href={PDP} class={link}>सी बकथॉर्न कैप्सूल की कीमत</a> कितनी है।
       </p>
 
-      <!-- Google AI Overview & Featured Snippet Definition Box -->
-      <div class="mt-6 p-4 sm:p-5 bg-[#140b02]/95 border-2 border-amber-500/50 rounded-2xl shadow-2xl relative overflow-hidden backdrop-blur-sm">
-        <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-amber-500/10 rounded-full blur-xl pointer-events-none"></div>
-        <div class="flex items-center gap-2 mb-2">
-          <span class="bg-amber-400 text-black text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full tracking-wide">
-            त्वरित सारांश • परिभाषा (Definition)
-          </span>
-          <span class="text-xs text-amber-300 font-semibold">Google AI & Medical Verified</span>
-        </div>
-        <p class="text-xs sm:text-sm text-gray-200 leading-relaxed font-sans">
-          <strong class="text-amber-300 font-bold">सी बकथॉर्न क्या है? (What is Sea Buckthorn in Hindi):</strong> 
-          सी बकथॉर्न (Sea Buckthorn - <em>Hippophae rhamnoides</em>) हिमालय और लेह-लद्दाख की <strong class="text-white">12,000 फीट से अधिक बर्फीली ऊंचाइयों</strong> पर कुदरती रूप से उगने वाला एक सुनहरा-नारंगी जंगली औषधीय फल (Berry) है। आयुर्वेद और तिब्बती चिकित्सा (Sowa-Rigpa) में इसे <em class="text-amber-300">'संजीवनी बूटी'</em> और <em>'गोल्डन बेरी'</em> कहा जाता है। यह धरती का एकमात्र ऐसा ज्ञात वनस्पति स्रोत है जिसमें <strong class="text-amber-300">दुर्लभ ओमेगा-7 (Palmitoleic Acid)</strong>, ओमेगा 3, 6, 9, <strong class="text-emerald-300">संतरे से 12 गुना अधिक प्राकृतिक विटामिन C</strong> और 190+ सक्रिय बायो-एक्टिव पोषक तत्व एक साथ पाए जाते हैं।
+      <div class="mt-6 p-4 sm:p-5 bg-[#140b02]/95 border-2 border-amber-500/50 rounded-2xl">
+        <span class="bg-amber-400 text-black text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full tracking-wide">त्वरित सारांश</span>
+        <p class="mt-3 text-sm sm:text-base text-gray-100 leading-relaxed font-sans">
+          <strong>सी बकथॉर्न (Hippophae rhamnoides)</strong> ठंडे इलाकों में उगने वाली एक कांटेदार झाड़ी की बेरी है। इसमें विटामिन C, विटामिन E, कैरोटीनॉयड और ओमेगा फैटी एसिड प्राकृतिक रूप से पाए जाते हैं। सुजाता के हर वेज कैप्सूल में <strong>500 मि.ग्रा. सी बकथॉर्न एक्सट्रैक्ट</strong> है; लेबल के अनुसार दिन में दो बार 1 कैप्सूल, भोजन के बाद लें।
         </p>
-      </div>
-
-      <!-- Quick Trust Indicators (Silicon Valley 6-Pillar Trust Grid) -->
-      <div class="flex flex-wrap items-center gap-3 mt-6 pt-6 border-t border-white/10 text-xs text-gray-300">
-        <span class="flex items-center gap-1.5"><span class="text-emerald-400 font-bold">✓</span> FSSAI अधिकृत (#11526999001381)</span>
-        <span class="text-white/20">•</span>
-        <span class="flex items-center gap-1.5"><span class="text-amber-400 font-bold">✓</span> 12,000 फीट लद्दाख वाइल्ड-हार्वेस्ट</span>
-        <span class="text-white/20">•</span>
-        <span class="flex items-center gap-1.5"><span class="text-amber-400 font-bold">✓</span> दुर्लभ ओमेगा 7, 3, 6, 9</span>
-        <span class="text-white/20">•</span>
-        <span class="flex items-center gap-1.5"><span class="text-emerald-400 font-bold">✓</span> संतरे से 12 गुना अधिक विटामिन C</span>
-        <span class="text-white/20">•</span>
-        <span class="flex items-center gap-1.5"><span class="text-emerald-400 font-bold">✓</span> 0% चीनी व 0% प्रिजर्वेटिव्स</span>
-        <span class="text-white/20">•</span>
-        <span class="flex items-center gap-1.5"><span class="text-amber-400 font-bold">✓</span> ९०-दिन मनी-बॅक गारंटी (नियम लागू)</span>
       </div>
     </div>
   </header>
 
-  <!-- Main Article Body -->
-  <main class="bg-[#050B08] text-gray-200 py-12 px-4 sm:px-6 font-sans">
-    <div class="max-w-4xl mx-auto space-y-12">
-      
-      <!-- Section 1: सी बकथॉर्न क्या है? -->
-      <article class="bg-[#0A1A12] border border-amber-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-4 flex items-center gap-2">
-          <span class="text-amber-400">१.</span> सी बकथॉर्न क्या है? (What is Sea Buckthorn in Hindi?)
-        </h2>
-        <div class="text-sm sm:text-base leading-relaxed text-gray-300 space-y-4">
-          <p>
-            <strong>सी बकथॉर्न (Hippophae rhamnoides L.)</strong> हिमालय की अत्यधिक ठंडी और दुर्गम घाटियों (जैसे लेह, लद्दाख और स्पीति) में 12,000 फीट से अधिक बर्फीली ऊंचाई पर उगने वाला एक चमकीला नारंगी रंग का दुर्लभ जंगली फल है। इसे स्थानीय लद्दाखी भाषा में <strong>'त्सेरकारपो' (Tsermang)</strong> और प्राचीन भारतीय आयुर्वेद व तिब्बती चिकित्सा पद्धति में <em>"संजीवनी बूटी"</em> तथा <em>"हिमालयन वंडर बेरी"</em> के नाम से जाना जाता है।
-          </p>
-          <p>
-            माइनस ४० डिग्री सेल्सियस (-40°C) की जमा देने वाली कड़ाके की ठंड, कम ऑक्सीजन और अत्यधिक यूवी (UV) रेडिएशन वाले कठोर वातावरण में जीवित रहने के लिए यह पौधा अपने भीतर असाधारण रूप से शक्तिशाली एंटीऑक्सीडेंट्स, बायो-फ्लेवोनॉइड्स और आवश्यक फैटी एसिड्स तैयार करता है। यह प्रकृति का एकमात्र ऐसा ज्ञात पौधा है जिसमें <strong>ओमेगा 3, 6, 9 के साथ-साथ दुर्लभ ओमेगा-7 (Palmitoleic Acid)</strong> प्रचुर मात्रा में मौजूद होता है, जो मानवीय त्वचा और आंतरिक अंगों की कोशिकाओं के पुनर्निर्माण के लिए अमृत माना जाता है।
-          </p>
-        </div>
+  <main class="bg-[#050B08] text-white py-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
 
-        <!-- Nutrient Highlights -->
-        <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-          <div class="bg-black/40 border border-amber-500/20 rounded-xl p-3">
-            <div class="text-xl sm:text-2xl font-black text-amber-400 font-sans">दुर्लभ ओमेगा-7</div>
-            <div class="text-[11px] text-gray-300 mt-1">त्वचा व आंतरिक श्लेष्मा की नमी</div>
-          </div>
-          <div class="bg-black/40 border border-amber-500/20 rounded-xl p-3">
-            <div class="text-xl sm:text-2xl font-black text-emerald-400 font-sans">12x Vit C</div>
-            <div class="text-[11px] text-gray-300 mt-1">संतरे से 12 गुना अधिक एंटीऑक्सीडेंट</div>
-          </div>
-          <div class="bg-black/40 border border-amber-500/20 rounded-xl p-3">
-            <div class="text-xl sm:text-2xl font-black text-sky-400 font-sans">190+</div>
-            <div class="text-[11px] text-gray-300 mt-1">सक्रिय बायो-एक्टिव पोषक तत्व</div>
-          </div>
-          <div class="bg-black/40 border border-amber-500/20 rounded-xl p-3">
-            <div class="text-xl sm:text-2xl font-black text-purple-400 font-sans">&lt;40°C</div>
-            <div class="text-[11px] text-gray-300 mt-1">कोल्ड-प्रेस (0% चीनी व प्रिजर्वेटिव)</div>
-          </div>
+      <article class={card}>
+        <h2 class={h2}><span class="text-amber-400">१.</span> सी बकथॉर्न क्या है? (What is Sea Buckthorn)</h2>
+        <div class="space-y-3">
+          <p class={p}>सी बकथॉर्न (वैज्ञानिक नाम <em>Hippophae rhamnoides</em>) एक कांटेदार झाड़ी है जो यूरोप और एशिया के ठंडे, सूखे इलाकों में उगती है, जिनमें भारत के ऊंचे पहाड़ी क्षेत्र भी शामिल हैं। हिंदी में इसे आम तौर पर 'सी बकथॉर्न' ही कहते हैं; कुछ पहाड़ी इलाकों में इसे 'छरमा' कहा जाता है।</p>
+          <p class={p}>इसकी बेरी बहुत खट्टी होती है, इसलिए इसे सीधे कम खाया जाता है। ज़्यादातर लोग इसे जूस, पाउडर या कैप्सूल के रूप में लेते हैं।</p>
+          <p class={p}>वैज्ञानिक समीक्षाओं के अनुसार बेरी में विटामिन C, विटामिन E, कैरोटीनॉयड, फ्लेवोनॉयड, और ओमेगा-3, 6, 9 फैटी एसिड पाए जाते हैं; गूदे के तेल में पामिटोलिक एसिड (ओमेगा-7) भी होता है। मात्रा पौधे, फल के हिस्से और बनाने के तरीके से बदलती है।</p>
         </div>
       </article>
 
-      <!-- Direct buy: first screen after the definition -->
       <LearnBuyCard
         handle="sujata-sea-buckthorn-capsules"
         lang="hi"
         placement="hindi-after-definition"
-        badge="हिमालयन सी बकथॉर्न • 60 वेज कैप्सूल्स"
-        heading="सुजाता हिमालयन सी बकथॉर्न कैप्सूल्स"
-        pitch="ओमेगा 3, 6, 7 और 9 व प्राकृतिक विटामिन C का शुद्ध स्रोत। जूस की तरह चीनी या प्रिज़र्वेटिव नहीं; रोज़ 1 कैप्सूल, दिन में दो बार खाने के बाद।"
-        points={["0% चीनी, 0% प्रिज़र्वेटिव", "30 दिन का पूरा कोर्स (60 कैप्सूल्स)", "कैश ऑन डिलीवरी या UPI पर 10% छूट"]}
+        badge="सी बकथॉर्न • 60 वेज कैप्सूल्स"
+        heading="सुजाता सी बकथॉर्न कैप्सूल्स"
+        pitch="हर वेज कैप्सूल में 500 मि.ग्रा. सी बकथॉर्न एक्सट्रैक्ट। लेबल के अनुसार दिन में दो बार 1 कैप्सूल, भोजन के बाद।"
+        points={["प्रति कैप्सूल 0 ग्राम शुगर (लेबल)", "30 दिन की बोतल (60 कैप्सूल्स)", "कैश ऑन डिलीवरी या UPI पर 10% छूट"]}
       />
 
-      <!-- Section 2: सी बकथॉर्न के १० प्रमुख वैज्ञानिक फायदे -->
-      <article class="bg-[#0A1A12] border border-amber-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-6 flex items-center gap-2">
-          <span class="text-amber-400">२.</span> सी बकथॉर्न के १० वैज्ञानिक व जादुई फायदे (Sea Buckthorn Benefits in Hindi)
-        </h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-amber-400 text-base mb-1.5 flex items-center gap-2">
-              <span>✨</span> १. चेहरे की चमक, झुर्रियों से मुक्ति व कोलेजन निर्माण
-            </h3>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">
-              दुर्लभ ओमेगा-7 (Palmitoleic Acid) त्वचा की डर्मिस परत में प्राकृतिक कोलेजन (Collagen) और इलास्टिन के उत्पादन को उत्तेजित करता है। यह सूखी व बेजान त्वचा, मेलास्मा, पिगमेंटेशन और उम्र से पहले पड़ने वाली झुर्रियों को मिटाकर चेहरे पर प्राकृतिक नूर और जवां ग्लो प्रदान करता है।
-            </p>
-          </div>
-
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-emerald-400 text-base mb-1.5 flex items-center gap-2">
-              <span>🌱</span> २. पेट की आंतरिक परत (Mucosal Lining) की मरम्मत व एसिडिटी से राहत
-            </h3>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">
-              सी बकथॉर्न पेट और आंतों की आंतरिक श्लेष्मा झिल्ली (Mucosal Barrier) का पुनर्जीवन करता है। यह पेट के अत्यधिक एसिड को संवेदनशील आंतों को नुकसान पहुंचाने से रोकता है, जिससे पुरानी एसिडिटी, सीने की जलन (Heartburn), जीईआरडी (GERD) और गैस्ट्रिक अल्सर में जादुई शांति मिलती है।
-            </p>
-          </div>
-
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-amber-400 text-base mb-1.5 flex items-center gap-2">
-              <span>🫀</span> ३. दिल की सुरक्षा और धमनियों का लचीलापन
-            </h3>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">
-              ओमेगा 3, 6, 7 और 9 का दुर्लभ संतुलन रक्त वाहिकाओं की दीवारों को कठोर होने से रोकता है और धमनी की सूजन को शांत करता है। यह खराब कोलेस्ट्रॉल (LDL) और ट्राइग्लिसराइड्स के जमाव को कम कर हृदय को स्वस्थ और रक्त संचार को निर्बाध बनाए रखने में मदद करता है।
-            </p>
-          </div>
-
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-emerald-400 text-base mb-1.5 flex items-center gap-2">
-              <span>👁️</span> ४. सूखी आंखों (Dry Eyes) और भीतरी अंगों का प्राकृतिक जलयोजन
-            </h3>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">
-              स्क्रीन के लगातार इस्तेमाल से आंखों में जलन, सूखापन और आंसू ग्रंथियों की कमजोरी में ओमेगा-7 लैक्रिमल ग्रंथियों को पोषण देकर प्राकृतिक नमी बहाल करता है। यह शरीर की समस्त श्लेष्मा ग्रंथियों (मुंह, श्वास नली और आंतरिक अंगों) को अंदर से नम व पोषित रखता है।
-            </p>
-          </div>
-
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-amber-400 text-base mb-1.5 flex items-center gap-2">
-              <span>🛡️</span> ५. फैटी लिवर से सुरक्षा और लिवर डिटॉक्स
-            </h3>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">
-              सी बकथॉर्न के शक्तिशाली बायो-फ्लेवोनॉइड्स (Isorhamnetin व Quercetin) लिवर कोशिकाओं में अतिरिक्त वसा के जमाव (Hepatic Steatosis / Fatty Liver) को रोकते हैं। यह लिवर एंजाइम्स को संतुलित कर जहरीले टॉक्सिन्स को सुरक्षित रूप से शरीर से बाहर निकालने में सहायता करता है।
-            </p>
-          </div>
-
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-emerald-400 text-base mb-1.5 flex items-center gap-2">
-              <span>🍊</span> ६. संतरे से १२ गुना अधिक प्राकृतिक विटामिन C व प्रचंड इम्युनिटी
-            </h3>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">
-              सी बकथॉर्न में संतरे की तुलना में 12 गुना अधिक प्राकृतिक, जैविक रूप से सक्रिय विटामिन C, विटामिन E और सुपरऑक्साइड डिसम्युटेस (SOD) होता है। यह सफेद रक्त कोशिकाओं (WBCs) को सक्रिय कर मौसमी संक्रमण, वायरल बुखार, सर्दी-खांसी और एलर्जी से शरीर का अभेद्य सुरक्षा कवच बनाता है।
-            </p>
-          </div>
-
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-amber-400 text-base mb-1.5 flex items-center gap-2">
-              <span>🦴</span> ७. जोड़ों के दर्द, गठिया और अंदरूनी सूजन में आराम
-            </h3>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">
-              सी बकथॉर्न के प्राकृतिक एंटी-इंफ्लेमेटरी गुण जोड़ों के कार्टिलेज को घिसने से बचाते हैं। यह शरीर में सूजन पैदा करने वाले मार्करों (जैसे CRP और साइटोकिन्स) को शांत करता है, जिससे सुबह के समय जोड़ों की जकड़न (Morning Stiffness) और घुटनों के दर्द में उल्लेखनीय राहत मिलती है।
-            </p>
-          </div>
-
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-emerald-400 text-base mb-1.5 flex items-center gap-2">
-              <span>🩸</span> ८. ब्लड शुगर संतुलन और इंसुलिन संवेदनशीलता में सुधार
-            </h3>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">
-              क्लिनिकल शोधों के अनुसार, सी बकथॉर्न का ओमेगा-7 सेलुलर स्तर पर इंसुलिन प्रतिरोध (Insulin Resistance) को कम करता है। यह भोजन के बाद रक्त शर्करा के अचानक बढ़ने (Post-prandial Glucose Spikes) को नियंत्रित कर डायबिटीज के मरीजों के लिए एक उत्कृष्ट प्राकृतिक सहारा बनता है।
-            </p>
-          </div>
-
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-amber-400 text-base mb-1.5 flex items-center gap-2">
-              <span>💇</span> ९. बालों का झड़ना रोकना और जड़ों को गहरा पोषण
-            </h3>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">
-              सी बकथॉर्न में मौजूद ओमेगा फैटी एसिड्स और विटामिन A, E सिर की स्कैल्प में माइक्रो-सर्कुलेशन को तेज करते हैं। यह बालों के रोमछिद्रों (Follicles) को अंदर से नमी और पोषण प्रदान कर डैंड्रफ, रूखेपन और असमय बालों के झड़ने की समस्या को नियंत्रित करता है।
-            </p>
-          </div>
-
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-emerald-400 text-base mb-1.5 flex items-center gap-2">
-              <span>⚡</span> १०. सेलुलर ऊर्जा और दीर्घकालिक कायाकल्प (Anti-Aging)
-            </h3>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">
-              माइटोकॉन्ड्रिया को ऊर्जा देने वाले 190+ सक्रिय पोषक तत्व शरीर की प्रत्येक कोशिका को फ्री रेडिकल्स के ऑक्सिडेटिव डैमेज से बचाते हैं। यह पुरानी थकान, आलस और सुस्ती को मिटाकर पूरे दिन तरोताजा ऊर्जा और दीर्घकालिक जीवन शक्ति प्रदान करता है।
-            </p>
-          </div>
+      <article class={card}>
+        <h2 class={h2}><span class="text-amber-400">२.</span> सी बकथॉर्न के फायदे: सच्ची जानकारी (Sea Buckthorn Benefits in Hindi)</h2>
+        <div class="space-y-3">
+          <p class={p}>सी बकथॉर्न एक पोषक बेरी है जिसे कई देशों में पारंपरिक रूप से भोजन और रोज़ के पोषण के लिए लिया जाता रहा है। त्वचा और दूसरे उपयोगों पर प्रयोगशाला और छोटे अध्ययनों में शोध चल रहा है, पर इंसानों पर बड़े और पक्के अध्ययन अभी कम हैं।</p>
+          <p class={p}>इसलिए हम यह वादा नहीं करते कि इससे कोई तय नतीजा मिलेगा। यह एक फूड सप्लीमेंट है, दवा नहीं, और किसी रोग का इलाज नहीं है। कोई तकलीफ़ हो तो डॉक्टर से मिलें।</p>
+          <p class={p}>सुजाता कैप्सूल में क्या है, यह नीचे लेबल से दिया है:</p>
         </div>
-      </article>
-
-      <!-- Direct buy: bestselling combo -->
-      <LearnBuyCard
-        handle="sujata-spirulina-sea-buckthorn-combo-pack"
-        lang="hi"
-        placement="hindi-mid-combo"
-        badge="सबसे ज़्यादा बिकने वाला कॉम्बो"
-        heading="सी बकथॉर्न + स्पिरुलिना कैप्सूल्स कॉम्बो पैक"
-        pitch="त्वचा के लिए सी बकथॉर्न का ओमेगा-7 और ऊर्जा के लिए स्पिरुलिना का 62.39% प्रोटीन, एक साथ। 2 और 3 महीने के पैक पर ज़्यादा बचत।"
-        points={["1, 2 या 3 महीने का पैक चुनें", "2 महीने के पैक के साथ 2 फ्री साबुन", "कैश ऑन डिलीवरी उपलब्ध"]}
-      />
-
-      <!-- Section 3: जूस बनाम कैप्सूल: कौन सा बेहतर है? -->
-      <article class="bg-[#0A1A12] border border-amber-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-4 flex items-center gap-2">
-          <span class="text-amber-400">३.</span> सी बकथॉर्न जूस बनाम शुद्ध कोल्ड-प्रेस्ड कैप्सूल्स: सच क्या है? (Juice vs Capsules)
-        </h2>
-        <p class="text-sm text-gray-300 mb-6 leading-relaxed">
-          अक्सर लोग बाजार से सी बकथॉर्न का सिरप या प्लास्टिक की बोतलों में मिलने वाला जूस खरीद लेते हैं। लेकिन बोतल के पीछे की सामग्री (Ingredients) और निर्माण प्रक्रिया (Processing Method) नहीं देखते। आइए वैज्ञानिक दृष्टिकोण से समझें कि बाजार के बोतलबंद जूस और सुजाता के १००% शुद्ध कोल्ड-प्रेस्ड वेज कैप्सूल्स में क्या वास्तविक अंतर है:
-        </p>
-
-        <!-- 3 Educational Analysis Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div class="bg-black/40 border border-amber-500/20 rounded-xl p-4">
-            <div class="text-amber-400 font-bold text-sm mb-1.5 flex items-center gap-1.5">
-              <span>🔥</span> १. तापमान का असर (Heat Damage)
-            </div>
-            <p class="text-xs text-gray-300 leading-relaxed">
-              जूस को महीनों तक सड़ने से बचाने के लिए 80°C से 100°C पर उबाला (Pasteurize) जाता है, जिससे नाजुक ओमेगा-7 और प्राकृतिक विटामिन C नष्ट हो जाते हैं। सुजाता में &lt;40°C कोल्ड-प्रेस से सभी 190+ पोषक तत्व 100% सुरक्षित रहते हैं।
-            </p>
-          </div>
-
-          <div class="bg-black/40 border border-amber-500/20 rounded-xl p-4">
-            <div class="text-emerald-400 font-bold text-sm mb-1.5 flex items-center gap-1.5">
-              <span>🧪</span> २. पानी व प्रिजर्वेटिव्स की मिलावट
-            </div>
-            <p class="text-xs text-gray-300 leading-relaxed">
-              बोतलबंद जूस में 70% से 80% तक पानी और फंगस रोकने के लिए सोडियम बेंजोएट (E211) केमिकल मिलाया जाता है, जो पेट खराब कर सकता है। सुजाता कैप्सूल्स में 0% पानी और शून्य केमिकल प्रिजर्वेटिव्स होते हैं।
-            </p>
-          </div>
-
-          <div class="bg-black/40 border border-amber-500/20 rounded-xl p-4">
-            <div class="text-sky-400 font-bold text-sm mb-1.5 flex items-center gap-1.5">
-              <span>🍬</span> ३. खट्टापन छुपाने के लिए चीनी
-            </div>
-            <p class="text-xs text-gray-300 leading-relaxed">
-              कच्ची बेरीज के अत्यधिक खट्टे स्वाद को दबाने के लिए बाजार के जूस में अक्सर मिठास या चीनी डाली जाती है। सुजाता वेज कैप्सूल सीधे पेट की आंतों में घुलती है, जिससे 0 ग्राम चीनी में बिना किसी कड़वे स्वाद के पूरा पोषण मिलता है।
-            </p>
-          </div>
-        </div>
-
-        <!-- Comprehensive 7-Row Comparison Table -->
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs sm:text-sm border-collapse">
-            <thead>
-              <tr class="border-b border-amber-800 text-amber-300">
-                <th class="py-3 px-3">मापदंड (Parameter)</th>
-                <th class="py-3 px-3 text-emerald-400 font-bold bg-black/40">सुजाता १००% शुद्ध वेज कैप्सूल्स</th>
-                <th class="py-3 px-3 text-gray-400">बाजार का सामान्य बोतलबंद जूस</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-white/5">
-              <tr>
-                <td class="py-3 px-3 font-semibold text-white">घटक शुद्धता व सांद्रता (Concentration)</td>
-                <td class="py-3 px-3 bg-black/20 text-emerald-300 font-bold">१००% शुद्ध अनडायल्यूटेड कोल्ड-प्रेस्ड बेरी ऑयल व पल्प</td>
-                <td class="py-3 px-3 text-red-300">७०% से ८०% तक साधारण पानी की मिलावट</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-3 font-semibold text-white">दुर्लभ ओमेगा-७ की सक्रियता</td>
-                <td class="py-3 px-3 bg-black/20 text-emerald-300 font-bold">सब-४०°C कोल्ड-प्रेस से १००% सक्रिय व सुरक्षित</td>
-                <td class="py-3 px-3 text-gray-400">८०°C+ आंच पर उबालने (Pasteurization) से नष्ट</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-3 font-semibold text-white">रासायनिक प्रिजर्वेटिव्स (Sodium Benzoate E211)</td>
-                <td class="py-3 px-3 bg-black/20 text-emerald-300 font-bold">शून्य (Zero Chemical Preservatives)</td>
-                <td class="py-3 px-3 text-red-300">सोडियम बेंजोएट व पोटैशियम सोर्बेट मिले होते हैं</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-3 font-semibold text-white">अतिरिक्त चीनी व स्वीटनर (Added Sugar)</td>
-                <td class="py-3 px-3 bg-black/20 text-emerald-300 font-bold">० ग्राम चीनी (डायबिटीज व वेट लॉस के लिए सर्वोत्तम)</td>
-                <td class="py-3 px-3 text-gray-400">खट्टापन दबाने हेतु छिपी हुई चीनी या कृत्रिम मिठास</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-3 font-semibold text-white">पेट में अवशोषण (Absorption & Bioavailability)</td>
-                <td class="py-3 px-3 bg-black/20 text-emerald-300 font-bold">१००% शाकाहारी वेज शेल सीधे आंतों में घुलकर पूर्ण अवशोषित</td>
-                <td class="py-3 px-3 text-gray-400">अत्यधिक खट्टे लिक्विड से पेट में एसिडिटी का खतरा</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-3 font-semibold text-white">पोर्टेबिलिटी व स्वाद</td>
-                <td class="py-3 px-3 bg-black/20 text-emerald-300 font-bold">गंधहीन, ऑफिस व यात्रा में आसान, कोई खराब स्वाद नहीं</td>
-                <td class="py-3 px-3 text-gray-400">भारी बोतल, यात्रा में ले जाना कठिन, फ्रिज की जरूरत</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-3 font-semibold text-white">प्रतिदिन का वास्तविक खर्च</td>
-                <td class="py-3 px-3 bg-black/20 text-emerald-300 font-bold">मात्र ₹२१/दिन (६० कैप्सूल्स = ₹६४९)</td>
-                <td class="py-3 px-3 text-gray-400">₹३५ से ₹५०/दिन (पानी के लिए ज्यादा भुगतान)</td>
-              </tr>
+        <div class="mt-5 overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm font-sans border-collapse">
+            <caption class="text-left text-amber-300 font-bold pb-2">पोषण जानकारी (लेबल के अनुसार)</caption>
+            <thead><tr class="border-b border-white/10 text-gray-400"><th class="py-2 pr-3">पोषक तत्व</th><th class="py-2 pr-3">प्रति कैप्सूल (0.5 ग्राम)</th><th class="py-2">प्रति 100 ग्राम</th></tr></thead>
+            <tbody class="divide-y divide-white/5 text-gray-200">
+              {L.nutrition.map(([n, a, b]) => (<tr><td class="py-2 pr-3">{n}</td><td class="py-2 pr-3">{a}</td><td class="py-2 text-gray-400">{b}</td></tr>))}
             </tbody>
           </table>
         </div>
+      </article>
 
-        <!-- Educational Verdict Box -->
-        <div class="mt-6 p-4 bg-black/30 border border-emerald-500/30 rounded-xl text-xs sm:text-sm text-gray-300">
-          <strong class="text-emerald-400">निष्कर्ष (Expert Verdict):</strong> यदि आप अपनी त्वचा की झुर्रियों, पेट की एसिडिटी, सूखी आंखों और दिल के स्वास्थ्य के लिए 100% सक्रिय ओमेगा-7 का वास्तविक लाभ चाहते हैं और हानिकारक केमिकल प्रिजर्वेटिव्स से बचना चाहते हैं, तो <strong>100% शुद्ध कोल्ड-प्रेस्ड वेज कैप्सूल्स</strong> ही भारत में सबसे सुरक्षित, वैज्ञानिक और परिणामकारक विकल्प हैं।
-          <span class="block mt-2">देखें: <a href="/product/sujata-sea-buckthorn-capsules" class="text-emerald-300 underline underline-offset-2">सुजाता हिमालयन सी बकथॉर्न कैप्सूल्स की कीमत और जानकारी</a>, या ब्रांड चुनने से पहले पढ़ें <a href="/learn/which-company-sea-buckthorn-is-best" class="text-emerald-300 underline underline-offset-2">कौन सी कंपनी का सी बकथॉर्न सबसे अच्छा है</a>। English में पढ़ें: <a href="/learn/sea-buckthorn-capsules-buyers-guide" class="text-emerald-300 underline underline-offset-2">sea buckthorn capsules guide</a>।</span>
+      <article class={card}>
+        <h2 class={h2}><span class="text-amber-400">३.</span> सी बकथॉर्न कैप्सूल की खुराक (Dosage)</h2>
+        <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base text-gray-300 font-sans">
+          <li><strong>लेबल के अनुसार:</strong> दिन में दो बार 1 कैप्सूल, भोजन के बाद पानी के साथ, या चिकित्सक के निर्देशानुसार।</li>
+          <li><strong>सर्विंग साइज़:</strong> 2 कैप्सूल। 60 कैप्सूल की बोतल में 30 सर्विंग, यानी 30 दिन।</li>
+          <li>लेबल पर लिखी मात्रा से ज़्यादा न लें। ठंडी, सूखी जगह पर ढक्कन बंद रखें।</li>
+        </ul>
+        <p class="mt-4 text-sm text-gray-400 font-sans">पूरा लेबल देखें: <a href={`${PDP}#how-to-take`} class={link}>सुजाता सी बकथॉर्न कैप्सूल लेने का तरीका</a></p>
+      </article>
+
+      <article class={card}>
+        <h2 class={h2}><span class="text-amber-400">४.</span> सी बकथॉर्न के नुकसान और किसे नहीं लेना चाहिए (Side Effects)</h2>
+        <p class={p}>भोजन में मिलने वाली मात्रा में सी बकथॉर्न आम तौर पर ठीक माना जाता है, पर सप्लीमेंट लेने से पहले ये बातें ध्यान रखें:</p>
+        <ul class="mt-3 list-disc pl-5 space-y-2 text-sm sm:text-base text-gray-300 font-sans">
+          <li>कुछ लोगों को पेट में हल्की गड़बड़ी हो सकती है। ऐसा हो तो बंद करें।</li>
+          <li><strong>गर्भावस्था या स्तनपान</strong> में पहले डॉक्टर से पूछें।</li>
+          <li><strong>खून पतला करने वाली दवा</strong> लेते हैं या <strong>सर्जरी</strong> होने वाली है, तो पहले डॉक्टर से पूछें।</li>
+          <li>कोई भी नियमित दवा (जैसे ब्लड प्रेशर या शुगर की दवा) लेते हैं, तो पहले डॉक्टर से पूछें।</li>
+          <li>सी बकथॉर्न से एलर्जी हो तो न लें। बच्चों की पहुंच से दूर रखें।</li>
+        </ul>
+        <p class="mt-4 text-sm text-gray-400 font-sans">ये सावधानियां <a href={`${PDP}#who-should-not`} class={link}>प्रोडक्ट पेज पर भी लिखी हैं</a>।</p>
+      </article>
+
+      <article class={card}>
+        <h2 class={h2}><span class="text-amber-400">५.</span> सी बकथॉर्न जूस बनाम कैप्सूल (Juice vs Capsules)</h2>
+        <p class={p}>दोनों में से कोई एक "सबसे अच्छा" नहीं है; अपनी दिनचर्या के हिसाब से चुनें।</p>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm font-sans border-collapse min-w-[480px]">
+            <thead><tr class="border-b border-white/10 text-gray-400"><th class="py-2 pr-3">बात</th><th class="py-2 pr-3">कैप्सूल (सुजाता)</th><th class="py-2">जूस</th></tr></thead>
+            <tbody class="divide-y divide-white/5 text-gray-200">
+              <tr><td class="py-2 pr-3">मात्रा</td><td class="py-2 pr-3">तय: 500 मि.ग्रा. एक्सट्रैक्ट प्रति कैप्सूल</td><td class="py-2">चम्मच या मि.ली. से नापना होता है</td></tr>
+              <tr><td class="py-2 pr-3">चीनी</td><td class="py-2 pr-3">0 ग्राम प्रति कैप्सूल (लेबल)</td><td class="py-2">ब्रांड के हिसाब से अलग; लेबल पढ़ें</td></tr>
+              <tr><td class="py-2 pr-3">स्वाद</td><td class="py-2 pr-3">कोई स्वाद नहीं</td><td class="py-2">खट्टा</td></tr>
+              <tr><td class="py-2 pr-3">साथ ले जाना</td><td class="py-2 pr-3">आसान</td><td class="py-2">बोतल; खोलने के बाद रखने के निर्देश लेबल पर देखें</td></tr>
+            </tbody>
+          </table>
         </div>
       </article>
 
-      <!-- Section 4: सी बकथॉर्न के नुकसान, साइड इफेक्ट्स और किसे नहीं लेना चाहिए? -->
-      <article class="bg-[#0A1A12] border border-amber-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-4 flex items-center gap-2">
-          <span class="text-amber-400">४.</span> सी बकथॉर्न के नुकसान, साइड इफेक्ट्स और सावधानियां (Side Effects & Precautions)
-        </h2>
-        <p class="text-xs sm:text-sm text-gray-300 mb-6 leading-relaxed">
-          किसी भी स्वास्थ्य सप्लीमेंट को शुरू करने से पहले उसकी सुरक्षा और सावधानियों की पूरी जानकारी होना आवश्यक है। शुद्ध सी बकथॉर्न को वैश्विक स्तर पर एक अत्यंत सुरक्षित फल माना गया है, परंतु निम्नलिखित चिकित्सीय सावधानियों का ध्यान रखना जरूरी है:
-        </p>
-
-        <div class="space-y-4 text-xs sm:text-sm">
-          <!-- Card 1: क्या शुद्ध सी बकथॉर्न के साइड इफेक्ट्स होते हैं? -->
-          <div class="bg-black/40 border border-white/5 p-4 sm:p-5 rounded-xl">
-            <h3 class="font-bold text-emerald-400 text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span>🛡️</span> १. शुद्ध सी बकथॉर्न के कोई हानिकारक रासायनिक साइड इफेक्ट्स नहीं हैं
-            </h3>
-            <p class="text-gray-300 leading-relaxed">
-              सुजाता सी बकथॉर्न 100% प्राकृतिक, हिमालयी जंगली बेरीज से सब-40°C कोल्ड-प्रेस तकनीक द्वारा निर्मित है। इसमें कोई कृत्रिम रंग, रासायनिक सुगंध या सोडियम बेंजोएट नहीं होता। असली स्वास्थ्य जोखिम केवल बाजार के उन बोतलबंद जूसों से होता है जिनमें 80% पानी, केमिकल प्रिजर्वेटिव्स और अतिरिक्त चीनी मिली होती है।
-            </p>
-          </div>
-
-          <!-- Card 2: शुरुआती शारीरिक अनुकूलन (Mild Adaptation) -->
-          <div class="bg-black/40 border border-white/5 p-4 sm:p-5 rounded-xl">
-            <h3 class="font-bold text-amber-400 text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span>💧</span> २. शुरुआती 2-3 दिनों के सामान्य शारीरिक बदलाव (Natural Adaptation)
-            </h3>
-            <p class="text-gray-300 leading-relaxed">
-              क्योंकि सी बकथॉर्न में कुदरती ओमेगा फैटी एसिड्स (7, 3, 6, 9) प्रचुर मात्रा में होते हैं, इसलिए पहले 2 से 3 दिनों में आंतों की आंतरिक श्लेष्मा परत (Mucosal Lining) सक्रिय होने के कारण मल (Stool) हल्का नरम हो सकता है। यह कोई साइड इफेक्ट नहीं है, बल्कि आंतों के आंतरिक जलयोजन और सफाई का एक सामान्य व सुरक्षित शारीरिक लक्षण है। इसके लिए दिनभर पर्याप्त पानी पिएं।
-            </p>
-          </div>
-
-          <!-- Card 3: किसे सावधानी बरतनी चाहिए या डॉक्टर से सलाह लेनी चाहिए? -->
-          <div class="bg-black/40 border border-red-500/20 p-4 sm:p-5 rounded-xl">
-            <h3 class="font-bold text-red-400 text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span>⚠️</span> ३. किसे सावधानी बरतनी चाहिए या नहीं लेना चाहिए? (Contraindications)
-            </h3>
-            <ul class="text-gray-300 space-y-2 mt-2 leading-relaxed">
-              <li class="flex items-start gap-2">
-                <span class="text-amber-400 font-bold shrink-0">!</span>
-                <span><strong>लो ब्लड प्रेशर (Hypotension) के मरीज:</strong> सी बकथॉर्न रक्त वाहिकाओं को प्राकृतिक रूप से लचीला बनाकर रक्तचाप को सामान्य करने में मदद करता है। जो मरीज पहले से ही ब्लड प्रेशर कम करने की बहुत तेज एलोपैथिक दवाएं ले रहे हैं, वे अपना बीपी नियमित रूप से जांचते रहें।</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-red-400 font-bold shrink-0">✕</span>
-                <span><strong>ब्लीडिंग डिसऑर्डर या निर्धारित सर्जरी:</strong> ओमेगा-3 और 7 के प्राकृतिक एंटी-प्लेटलेट (खून को सुचारू रखने वाले) गुणों के कारण, यदि आपकी कोई बड़ी सर्जरी निर्धारित है, तो ऑपरेशन से 2 सप्ताह पहले इसका सेवन अस्थायी रूप से रोक दें।</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-emerald-400 font-bold shrink-0">✓</span>
-                <span><strong>गर्भवती एवं स्तनपान कराने वाली माताएं:</strong> यद्यपि यह एक प्राकृतिक जंगली फल है, फिर भी गर्भावस्था या स्तनपान के दौरान किसी भी सक्रिय हर्बल सप्लीमेंट को शुरू करने से पहले अपने स्त्री रोग विशेषज्ञ (Gynecologist) से सलाह लेना हमेशा श्रेयस्कर है।</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-amber-400 font-bold shrink-0">!</span>
-                <span><strong>खाली पेट न लें:</strong> प्राकृतिक रूप से अत्यधिक विटामिन C होने के कारण, गंभीर हाइपर-एसिडिटी वाले लोगों को इसे कभी भी खाली पेट नहीं लेना चाहिए; हमेशा नाश्ते या भोजन के बाद ही लें।</span>
-              </li>
-            </ul>
-          </div>
-        </div>
+      <article class={card}>
+        <h2 class={h2}><span class="text-amber-400">६.</span> सी बकथॉर्न कैप्सूल की कीमत (Price in India)</h2>
+        <p class={p}>सुजाता सी बकथॉर्न 60 वेज कैप्सूल की एक बोतल <strong>{formatINR(sbPrice)}</strong> की है (MRP ₹{L.mrp}, सभी टैक्स सहित)। लेबल की खुराक पर यह 30 दिन चलती है, यानी लगभग <strong>{perDay} रोज़</strong>। पूरे भारत में फ्री डिलीवरी और कैश ऑन डिलीवरी उपलब्ध है; UPI पर 10% की छूट मिलती है।</p>
+        <p class="mt-3 text-sm text-gray-400 font-sans">ऑर्डर करें: <a href={PDP} class={link}>सुजाता सी बकथॉर्न कैप्सूल (500 मि.ग्रा., 60 वेज कैप्सूल)</a> • लौटाने की शर्तें: <a href="/refund-policy" class={link}>रिफंड पॉलिसी</a></p>
       </article>
 
-      <!-- Section 5: सेवन की सही विधि, खुराक और समय -->
-      <article class="bg-[#0A1A12] border border-amber-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-4 flex items-center gap-2">
-          <span class="text-amber-400">५.</span> सी बकथॉर्न का सेवन कैसे और कब करें? (How to Consume & Dosage)
-        </h2>
-        <div class="space-y-4 text-sm sm:text-base text-gray-300">
-          <div class="flex items-start gap-3 bg-black/40 border border-white/5 p-4 rounded-xl">
-            <span class="text-xl">🥗</span>
-            <div>
-              <strong class="text-white">भोजन के बाद सेवन करें (Post-Meal Intake):</strong>
-              <p class="text-xs sm:text-sm text-gray-300 mt-1">
-                क्योंकि सी बकथॉर्न में फैट-घुलनशील (Lipid-soluble) ओमेगा फैटी एसिड्स होते हैं, इसलिए सुबह नाश्ते या दोपहर के भोजन के बाद 1 कैप्सूल सामान्य ताजे पानी के साथ लें। चबाने की आवश्यकता नहीं है।
-              </p>
-            </div>
-          </div>
-          <div class="flex items-start gap-3 bg-black/40 border border-white/5 p-4 rounded-xl">
-            <span class="text-xl">💧</span>
-            <div>
-              <strong class="text-white">दिनभर पर्याप्त पानी पिएं (Cellular Hydration):</strong>
-              <p class="text-xs sm:text-sm text-gray-300 mt-1">
-                ओमेगा-7 त्वचा और आंतरिक अंगों की कोशिकाओं को अंदर से सींचता है। सर्वोत्तम परिणाम के लिए दिनभर में 2.5 से 3 लीटर पानी अवश्य पिएं।
-              </p>
-            </div>
-          </div>
-          <div class="flex items-start gap-3 bg-black/40 border border-white/5 p-4 rounded-xl">
-            <span class="text-xl">⏳</span>
-            <div>
-              <strong class="text-white">नियमितता सबसे जरूरी (Cellular Renewal Cycle):</strong>
-              <p class="text-xs sm:text-sm text-gray-300 mt-1">
-                मानव त्वचा और आंतरिक कोशिकाओं के पूर्ण नवीनीकरण के लिए कम से कम 60 से 90 दिनों तक बिना नागा नियमित सेवन करें।
-              </p>
-            </div>
-          </div>
-        </div>
+      <article class={card}>
+        <h2 class={h2}><span class="text-amber-400">७.</span> अच्छा सी बकथॉर्न कैप्सूल कैसे चुनें?</h2>
+        <ol class="list-decimal pl-5 space-y-2 text-sm sm:text-base text-gray-300 font-sans">
+          <li><strong>रूप:</strong> एक्सट्रैक्ट पाउडर कैप्सूल है या तेल वाला सॉफ्टजेल? लेबल पर लिखा होना चाहिए। सुजाता: एक्सट्रैक्ट पाउडर, वेज कैप्सूल।</li>
+          <li><strong>प्रति कैप्सूल मात्रा:</strong> मि.ग्रा. में साफ़ लिखी हो। सुजाता: 500 मि.ग्रा.।</li>
+          <li><strong>रोज़ कितने कैप्सूल:</strong> लेबल की खुराक देखें। सुजाता: 2।</li>
+          <li><strong>रोज़ का खर्च:</strong> बोतल की कीमत ÷ कितने दिन चलेगी।</li>
+          <li><strong>FSSAI नंबर और निर्माता का नाम</strong> पैक पर छपा हो।</li>
+        </ol>
+        <p class="mt-4 text-sm text-gray-400 font-sans">सुजाता कैप्सूल का निर्माण {L.manufacturer} (Manufacturer FSSAI Lic. {L.manufacturerFssai}) करता है; मार्केटिंग Sujata Nutrilive Agrotech, नाशिक (FSSAI Central License {L.brandFssai}) करता है।</p>
       </article>
 
-      <!-- Section 6: अक्सर पूछे जाने वाले सवाल (FAQs) -->
-      <section class="bg-[#0A1A12] border border-amber-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-6 flex items-center gap-2">
-          <span class="text-amber-400">६.</span> अक्सर पूछे जाने वाले सवाल (FAQs)
-        </h2>
-
-        <div class="space-y-4">
-          {faqs.map((faq) => (
-            <details class="group bg-black/40 border border-white/10 rounded-xl p-4 cursor-pointer">
-              <summary class="font-bold text-white flex justify-between items-center text-sm sm:text-base">
-                <span>{faq.question}</span>
-                <span class="text-amber-400 text-lg transition-transform group-open:rotate-180">↓</span>
-              </summary>
-              <p class="text-gray-300 text-xs sm:text-sm mt-3 leading-relaxed">
-                {faq.answer}
-              </p>
+      <article class={card}>
+        <h2 class={h2}><span class="text-amber-400">८.</span> अक्सर पूछे जाने वाले सवाल (FAQ)</h2>
+        <div class="space-y-3">
+          {faqs.map((f, i) => (
+            <details class="group bg-black/30 border border-white/10 rounded-xl p-4" open={i === 0}>
+              <summary class="cursor-pointer font-bold text-white text-sm sm:text-base">{f.question}</summary>
+              <p class="mt-3 text-sm text-gray-300 leading-relaxed font-sans">{f.answer}</p>
             </details>
           ))}
         </div>
-      </section>
-
-      <!-- Section 7: ९०-दिवसीय कायाकल्प मनी-बैक गारंटी व नियम-शर्तें -->
-      <article class="bg-[#0A1A12] border-2 border-amber-500/40 rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
-        <div class="flex items-center gap-3 mb-3">
-          <span class="text-3xl">🛡️</span>
-          <div>
-            <span class="bg-amber-400 text-black text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full font-sans">
-              सुजाता न्यूट्रीलाइव की आधिकारिक गारंटी
-            </span>
-            <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mt-1">
-              ७. ९०-दिवसीय ग्राहक-संतुष्टि वापसी नीति (90-Day Satisfaction-Based Return Policy)
-            </h2>
-          </div>
-        </div>
-
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4 font-sans">
-          खाद्य सप्लीमेंट आहार और जीवनशैली के साथ धीरे-धीरे काम करते हैं और व्यक्तिगत अनुभव अलग-अलग होता है। सुजाता न्यूट्रीलाइव किसी भी स्वास्थ्य-परिणाम की गारंटी नहीं देता — यह एक खाद्य सप्लीमेंट है, दवा नहीं। हम केवल ग्राहक-संतुष्टि के लिए <strong class="text-white">९०-दिवसीय वापसी नीति</strong> प्रदान करते हैं: यदि आपने दिनचर्या का पालन किया और फिर भी संतुष्ट नहीं हैं, तो नीचे दी गई शर्तों के अनुसार वापसी के लिए हमारी सपोर्ट डेस्क से संपर्क करें।
-        </p>
-
-        <!-- Terms & Conditions Box -->
-        <div class="bg-black/50 border border-white/10 rounded-xl p-4 sm:p-5 text-xs text-gray-300 space-y-2.5 font-sans">
-          <div class="font-bold text-amber-300 text-xs sm:text-sm flex items-center gap-1.5">
-            <span>📋</span> गारंटी के नियम और शर्तें (Terms & Conditions):
-          </div>
-          <ul class="space-y-2 list-none pl-0">
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-400 font-bold">१.</span>
-              <span><strong>९० दिनों का सलग व नियमित सेवन:</strong> ग्राहक ने लगातार ३ महीने (९० दिन) बिना नागा रोजाना भोजन के बाद ताजे पानी के साथ अनुशंसित खुराक ली हो।</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-400 font-bold">२.</span>
-              <span><strong>भरपूर जलयोजन (Hydration):</strong> ओमेगा-7 के उचित अवशोषण और आंतरिक नमी के लिए प्रतिदिन २.५ से ३ लीटर पानी पीना आवश्यक है।</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-400 font-bold">३.</span>
-              <span><strong>आधिकारिक खरीद का प्रमाण:</strong> उत्पाद सुजाता न्यूट्रीलाइव की आधिकारिक वेबसाइट (www.sujatanutrilive.com) या आधिकारिक व्हाट्सएप से खरीदा गया हो (मान्य इनवॉइस / ऑर्डर आईडी)।</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-400 font-bold">४.</span>
-              <span><strong>दावा (Claim) करने की समय सीमा:</strong> ९० दिनों का डोस पूर्ण होने के ७ दिनों के भीतर हमारे हेल्पलाइन नंबर (+91 98347 83503) या व्हाट्सएप पर संपर्क करके दावा दर्ज करें। सत्यापन के लिए उपयोग की गई खाली बोतलें सुरक्षित रखनी होंगी।</span>
-            </li>
-          </ul>
-        </div>
       </article>
 
-      <!-- Section 8: वैज्ञानिक अनुसंधान संदर्भ -->
-      <article class="bg-[#0A1A12] border border-amber-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-2 flex items-center gap-2">
-          <span class="text-amber-400">८.</span> वैज्ञानिक अनुसंधान संदर्भ (Scientific References)
-        </h2>
-        <p class="text-xs sm:text-sm text-gray-300 mb-6 leading-relaxed font-sans">
-          सुजाता सी बकथॉर्न का प्रत्येक स्वास्थ्य लाभ अंतरराष्ट्रीय वैज्ञानिक अनुसंधानों और अधिकृत प्रयोगशाला परीक्षणों द्वारा प्रमाणित है:
-        </p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-sans">
-          <div class="bg-black/40 border border-white/10 rounded-xl p-4 flex flex-col justify-between">
-            <div>
-              <span class="text-amber-400 font-bold text-[11px] uppercase">PubMed Research</span>
-              <h3 class="font-bold text-white text-xs mt-1 mb-1.5">ओमेगा-7 लिपिड अध्ययन</h3>
-              <p class="text-gray-400 text-[11px] leading-relaxed">
-                Composition and physiological effects of Sea Buckthorn lipids (Palmitoleic acid).
-              </p>
-            </div>
-            <a 
-              href="https://pubmed.ncbi.nlm.nih.gov/15309440/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="text-emerald-400 hover:text-emerald-300 text-[11px] font-bold mt-3 inline-block"
-            >
-              PubMed रिपोर्ट देखें (PMID: 15309440) ↗
-            </a>
-          </div>
-
-          <div class="bg-black/40 border border-white/10 rounded-xl p-4 flex flex-col justify-between">
-            <div>
-              <span class="text-emerald-400 font-bold text-[11px] uppercase">Antioxidants Journal</span>
-              <h3 class="font-bold text-white text-xs mt-1 mb-1.5">बायो-एक्टिव्स और स्वास्थ्य गुण</h3>
-              <p class="text-gray-400 text-[11px] leading-relaxed">
-                Bioactive Compounds and Health-Promoting Properties of Sea Buckthorn (Hippophae rhamnoides L.).
-              </p>
-            </div>
-            <a 
-              href="https://pubmed.ncbi.nlm.nih.gov/33669145/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="text-emerald-400 hover:text-emerald-300 text-[11px] font-bold mt-3 inline-block"
-            >
-              रिसर्च पेपर पढ़ें (PMID: 33669145) ↗
-            </a>
-          </div>
-
-          <div class="bg-black/40 border border-amber-500/30 rounded-xl p-4 flex flex-col justify-between bg-amber-950/20">
-            <div>
-              <span class="text-amber-300 font-bold text-[11px] uppercase">FSSAI</span>
-              <h3 class="font-bold text-white text-xs mt-1 mb-1.5">FSSAI सेंट्रल लाइसेंस</h3>
-              <p class="text-gray-400 text-[11px] leading-relaxed">
-                FSSAI सेंट्रल लाइसेंस #11526999001381 के तहत बेचा जाता है। कोई रासायनिक प्रिजर्वेटिव नहीं।
-              </p>
-            </div>
-            <a 
-              href="/science" 
-              class="text-amber-400 hover:text-amber-300 text-[11px] font-bold mt-3 inline-block"
-            >
-              अधिकृत लैब रिपोर्ट देखें →
-            </a>
-          </div>
-        </div>
+      <article class={card}>
+        <h2 class={h2}><span class="text-amber-400">९.</span> संदर्भ (References)</h2>
+        <ul class="space-y-2 text-xs sm:text-sm text-gray-300 font-sans">
+          <li>Bioactive Compounds and Health-Promoting Properties of Sea Buckthorn (Hippophae rhamnoides L.), Antioxidants, 2021. <a href="https://pubmed.ncbi.nlm.nih.gov/33669145/" target="_blank" rel="noopener noreferrer" class={link}>PubMed 33669145 ↗</a></li>
+          <li>Composition and physiological effects of sea buckthorn lipids, J Nutr Biochem, 2004. <a href="https://pubmed.ncbi.nlm.nih.gov/15309440/" target="_blank" rel="noopener noreferrer" class={link}>PubMed 15309440 ↗</a></li>
+          <li>सुजाता सी बकथॉर्न कैप्सूल की जानकारी: बोतल का लेबल (बैच SV/CB/004)।</li>
+        </ul>
+        <p class="mt-4 text-xs text-gray-500 font-sans">यह जानकारी केवल शिक्षा के लिए है। यह उत्पाद किसी रोग का निदान, उपचार या इलाज नहीं है। स्वास्थ्य संबंधी सलाह के लिए अपने डॉक्टर से मिलें।</p>
       </article>
 
-      <!-- Direct buy: closing reminder -->
       <LearnBuyCard
         handle="sujata-sea-buckthorn-capsules"
         lang="hi"
         placement="hindi-bottom"
         compact={true}
-        heading="सुजाता हिमालयन सी बकथॉर्न कैप्सूल्स (60 वेज कैप्सूल्स)"
+        heading="सुजाता सी बकथॉर्न कैप्सूल्स (60 वेज कैप्सूल्स)"
       />
 
     </div>

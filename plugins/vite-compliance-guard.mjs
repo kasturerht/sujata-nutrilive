@@ -163,6 +163,37 @@ const RULES = [
     pattern: /21\.4\s*%|२१\.४\s*%|\d[\d,]*\s*(?:units?|U)\s*\/\s*kg|\d+\s*%\+?\s*(?:active\s+|natural\s+|purified\s+)?fulvic|fulvic\s+acid\s*\(?\s*(?:standardi[sz]ed\s+to\s*)?(?:&gt;|>)?\s*\d+\s*%|84\+?\s*(?:ionic|trace)|(?:palmitoleic|omega[\s-]*7|ओमेगा\s*७)[^.]{0,25}?[\d०-९]+\s*[-–]\s*[\d०-९]+\s*%|[\d०-९]+\s*[-–]\s*[\d०-९]+\s*%\s*(?:palmitoleic|omega[\s-]*7)/i,
     why: 'Phycocyanin / SOD / fulvic-acid / trace-mineral figure without a lab report on file. Remove the number.'
   },
+  // ---- Sea buckthorn: label facts only (owner decision 02-12-2026) ----------
+  // The bottle label is the only source: 500 mg extract per 0.5 g veg capsule, no origin or extraction
+  // documents on file, no omega-7 figure. Slugs (pure-himalayan-sea-buckthorn-…) are not matched.
+  {
+    id: 'sb-unverified-origin',
+    pattern: /(?<![-\/\w])(?:himalayan|himalayas|ladakh|हिमालय\S*|लद्दाख\S*|लडाख\S*)(?![-\w])[^.।\n<]{0,40}(?:sea[\s]+buckthorn|सी\s*बक[थ]ॉर्न)|(?:sea[\s]+buckthorn|सी\s*बक[थ]ॉर्न)[^.।\n<]{0,40}(?<![-\/\w])(?:himalayan|himalayas|ladakh|हिमालय\S*|लद्दाख\S*|लडाख\S*)(?![-\w])/i,
+    why: 'Sea buckthorn origin (Himalayan / Ladakh) has no document on file. Use label facts only.'
+  },
+  {
+    id: 'sb-unverified-process',
+    pattern: /(?:cold[\s-]*press\w*|कोल्ड[\s-]*प्रेस्?\S*|sub[\s-]*40|below\s*40\s*°?\s*C|under\s*40\s*°?\s*C)[^.।\n<]{0,60}(?:sea[\s]+buckthorn|सी\s*बक[थ]ॉर्न|omega[\s-]*7)|(?:sea[\s]+buckthorn|सी\s*बक[थ]ॉर्न)[^.।\n<]{0,60}(?:cold[\s-]*press\w*|कोल्ड[\s-]*प्रेस्?\S*)/i,
+    why: 'Sea buckthorn extraction method has no document on file.'
+  },
+  {
+    id: 'sb-unverified-figure',
+    pattern: /12\s*(?:x|×|times)\s*(?:more\s+)?vitamin\s*c|vitamin\s*c[^.<]{0,20}12\s*(?:x|×|times)|190\s*\+?\s*(?:bioactive|nutrients?|compounds?|actives)|12,?000\s*\+?\s*(?:feet|ft)|3\s*[x×]\s*higher|१९०\s*(?:पेक्षा|से)|१२\s*गुना|12\s*गुना/i,
+    why: 'Unverified sea buckthorn figure (12× vitamin C, 190+ compounds, 12,000 ft, 3× absorption).',
+    scanRaw: true
+  },
+  {
+    id: 'doctor-recommends-devanagari',
+    pattern: /डॉक्टर(?:्स)?\s+(?:शिफारस\s+करतात|सलाह\s+देते\s+हैं|सुझाते\s+हैं|रेकमेंड)/,
+    why: 'Hindi/Marathi "doctors recommend" endorsement (Maharashtra FDA Nov-2026).',
+    scanRaw: true
+  },
+  {
+    id: 'false-manufacturer-claim',
+    pattern: /Direct\s+D2C\s+Manufacturer/i,
+    why: 'Sujata Nutrilive is the marketer; Spiru Swastha India Pvt Ltd manufactures.',
+    scanRaw: true
+  },
   // ---- Schema-field rules (run against raw file, not stripped text) --------
   {
     id: 'schema-medicalcondition',
@@ -206,7 +237,8 @@ function sentenceList(text) {
   return text.match(/[^.!?।\n]+[.!?।\n]/g) || [text];
 }
 
-const SKIP_FILE_RE = /(claims-guard\.ts|vite-compliance-guard\.mjs)$/;
+// seo-change-log.json records past titles verbatim (an audit trail), so it is not live copy.
+const SKIP_FILE_RE = /(claims-guard\.ts|vite-compliance-guard\.mjs|seo-change-log\.json)$/;
 const SCAN_FILE_RE = /\.(astro|ts|tsx|js|jsx|mjs|md|mdx|json)$/i;
 const SCAN_DIRS = ['src/pages', 'src/components', 'src/layouts', 'src/lib', 'src/content', 'src/data', 'src/config'];
 

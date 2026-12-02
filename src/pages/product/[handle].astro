@@ -9,6 +9,8 @@ import { getJudgeMeSsrData, parseJudgeMeRating } from '../../lib/judgeme-ssr';
 import { resolveDynamicProductEntity } from '../../lib/product-entity-resolver';
 import { getCatalogProducts, formatINR as formatCatalogINR } from '../../lib/catalog';
 import { scrubClaims, hasClaim } from '../../lib/claims-guard';
+import { SEA_BUCKTHORN_LABEL } from '../../config/lab-reports.mjs';
+import SeaBuckthornLabelFacts from '../../components/SeaBuckthornLabelFacts.astro';
 
 const shopifyDomain = import.meta.env.PUBLIC_SHOPIFY_STOREFRONT_DOMAIN || "tvczdq-nu.myshopify.com";
 
@@ -17,6 +19,7 @@ const shopifyDomain = import.meta.env.PUBLIC_SHOPIFY_STOREFRONT_DOMAIN || "tvczd
 const liveCopyCatalog = await getCatalogProducts(['sujata-sea-buckthorn-capsules']);
 const seaBuckthornPrice = liveCopyCatalog['sujata-sea-buckthorn-capsules'].variants[0].price;
 const seaBuckthornPerDay = `₹${Math.round(seaBuckthornPrice / 30)}/day`;
+const SB_SCHEMA_DESCRIPTION = `Sujata Sea Buckthorn Capsules: 60 vegetarian capsules, each 0.5 g capsule containing 500 mg sea buckthorn (Hippophae rhamnoides) extract. Label dose: ${SEA_BUCKTHORN_LABEL.dose}. Serving size 2 capsules, 30 servings per bottle. Per capsule (label): omega-3 fatty acid 70.1 mg, omega-6 137 mg, omega-9 96.3 mg, vitamin C 4.5 mg, 0 g sugar. Manufactured by ${SEA_BUCKTHORN_LABEL.manufacturer} (Manufacturer FSSAI Lic. ${SEA_BUCKTHORN_LABEL.manufacturerFssai}); marketed by Sujata Nutrilive Agrotech, Nashik (FSSAI Central License ${SEA_BUCKTHORN_LABEL.brandFssai}).`;
 const storefrontToken = import.meta.env.PUBLIC_SHOPIFY_STOREFRONT_TOKEN || "7e0a0176aede63ce4c6b199e18684018";
 
 const { handle: rawHandle } = Astro.params;
@@ -167,8 +170,8 @@ const productLocalGalleryMap: Record<string, Array<{ url: string; altText: strin
     { url: '/products/sujata-spirulina-capsules-how-to-use.jpg', altText: 'How to Use Spirulina Capsules' }
   ],
   'sujata-sea-buckthorn-capsules': [
-    { url: '/products/sujata-sea-buckthorn-capsules-bottle.jpg', altText: 'Sujata Sea Buckthorn Capsules' },
-    { url: '/products/sujata-sea-buckthorn-capsules-rustic.jpg', altText: 'Nature Secret for Heart & Skin' },
+    // Rustic poster removed 02-12-2026: AI-generator watermark and a "heart, skin & immunity" overlay.
+    { url: '/products/sujata-sea-buckthorn-capsules-bottle.jpg', altText: 'Sujata Sea Buckthorn Capsules, 60 veg capsules, 500 mg extract each' },
   ],
   'sujata-plant-based-vitamin-b12': [
     { url: '/products/sujata-plant-based-b12-bottle.png', altText: 'Sujata Plant-Based Vitamin B12 90 Vegetarian Capsules' },
@@ -253,6 +256,9 @@ if (images.length === 0) {
     }
   }
 }
+// Shopify still holds the rustic sea buckthorn poster (AI watermark + health-claim overlay); never render it.
+images = images.filter((img: any) => !/sea-buckthorn-capsules-rustic/i.test(img?.url || ''));
+const isSeaBuckthornPdp = /^(sujata-)?sea-buckthorn-capsules$/.test((handle || '').toLowerCase());
 const primaryImage = images[0];
 // Shopify CDN serves resized images via ?width=; originals are up to 2000px / 600 KB.
 const sizedImg = (url: string | undefined, w: number) => {
@@ -328,14 +334,15 @@ const productClinicalDossierMap: Record<string, { ingredients: any[]; timeline: 
   },
   'sujata-sea-buckthorn-capsules': {
     ingredients: [
-      { symbol: "Ω-7", name: "Rare Palmitoleic Acid (Omega 7)", desc: "A rare fatty acid found in sea buckthorn fruit oil; few other plants contain it in meaningful amounts.", color: "text-amber-400", border: "border-amber-500/30" },
-      { symbol: "Ω-369", name: "Omegas 3, 6 & 9 Spectrum", desc: "Sea buckthorn seed and fruit oil naturally contain all three, alongside Omega-7.", color: "text-orange-400", border: "border-orange-500/30" },
-      { symbol: "Vit C", name: "Natural Fruit Antioxidants", desc: "Sea buckthorn berries are naturally rich in vitamin C, carotenoids and vitamin E; the amount in an extract varies by batch.", color: "text-yellow-400", border: "border-yellow-500/30" },
-      { symbol: "Fla", name: "Bioactive Flavonoids", desc: "Plant flavonoids such as isorhamnetin and quercetin occur naturally in sea buckthorn fruit.", color: "text-emerald-400", border: "border-emerald-500/30" }
+      // Label facts only (bottle label, batch SV/CB/004, Nov 2026). The label lists no omega-7 figure.
+      { symbol: "500mg", name: "Sea Buckthorn Extract", desc: "Each 0.5 g veg capsule contains 500 mg sea buckthorn (Hippophae rhamnoides) extract powder. It is not an oil softgel.", color: "text-amber-400", border: "border-amber-500/30" },
+      { symbol: "Ω-3·6·9", name: "Omega 3, 6 & 9 (label)", desc: "Per capsule: omega-3 fatty acid 70.1 mg, omega-6 137 mg, omega-9 96.3 mg. Total fat 0.47 g.", color: "text-orange-400", border: "border-orange-500/30" },
+      { symbol: "C·E·A", name: "Vitamins (label)", desc: "Per capsule: vitamin C 4.5 mg, vitamin E 0.35 mg, vitamin A 3.55 mcg.", color: "text-yellow-400", border: "border-yellow-500/30" },
+      { symbol: "0g", name: "Sugar & Trans Fat", desc: "0 g sugar and 0 g trans fat per capsule. 4.3 kcal per capsule. Vegetarian capsule shell.", color: "text-emerald-400", border: "border-emerald-500/30" }
     ],
     timeline: [
-      { time: "Week 01", title: "Start the Routine", desc: "One capsule twice a day after meals, with water." },
-      { time: "Week 02", title: "Build Consistency", desc: "Take it daily with food; fat-soluble nutrients are absorbed better alongside a meal." },
+      { time: "Week 01", title: "Start the Routine", desc: "One capsule twice a day with water after meals, or as directed by your physician." },
+      { time: "Week 02", title: "Build Consistency", desc: "Take it at the same meals each day so it becomes a habit." },
       { time: "Day 30+", title: "Review How You Feel", desc: "Most people judge a supplement after 4 to 8 weeks of regular use; results vary between individuals." }
     ]
   },
@@ -472,27 +479,27 @@ const productClinicalDossierMap: Record<string, { ingredients: any[]; timeline: 
   'sujata-spirulina-sea-buckthorn-combo': {
     ingredients: [
       { symbol: "Spi", name: "Pure Spirulina (Tablets)", desc: "Delivers 62.39% complete vegan protein (IS 7219) and natural plant iron.", color: "text-emerald-400", border: "border-emerald-500/30" },
-      { symbol: "SBT", name: "Himalayan Sea Buckthorn", desc: "Provides rare Omega 7, 3, 6, 9 and natural Vitamin C for skin glow and heart health.", color: "text-orange-400", border: "border-orange-500/30" },
-      { symbol: "Ph-Fla", name: "Dual Bio-Shield", desc: "Synergy of Phycocyanin and Flavonoids creates a 360° antioxidant defense against aging.", color: "text-cyan-400", border: "border-cyan-500/30" },
-      { symbol: "Syn", name: "360° Ayurvedic Synergy", desc: "Comprehensive superfood combination that addresses energy, immunity, skin, and vitality.", color: "text-amber-400", border: "border-amber-500/30" }
+      { symbol: "SBT", name: "Sea Buckthorn Extract (Capsules)", desc: "500 mg sea buckthorn extract per 0.5 g veg capsule. The label lists omega 3, 6 and 9 fatty acids and vitamin C per capsule.", color: "text-orange-400", border: "border-orange-500/30" },
+      { symbol: "Veg", name: "Vegetarian", desc: "Spirulina tablets and vegetarian sea buckthorn capsules; no gelatin.", color: "text-cyan-400", border: "border-cyan-500/30" },
+      { symbol: "₹", name: "One Pack", desc: "Both products in one order, priced below buying them separately.", color: "text-amber-400", border: "border-amber-500/30" }
     ],
     timeline: [
-      { time: "Week 01", title: "Synergistic Energy Surge", desc: "Natural plant iron and omega fatty acids combine to boost daily stamina and mental sharpness." },
-      { time: "Week 02", title: "Immunity & Radiant Skin", desc: "Omega 7 hydrates dermal layers from within while antioxidants fortify immune defense." },
-      { time: "Day 30+", title: "360° Complete Wellness", desc: "Optimal cardiovascular wellness, radiant skin elasticity, and sustained high energy." }
+      { time: "Week 01", title: "Start Both Routines", desc: "Follow the dose printed on each label. Sea buckthorn: 1 capsule twice a day after meals." },
+      { time: "Week 02", title: "Build Consistency", desc: "Take them at the same meals each day so the routine sticks." },
+      { time: "Day 30+", title: "Review How You Feel", desc: "Most people judge a supplement after 4 to 8 weeks of regular use; results vary between individuals." }
     ]
   },
   'sujata-spirulina-sea-buckthorn-combo-pack': {
     ingredients: [
       { symbol: "Spi", name: "Pure Spirulina (Veg Capsules)", desc: "Delivers 62.39% complete vegan protein (IS 7219) and natural plant iron in odorless plant capsules.", color: "text-emerald-400", border: "border-emerald-500/30" },
-      { symbol: "SBT", name: "Himalayan Sea Buckthorn (Capsules)", desc: "Provides rare Omega 7, 3, 6, 9 and natural Vitamin C for radiant skin glow, gut mucosal hydration, and heart health.", color: "text-orange-400", border: "border-orange-500/30" },
-      { symbol: "Ph-Fla", name: "Dual Bio-Shield", desc: "Synergy of Phycocyanin and Flavonoids creates a 360° antioxidant defense against cellular aging.", color: "text-cyan-400", border: "border-cyan-500/30" },
-      { symbol: "Syn", name: "360° Cellular Synergy", desc: "100% Vegetarian Capsules combo delivering sustained energy, deep hydration, and immune protection with zero bitter aftertaste.", color: "text-amber-400", border: "border-amber-500/30" }
+      { symbol: "SBT", name: "Sea Buckthorn Extract (Capsules)", desc: "500 mg sea buckthorn extract per 0.5 g veg capsule. The label lists omega 3, 6 and 9 fatty acids and vitamin C per capsule.", color: "text-orange-400", border: "border-orange-500/30" },
+      { symbol: "Veg", name: "Vegetarian Capsules", desc: "Both products come in vegetarian capsules; no gelatin.", color: "text-cyan-400", border: "border-cyan-500/30" },
+      { symbol: "₹", name: "One Pack", desc: "Both products in one order, priced below buying them separately.", color: "text-amber-400", border: "border-amber-500/30" }
     ],
     timeline: [
-      { time: "Week 01", title: "Synergistic Energy Surge", desc: "Natural plant iron and omega fatty acids combine to boost daily stamina and mental sharpness." },
-      { time: "Week 02", title: "Immunity & Radiant Skin", desc: "Omega 7 hydrates dermal layers from within while antioxidants fortify immune defense." },
-      { time: "Day 30+", title: "360° Complete Wellness", desc: "Optimal cardiovascular wellness, radiant skin elasticity, and sustained high energy." }
+      { time: "Week 01", title: "Start Both Routines", desc: "Follow the dose printed on each label. Sea buckthorn: 1 capsule twice a day after meals." },
+      { time: "Week 02", title: "Build Consistency", desc: "Take them at the same meals each day so the routine sticks." },
+      { time: "Day 30+", title: "Review How You Feel", desc: "Most people judge a supplement after 4 to 8 weeks of regular use; results vary between individuals." }
     ]
   }
 };
@@ -1026,6 +1033,19 @@ const productNutritionMap: Record<string, any> = {
     "fatContent": "0.06 g",
     "ironContent": "0.291 mg"
   },
+  // Bottle label: serving size 2 capsules (2 × 0.5 g); figures are 2 × the label's per-capsule values.
+  'sujata-sea-buckthorn-capsules': {
+    "@type": "NutritionInformation",
+    "servingSize": "2 Veg Capsules (1 g)",
+    "calories": "8.6 kcal",
+    "fatContent": "0.94 g",
+    "saturatedFatContent": "0.16 g",
+    "transFatContent": "0 g",
+    "cholesterolContent": "0 mg",
+    "proteinContent": "0.0016 g",
+    "carbohydrateContent": "0.054 g",
+    "sugarContent": "0 g"
+  },
   'sujata-spirulina-capsules': {
     "@type": "NutritionInformation",
     "servingSize": "2 Veg Capsules (1,000 mg)",
@@ -1105,7 +1125,7 @@ const productSchema = {
   "@type": "Product",
   "@id": `${canonicalURL}#product`,
   "name": productTitle,
-  "description": rawCleanDescription,
+  "description": isSeaBuckthornPdp ? SB_SCHEMA_DESCRIPTION : rawCleanDescription,
   "image": structuredImages,
   "sku": dynamicPrimaryEntity.sku || primaryIdentifiers.sku,
   "mpn": dynamicPrimaryEntity.mpn || primaryIdentifiers.mpn,
@@ -1136,8 +1156,9 @@ const productSchema = {
     "@type": "Brand",
     "name": BRAND_CONFIG.brandName || "Sujata Nutrilive"
   },
-  // Spiru Swastha is the documented contract manufacturer for the spirulina formats only (lab dossier).
-  ...(/spirulina-(tablets|capsules|powder)/.test(handle || '') ? {
+  // Spiru Swastha is the documented contract manufacturer for the spirulina formats (lab dossier) and for
+  // sea buckthorn capsules (bottle label, 02-12-2026).
+  ...(/spirulina-(tablets|capsules|powder)|sea-buckthorn-capsules/.test(handle || '') ? {
     "manufacturer": {
       "@type": "Organization",
       "name": "Spiru Swastha India Pvt Ltd",
@@ -1199,58 +1220,69 @@ const productSeoConfigMap: Record<string, {
     rows: Array<{ feature: string; sujata: string; generic: string; competitors: string }>;
   };
 }> = {
+  // Sea buckthorn: label facts only (bottle label, 02-12-2026). No origin, extraction-method, omega-7 or
+  // benefit claims; no competitor comparison. The rendered FAQ also feeds the FAQPage schema.
   'sujata-sea-buckthorn-capsules': {
-    seoTitle: `Sea Buckthorn Capsules (60 Veg Caps) — Pure Himalayan Omega 7, 3, 6, 9 | ${seaBuckthornPerDay} • Sujata Nutrilive`,
-    metaDescription: 'Buy 100% wild-crafted Himalayan Sea Buckthorn Capsules in India. Nature\'s richest plant source of rare Omega-7 for glowing skin, mucosal hydration & immunity. Free COD.',
-    badgeHeading: '🏔️ 100% Pure Himalayan Sea Buckthorn (Rare Plant Omega-7)',
+    seoTitle: `Sea Buckthorn Capsules 500mg, 60 Veg Caps | Sujata Nutrilive`,
+    metaDescription: `Sea buckthorn extract capsules: 500 mg per veg capsule, 60 per bottle (30 days at 1 capsule twice a day). ${formatCatalogINR(seaBuckthornPrice)}, FSSAI licensed, free COD.`,
+    badgeHeading: '60 Veg Capsules • 500 mg Sea Buckthorn Extract Each',
     faqs: [
       {
-        question: "What is Sea Buckthorn and why is it known as the Himalayan 'Wonder Berry'?",
-        answer: "Sea Buckthorn (Hippophae rhamnoides) is a hardy golden berry harvested at 12,000+ feet in the pristine Himalayas of Ladakh. It is nature's richest plant source of rare Omega-7 (Palmitoleic acid), along with Omegas 3, 6, 9, 190+ bioactive compounds, and 12 times more Vitamin C than oranges.",
-        tag: "Scientific Botanical Fact"
+        question: "What is in one Sujata Sea Buckthorn capsule?",
+        answer: "Each 0.5 g vegetarian capsule contains 500 mg sea buckthorn (Hippophae rhamnoides) extract. Per capsule the label lists 4.3 kcal, 0.47 g total fat, omega-3 fatty acid 70.1 mg, omega-6 137 mg, omega-9 96.3 mg, vitamin C 4.5 mg, vitamin E 0.35 mg, vitamin A 3.55 mcg and 0 g sugar. The full nutrition table is printed on the bottle and shown on this page.",
+        tag: "From the label"
       },
       {
-        question: "Which company Sea Buckthorn is best in India?",
-        answer: "Sujata Nutrilive is widely chosen as a premium option in India because, unlike commercial liquid juices that contain 70%+ water, chemical preservatives (sodium benzoate) and added sugar, Sujata delivers 100% pure wild-crafted Himalayan berry extract in vegetarian cellulose capsules. Cold-pressed under 40°C, zero added sugar, and backed by a 90-Day Satisfaction Return Policy (see /refund-policy for terms).",
-        tag: "Comparative Evaluation"
-      },
-      {
-        question: "How and when should I consume Sea Buckthorn Capsules? (Dosage & Timing)",
-        answer: "Take 1 to 2 capsules daily with lukewarm water, 20-30 minutes after your morning breakfast. Consistency for 30 to 60 days allows the rare Omega-7 fatty acids to deeply rejuvenate mucosal membranes, soothe internal dryness, and restore dermal collagen elasticity.",
-        tag: "Doctor & Clinical Protocol"
+        question: "How should I take Sea Buckthorn Capsules?",
+        answer: "The label says: 1 capsule twice a day with water after the meals, or as directed by the physician. The serving size is 2 capsules, so a bottle of 60 has 30 servings and lasts 30 days.",
+        tag: "How to take"
       },
       {
         question: "What is the price of Sujata Sea Buckthorn Capsules in India?",
-        answer: `Sujata Sea Buckthorn Capsules are priced at ${formatCatalogINR(seaBuckthornPrice)} for a full 60-capsule bottle (about ${seaBuckthornPerDay.replace("/day", " per day")}).` + " Delivery is free on every order across India, cash on delivery is available, and UPI payments get an instant 10% discount.",
-        tag: "Commercial & Delivery Assurance"
+        answer: `A bottle of 60 capsules costs ${formatCatalogINR(seaBuckthornPrice)} (MRP ₹${SEA_BUCKTHORN_LABEL.mrp}, inclusive of all taxes), which is about ${seaBuckthornPerDay.replace("/day", " a day")} at the label dose.` + " Delivery is free across India, cash on delivery is available, and UPI payments get an instant 10% discount.",
+        tag: "Price & delivery"
       },
       {
-        question: "Sea buckthorn kya hota hai / kya hai in hindi?",
-        answer: "सी बकथॉर्न हिमालय की वादियों (लद्दाख) में उगने वाली एक सुनहरी बेरी है। यह त्वचा में प्राकृतिक चमक (Skin Glow), आंतरिक रूखेपन (Dryness) को दूर करने और रोग प्रतिरोधक क्षमता (Immunity) बढ़ाने के लिए ओमेगा-7 का सबसे शक्तिशाली शाकाहारी स्रोत है।",
-        tag: "Hindi Vernacular FAQ"
+        question: "Are these sea buckthorn oil softgels?",
+        answer: "No. Sujata Sea Buckthorn Capsules are vegetarian capsules filled with sea buckthorn extract powder (500 mg per capsule). They are not oil softgels and contain no gelatin.",
+        tag: "Format"
       },
       {
-        question: "Sea Buckthorn in Marathi: सी बकथॉर्न म्हणजे काय, कशासाठी वापरतात आणि याचे काय फायदे आहेत?",
-        answer: "सी बकथॉर्न हे लद्दाखच्या हिमालयात अत्यंत थंड हवेत नैसर्गिकरित्या उगवणारे दुर्मिळ सुवर्ण-सुपरफूड आहे. यात वनस्पती जगतातील सर्वात जास्त नैसर्गिक ओमेगा-७, व्हिटॅमिन सी आणि १९० पेक्षा जास्त पोषक घटक असतात. हे चेहऱ्यावर नैसर्गिक ग्लो आणण्यासाठी, डोळे व घशाचा कोरडेपणा थांबवण्यासाठी आणि पचनसंस्था निरोगी ठेवण्यासाठी डॉक्टर शिफारस करतात. सुजाता सी बकथॉर्न कॅप्सूल्स १००% शाकाहारी असून यात कोणतीही साखर किंवा केमिकल नसते.",
-        tag: "Marathi Vernacular Moat"
+        question: "Who should not take sea buckthorn capsules without asking a doctor?",
+        answer: "Ask your doctor first if you are pregnant or breastfeeding, if you take blood-thinning medicines, if you have surgery coming up, if you have any medical condition or take regular medicines, or if you have ever reacted to sea buckthorn. Keep out of reach of children. This is a food supplement, not a medicine.",
+        tag: "Safety"
       },
       {
-        question: "Why choose Sujata Sea Buckthorn Capsules over Patanjali or generic bottled juices?",
-        answer: "Bottled juices (including Patanjali or supermarket syrups) oxidize rapidly once unsealed, often contain artificial sodium benzoate preservatives, and taste harshly sour. Sujata's vegetarian enteric capsules protect fragile Omega-7 fatty acids from oxidation and stomach acid, delivering 3x higher cellular absorption with zero sourness or stomach burn.",
-        tag: "Purity vs Diluted Juices"
+        question: "Capsules or sea buckthorn juice: which should I choose?",
+        answer: "It depends on your routine. A capsule gives a fixed, measured amount (500 mg extract each) and is easy to carry. Juices are measured by the spoon or millilitre, and their sugar, preservative and storage details differ by brand, so read the juice label. Our capsules list 0 g sugar per capsule on the label.",
+        tag: "Format"
+      },
+      {
+        question: "Who makes Sujata Sea Buckthorn Capsules, and what are the FSSAI numbers?",
+        answer: `They are manufactured by ${SEA_BUCKTHORN_LABEL.manufacturer} (Manufacturer FSSAI Lic. ${SEA_BUCKTHORN_LABEL.manufacturerFssai}) and marketed by Sujata Nutrilive Agrotech, Nashik (FSSAI Central License ${SEA_BUCKTHORN_LABEL.brandFssai}). Best before: ${SEA_BUCKTHORN_LABEL.bestBefore}.`,
+        tag: "Licences"
+      },
+      {
+        question: "Can I take sea buckthorn capsules with spirulina?",
+        answer: "Both are food supplements and many customers order them together; our spirulina + sea buckthorn combo packs bundle the two. Follow the dose on each label, and ask your doctor first if you take regular medicines.",
+        tag: "Routine"
+      },
+      {
+        question: "सी बकथॉर्न कैप्सूल कैसे लें और एक बोतल कितने दिन चलती है?",
+        answer: "लेबल के अनुसार: दिन में दो बार 1 कैप्सूल, भोजन के बाद पानी के साथ, या चिकित्सक के निर्देशानुसार। हर कैप्सूल (0.5 ग्राम) में 500 मि.ग्रा. सी बकथॉर्न एक्सट्रैक्ट है। 60 कैप्सूल की बोतल 30 दिन चलती है।",
+        tag: "हिंदी"
+      },
+      {
+        question: "सी बकथॉर्न कॅप्सूल कसे घ्यावे आणि एक बाटली किती दिवस पुरते?",
+        answer: "लेबलनुसार: दिवसातून दोन वेळा 1 कॅप्सूल, जेवणानंतर पाण्यासोबत, किंवा डॉक्टरांनी सांगितल्याप्रमाणे. प्रत्येक कॅप्सूलमध्ये (0.5 ग्रॅम) 500 मि.ग्रॅ. सी बकथॉर्न अर्क असतो. 60 कॅप्सूलची बाटली 30 दिवस पुरते.",
+        tag: "मराठी"
+      },
+      {
+        question: "What if the product does not suit me?",
+        answer: "Orders are covered by our 90-day return policy; see /refund-policy for the terms.",
+        tag: "Returns"
       }
-    ],
-    comparisonTable: {
-      title: "Why Indian Health Enthusiasts Choose Sujata Over Liquid Juices",
-      subtitle: "Side-by-side scientific comparison of pure cold-pressed capsules vs commercial bottled syrups",
-      rows: [
-        { feature: "Form & Delivery", sujata: "100% Pure Vegetarian Capsules", generic: "Liquid Juices (70%+ Water)", competitors: "Standard Gelatin Shells" },
-        { feature: "Added Sugar & Preservatives", sujata: "0.00g Sugar, Zero Sodium Benzoate", generic: "Often sweetened with added sugar/flavors", competitors: "Chemical stabilizers added" },
-        { feature: "Source & Sourcing Height", sujata: "Wild-Crafted Ladakh Himalayas (12,000+ ft)", generic: "Commercial Farm Cultivation", competitors: "Unknown third-party brokers" },
-        { feature: "Omega-7 Bioactive Retention", sujata: "Sub-40°C Cold Press (190+ Actives Intact)", generic: "Heat Pasteurized (Severe lipid loss)", competitors: "High heat spray dried" },
-        { feature: "Daily Cost & Return Policy", sujata: `About ${seaBuckthornPerDay} + 90-Day Satisfaction Return`, generic: "₹25–₹35/day (Spills & oxidizes)", competitors: "₹30+/day with strict return rules" }
-      ]
-    }
+    ]
   },
   'sujata-spirulina-capsules': {
     seoTitle: 'Spirulina Capsules India (60 Veg Caps) — 100% Pure 62.39% Plant Protein & Iron | Sujata Nutrilive',
@@ -1465,12 +1497,12 @@ const productSeoConfigMap: Record<string, {
   },
   'sujata-spirulina-sea-buckthorn-combo-pack': {
     seoTitle: 'Spirulina & Sea Buckthorn Synergy Combo Pack (100% Veg Capsules) — ₹1,050 | Sujata Nutrilive',
-    metaDescription: '100% Vegetarian Capsule Synergy: Pure Spirulina Veg Capsules (62.39% Bio-Protein) + Wild Sea Buckthorn Oil Capsules (Omega-7 & Vit C). Complete cellular energy & collagen glow. ₹1,050 with Free COD.',
+    metaDescription: '100% Vegetarian Capsule Synergy: Pure Spirulina Veg Capsules (62.39% Bio-Protein) + Sea Buckthorn Extract Capsules (500 mg each). ₹1,050 with Free COD.',
     badgeHeading: '⭐ 100% Vegetarian Capsule Synergy (Spirulina + Sea Buckthorn)',
     faqs: [
       {
         question: "Why choose the Sujata 100% Veg Capsules Combo Pack?",
-        answer: "This Combo Pack contains 100% plant-based vegetarian cellulose capsules (Pullulan/HPMC) for both pure Spirulina and Himalayan Sea Buckthorn berry oil. It offers zero bitter taste, rapid gastric absorption within 5-8 minutes, and complete 360° cellular wellness with 62.39% bio-protein and rare Omega-7.",
+        answer: "This Combo Pack contains vegetarian capsules of both pure Spirulina (62.39% protein, NABL report) and sea buckthorn extract (500 mg per capsule). Capsules avoid the taste of spirulina powder and are easy to carry.",
         tag: "Veg Capsule Synergy"
       },
       {
@@ -1531,12 +1563,12 @@ const productSeoConfigMap: Record<string, {
   },
   'sujata-spirulina-sea-buckthorn-combo': {
     seoTitle: 'Daily Super Immunity Combo (Spirulina Tablets + Sea Buckthorn) — ₹950 | Sujata Nutrilive',
-    metaDescription: 'Pure Spirulina Tablets (0% Binders, 62.39% Bio-Protein) + Wild Himalayan Sea Buckthorn Capsules (Omega-7 & Vit C). 360° cellular immunity & all-day clean energy from ₹950. Free COD.',
-    badgeHeading: '⭐ Dual Formulation: 0% Chemical Binder Tablets + Wild Himalayan Capsules',
+    metaDescription: 'Pure Spirulina Tablets (0% Binders, 62.39% Bio-Protein) + Sea Buckthorn Extract Capsules (500 mg each). From ₹950. Free COD.',
+    badgeHeading: '⭐ Spirulina Tablets + Sea Buckthorn Extract Capsules',
     faqs: [
       {
         question: "What is included in the Sujata Daily Super Immunity Combo (Tablets + Capsules)?",
-        answer: "This combo delivers 100% pure cold-compressed Spirulina Tablets (500mg, zero chemical binders or talc, 62.39% bio-protein, NABL IS 7219) paired with Wild Himalayan Sea Buckthorn Capsules (500mg, pure berry oil rich in Omega-7, 3, 6, 9 & natural Vitamin C). Choose between 90 Tablets + 60 Capsules (₹950) or 120 Tablets + 60 Capsules (₹1,099).",
+        answer: "This combo delivers 100% pure cold-compressed Spirulina Tablets (500mg, zero chemical binders or talc, 62.39% bio-protein, NABL IS 7219) paired with Sea Buckthorn Capsules (500 mg sea buckthorn extract per veg capsule). Choose between 90 Tablets + 60 Capsules (₹950) or 120 Tablets + 60 Capsules (₹1,099).",
         tag: "Tablets Formulation"
       },
       {
@@ -1546,7 +1578,7 @@ const productSeoConfigMap: Record<string, {
       },
       {
         question: "What are the clinical cellular synergy benefits of Spirulina Tablets with Sea Buckthorn?",
-        answer: "Spirulina tablets deliver 62.39% bio-protein and 290.89 mg/kg plant iron (NABL tested IS 7219) to restore red blood cell oxygenation and combat chronic fatigue. Sea Buckthorn capsules are a natural source of Omega-7, 3, 6 & 9 and vitamin C. Together, they create 360° inner vitality and outer skin radiance.",
+        answer: "Spirulina tablets deliver 62.39% bio-protein and 290.89 mg/kg plant iron (NABL tested IS 7219) to restore red blood cell oxygenation and combat chronic fatigue. Sea Buckthorn capsules contain 500 mg sea buckthorn extract each; the label lists omega 3, 6 and 9 fatty acids and vitamin C. Together, they create 360° inner vitality and outer skin radiance.",
         tag: "Cellular Synergy"
       },
       {
@@ -1562,7 +1594,7 @@ const productSeoConfigMap: Record<string, {
     ],
     comparisonTable: {
       title: "सुजाता डेली सुपर इम्युनिटी कॉम्बो (टॅब्लेट्स + कॅप्सूल) विरुद्ध सिंथेटिक मल्टिव्हिटॅमिन्स",
-      subtitle: "वैज्ञानिक तुलना: १००% शुद्ध मायक्रोअल्गी गोळ्या + हिमालयीन बेरी ऑइल विरुद्ध केमिकल गोळ्या",
+      subtitle: "वैज्ञानिक तुलना: १००% शुद्ध मायक्रोअल्गी गोळ्या + सी बकथॉर्न अर्क कॅप्सूल विरुद्ध केमिकल गोळ्या",
       col2Title: "Sujata Immunity Combo (Tablets + Caps)",
       col3Title: "Generic Multivitamins & Iron Pills",
       col4Title: "Synthetic Chemical Boosters",
@@ -1602,12 +1634,12 @@ const productSeoConfigMap: Record<string, {
   },
   'spirulina-sea-buckthorn-combo': {
     seoTitle: 'Daily Super Immunity Combo (Spirulina Tablets + Sea Buckthorn) — ₹950 | Sujata Nutrilive',
-    metaDescription: 'Pure Spirulina Tablets (0% Binders, 62.39% Bio-Protein) + Wild Himalayan Sea Buckthorn Capsules (Omega-7 & Vit C). 360° cellular immunity & all-day clean energy from ₹950. Free COD.',
-    badgeHeading: '⭐ Dual Formulation: 0% Chemical Binder Tablets + Wild Himalayan Capsules',
+    metaDescription: 'Pure Spirulina Tablets (0% Binders, 62.39% Bio-Protein) + Sea Buckthorn Extract Capsules (500 mg each). From ₹950. Free COD.',
+    badgeHeading: '⭐ Spirulina Tablets + Sea Buckthorn Extract Capsules',
     faqs: [
       {
         question: "What is included in the Sujata Daily Super Immunity Combo (Tablets + Capsules)?",
-        answer: "This combo delivers 100% pure cold-compressed Spirulina Tablets (500mg, zero chemical binders or talc, 62.39% bio-protein, NABL IS 7219) paired with Wild Himalayan Sea Buckthorn Capsules (500mg, pure berry oil rich in Omega-7, 3, 6, 9 & natural Vitamin C). Choose between 90 Tablets + 60 Capsules (₹950) or 120 Tablets + 60 Capsules (₹1,099).",
+        answer: "This combo delivers 100% pure cold-compressed Spirulina Tablets (500mg, zero chemical binders or talc, 62.39% bio-protein, NABL IS 7219) paired with Sea Buckthorn Capsules (500 mg sea buckthorn extract per veg capsule). Choose between 90 Tablets + 60 Capsules (₹950) or 120 Tablets + 60 Capsules (₹1,099).",
         tag: "Tablets Formulation"
       },
       {
@@ -1619,12 +1651,12 @@ const productSeoConfigMap: Record<string, {
   },
   'spirulina-sea-buckthorn-combo-pack': {
     seoTitle: 'Spirulina & Sea Buckthorn Synergy Combo Pack (100% Veg Capsules) — ₹1,050 | Sujata Nutrilive',
-    metaDescription: '100% Vegetarian Capsule Synergy: Pure Spirulina Veg Capsules (62.39% Bio-Protein) + Wild Sea Buckthorn Oil Capsules (Omega-7 & Vit C). Complete cellular energy & collagen glow. ₹1,050 with Free COD.',
+    metaDescription: '100% Vegetarian Capsule Synergy: Pure Spirulina Veg Capsules (62.39% Bio-Protein) + Sea Buckthorn Extract Capsules (500 mg each). ₹1,050 with Free COD.',
     badgeHeading: '⭐ 100% Vegetarian Capsule Synergy (Spirulina + Sea Buckthorn)',
     faqs: [
       {
         question: "Why choose the Sujata 100% Veg Capsules Combo Pack?",
-        answer: "This Combo Pack contains 100% plant-based vegetarian cellulose capsules (Pullulan/HPMC) for both pure Spirulina and Himalayan Sea Buckthorn berry oil. It offers zero bitter taste, rapid gastric absorption within 5-8 minutes, and complete 360° cellular wellness with 62.39% bio-protein and rare Omega-7.",
+        answer: "This Combo Pack contains vegetarian capsules of both pure Spirulina (62.39% protein, NABL report) and sea buckthorn extract (500 mg per capsule). Capsules avoid the taste of spirulina powder and are easy to carry.",
         tag: "Veg Capsule Synergy"
       }
     ]
@@ -1652,12 +1684,14 @@ const SNIPPET_META: Record<string, { title: string; description: string }> = {
     description: `Pure spirulina in veg capsules, 60 to 180 per pack. NABL-tested: 62.39% protein, 290.89 mg/kg natural iron. ${PriceLabel}, free COD across India.`,
   },
   'sujata-sea-buckthorn-capsules': {
-    title: `Sea Buckthorn Capsules – Himalayan Omega-7, ${priceLabel} | Sujata`,
-    description: `60 Himalayan sea buckthorn oil capsules, a plant source of omega-7, 3, 6 and 9. About ${seaBuckthornPerDay} at 2 a day. FSSAI licensed. Free COD.`,
+    // 02-12-2026: Phase-2 freeze broken for compliance (owner approval): the old snippet said "oil capsules"
+    // and "Himalayan"; the label says extract powder in a veg capsule, and no origin document exists.
+    title: `Sea Buckthorn Capsules 500mg, 60 Veg Caps – ${priceLabel} | Sujata`,
+    description: `Sea buckthorn extract capsules: 500 mg per veg capsule, 60 per bottle (30 days at 1 capsule twice a day). ${PriceLabel}, FSSAI licensed, free COD.`,
   },
   'sujata-spirulina-sea-buckthorn-combo-pack': {
     title: `Spirulina + Sea Buckthorn Capsules, ${priceLabel} | Sujata`,
-    description: `Spirulina veg capsules + Himalayan sea buckthorn capsules in 1, 2 or 3-month packs. NABL-tested spirulina: 62.39% protein. ${PriceLabel}, free COD.`,
+    description: `Spirulina veg capsules + sea buckthorn extract capsules in 1, 2 or 3-month packs. NABL-tested spirulina: 62.39% protein. ${PriceLabel}, free COD.`,
   },
   // Cosmetics: plain product facts only; Shopify copy for these carried drug-type claims
   // (anti-acne, hair growth, anti-dandruff, anti-hair-thinning, whitening, dark-spot correction).
@@ -1688,7 +1722,7 @@ const SNIPPET_META: Record<string, { title: string; description: string }> = {
   },
   'sujata-spirulina-sea-buckthorn-combo': {
     title: `Spirulina Tablets + Sea Buckthorn Combo, ${priceLabel} | Sujata`,
-    description: `Spirulina tablets (no binders) + Himalayan sea buckthorn capsules in one pack. NABL-tested spirulina: 62.39% protein. ${PriceLabel}, free COD.`,
+    description: `Spirulina tablets (no binders) + sea buckthorn extract capsules in one pack. NABL-tested spirulina: 62.39% protein. ${PriceLabel}, free COD.`,
   },
 };
 
@@ -1923,7 +1957,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
     }
 
     if (daysSupply > 0) {
-      perkText = `⚡ Clinical-Grade ${daysSupply}-Day Supply (${count} Count)`;
+      perkText = `⚡ ${daysSupply}-Day Supply (${count} Count)`;
     } else {
       perkText = '🌿 100% Pure Cryo-Nutraceutical Formulation';
     }
@@ -1971,7 +2005,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         
-        {/* 🌟 Left Column: Sensory Gallery & Clinical Assurance */}
+        {/* Left column: gallery & quality seals */}
         <div class="lg:col-span-6 lg:sticky lg:top-28 space-y-4">
           <div id="premium-3d-track" class="relative w-full aspect-square max-h-[250px] sm:max-h-[360px] md:max-h-none md:aspect-square mx-auto bg-white rounded-2xl md:rounded-[2rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.03)] border border-black/[0.03] flex items-center justify-center cursor-none" style="perspective: 1500px;">
             <div id="ambient-glow" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75%] h-[75%] bg-emerald-800/10 rounded-full pointer-events-none transition-transform duration-150 ease-out will-change-transform blur-[100px]"></div>
@@ -1984,7 +2018,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
             </div>
             <div class="absolute top-4 left-4 z-30 pointer-events-none">
               <span class="bg-white/90 backdrop-blur border border-gray-100 text-[#166534] text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full shadow-xs flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#166534] animate-pulse"></span>Practitioner Grade • 100% Pure
+                <span class="w-1.5 h-1.5 rounded-full bg-[#166534] animate-pulse"></span>{isSeaBuckthornPdp ? '500 mg Extract • 60 Veg Caps' : 'Free COD • All India'}
               </span>
             </div>
           </div>
@@ -1999,12 +2033,12 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
             </div>
           )}
 
-          {/* 🌟 Clinical Quality Seals (Directly anchoring the gallery) */}
+          {/* Quality seals (directly anchoring the gallery) */}
           <div class="hidden sm:grid grid-cols-3 gap-2 sm:gap-2.5 pt-0.5 sm:pt-1">
             {[
               { icon: '🌿', title: '100% Plant', sub: 'Pure Vegan' },
               labSeal,
-              { icon: '⚡', title: 'Bio-Active', sub: 'Fast Absorption' }
+              { icon: '🚚', title: 'Free COD', sub: 'All India' }
             ].map(item => (
               <div class="text-center p-2 sm:p-3 rounded-xl sm:rounded-2xl bg-white border border-gray-100/90 shadow-2xs hover:border-[#166534]/20 transition-colors">
                 <div class="text-base sm:text-lg mb-0.5 sm:mb-1">{item.icon}</div>
@@ -2283,7 +2317,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
                 {[
                   { icon: '🌿', title: '100% Plant', sub: 'Pure Vegan' },
                   labSeal,
-                  { icon: '⚡', title: 'Bio-Active', sub: 'Fast Absorption' }
+                  { icon: '🚚', title: 'Free COD', sub: 'All India' }
                 ].map(item => (
                   <div class="text-center p-1.5 rounded-xl bg-gray-50/80 border border-gray-100 shadow-2xs">
                     <div class="text-sm mb-0.5">{item.icon}</div>
@@ -2324,7 +2358,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
        "Verified Buyer", an unverifiable "Clinical Nutritionist" endorsement and press logos (Forbes, GQ, Vogue,
        Men's Health) with no coverage behind them. Real reviews render through <JudgeMeReviews /> below. */}
 
-  {/* 🎬 Section: Verified Clinical Video Proof & National Recognition */}
+  {/* Video section */}
   {videoData && (
     <section id="clinical-video-proof" class="w-full py-20 md:py-28 bg-[#031d16] text-white relative z-20 overflow-hidden border-t border-emerald-900/40">
       <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(16,185,129,0.15),rgba(255,255,255,0))] pointer-events-none"></div>
@@ -2372,7 +2406,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
                   <svg class="w-7 h-7 translate-x-0.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                 </div>
                 <span class="text-[11px] font-black tracking-widest uppercase text-emerald-200 bg-black/60 px-3.5 py-1.5 rounded-full border border-emerald-500/30 backdrop-blur-md">
-                  Watch Clinical Proof
+                  Watch Video
                 </span>
               </div>
             </div>
@@ -2396,7 +2430,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
             <div class="space-y-3">
               <h4 class="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-400 flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                <span>Verified Key Moments & Clinical Chapters (Google Synced)</span>
+                <span>Key Moments</span>
               </h4>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {videoData.clips.map((clip) => (
@@ -2428,7 +2462,12 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
     </section>
   )}
 
+  {/* Sea buckthorn: label facts, how to take, safety, Hindi/Marathi summary (replaces the generic
+       "cold-pressed vs commercial" table, which does not apply to this product). */}
+  {isSeaBuckthornPdp && <SeaBuckthornLabelFacts price={seaBuckthornPrice} perDay={seaBuckthornPerDay} />}
+
   {/* 🌟 Section 2: The Sujata Purity Moat Comparative Table Section */}
+  {!isSeaBuckthornPdp && (
   <section id="purity-moat" class="w-full py-24 md:py-32 border-t border-black/[0.05] z-20 relative bg-[#FAF9F6]">
     <div class="max-w-[85rem] mx-auto px-6 lg:px-12">
       <div class="mb-14 text-center max-w-2xl mx-auto">
@@ -2536,6 +2575,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
 
     </div>
   </section>
+  )}
 
   {/* 🌟 Section 3: Science Dossier */}
   <section id="science-dossier" class="w-full relative bg-[#022c22] text-white py-24 md:py-32 overflow-hidden z-20 border-t border-emerald-900/30">
@@ -2549,11 +2589,11 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
           <span class="w-8 h-[1px] bg-emerald-500/50"></span>
           <span class="text-emerald-400 font-mono text-[9px] tracking-[0.3em] uppercase">Architecture of Purity</span>
         </div>
-        <h2 class="scramble-text text-3xl md:text-[3.5rem] font-['Playfair_Display'] font-black text-white leading-[1.05] tracking-tight" data-value="THE CLINICAL DOSSIER.">
-          THE CLINICAL DOSSIER.
+        <h2 class="scramble-text text-3xl md:text-[3.5rem] font-['Playfair_Display'] font-black text-white leading-[1.05] tracking-tight" data-value="WHAT'S INSIDE.">
+          WHAT'S INSIDE.
         </h2>
         <p class="mt-6 text-emerald-100/70 font-light text-sm leading-relaxed max-w-xl">
-          We stripped away the marketing fluff. Here is the exact scientific breakdown of what happens at a cellular level when you consume our cold-pressed extraction.
+          What is in the pack and how to take it, in plain words.
         </p>
       </div>
 
@@ -2606,16 +2646,19 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
             {hasMfgCoa && <div class="flex items-center justify-between border-b border-emerald-900/30 pb-2"><span class="text-[10px] text-gray-400">Lead (manufacturer CoA SJT-2026-B08)</span><span class="text-[10px] font-bold text-emerald-400">&lt; 0.01 ppm</span></div>}
             <div class="flex items-center justify-between border-b border-emerald-900/30 pb-2"><span class="text-[10px] text-gray-400">FSSAI Central License</span><span class="text-[10px] font-bold text-emerald-400">{BRAND_CONFIG.fssaiNumber}</span></div>
           </div>
+          {/* Spirulina NABL PDF only: on other products this button opened the spirulina report. */}
+          {hasNablReport && (
           <button id="open-lab-report" class="w-full relative group overflow-hidden rounded-xl bg-emerald-950/30 border border-emerald-500/20 py-3.5 flex items-center justify-center gap-2 transition-all duration-500 hover:bg-emerald-900/50 hover:border-emerald-500/50 hover:shadow-[0_0_20px_rgba(16,185,129,0.15)]">
             <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
             <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-white">View Official Lab Report</span>
             <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
           </button>
+          )}
       </div>
     </div>
   </section>
 
-  {/* 🌟 GEO & AI OVERVIEWS: CLINICAL Q&A MATRIX & COMPARISON ENGINE */}
+  {/* FAQ + optional comparison table */}
   {resolvedFaqs && resolvedFaqs.length > 0 && (
     <section id="clinical-faq" class="w-full relative bg-[#FAF9F6] py-20 md:py-28 border-t border-black/[0.06] overflow-hidden">
       <div class="max-w-[75rem] mx-auto px-6 lg:px-12 relative z-10">
@@ -2623,13 +2666,13 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
         {/* Section Header */}
         <div class="text-center max-w-3xl mx-auto mb-16">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-900/5 border border-emerald-900/10 text-emerald-800 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] mb-4">
-            <span>🤖 2026 AI Search & Verified Questions Matrix</span>
+            <span>Frequently Asked Questions</span>
           </div>
           <h2 class="text-3xl sm:text-4xl md:text-5xl font-['Playfair_Display'] font-black text-[#111827] leading-[1.15] mb-4">
-            Answers Backed by Science & Clinical Purity
+            Questions & Answers
           </h2>
           <p class="text-sm md:text-base text-gray-600 font-light max-w-xl mx-auto leading-relaxed">
-            Direct, factual guidance answering the most searched questions by Indian consumers and verified against NABL laboratory standards.
+            {isSeaBuckthornPdp ? 'Answers taken from the product label and our store policies.' : 'Direct, factual answers to the questions Indian customers ask most.'}
           </p>
         </div>
 
@@ -2637,7 +2680,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
         {comparisonData && (
           <div class="mb-16 bg-white rounded-3xl p-6 sm:p-10 border border-emerald-900/10 shadow-[0_20px_50px_rgba(0,0,0,0.03)] overflow-hidden">
             <div class="max-w-2xl mb-8">
-              <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-700">Competitor Purity Analysis</span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-700">Comparison</span>
               <h3 class="text-2xl sm:text-3xl font-black text-[#111827] font-['Playfair_Display'] mt-1">{comparisonData.title}</h3>
               <p class="text-xs sm:text-sm text-gray-500 mt-1">{comparisonData.subtitle}</p>
             </div>
@@ -2724,25 +2767,24 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
               <div class="px-6 pb-7 sm:px-7 sm:pb-8 pt-0 border-t border-gray-50 text-sm md:text-base text-gray-600 leading-relaxed font-light">
                 <p class="mt-4">{faq.answer}</p>
                 <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-400">
-                  <span>Source: Sujata Nutrilive Formulation Research</span>
-                  <span class="text-emerald-700 font-semibold">Verified Clinical Knowledge</span>
+                  <span>Source: product label & Sujata Nutrilive store policies</span>
                 </div>
               </div>
             </details>
           ))}
         </div>
 
-        {/* 🌟 Direct Doctor / Formulation WhatsApp Consultation Trigger */}
+        {/* WhatsApp question trigger */}
         <div class="mt-12 text-center">
-          <p class="text-xs sm:text-sm text-gray-500 mb-3">Still have a specific question about your health condition or dosage?</p>
+          <p class="text-xs sm:text-sm text-gray-500 mb-3">Have a question about the product or your order?</p>
           <a 
-            href={getWhatsAppLink(`Hi Doctor, I am reading the Sujata ${product.title} page and would like guidance on dosage and daily benefits.`)}
+            href={getWhatsAppLink(`Hi, I am reading the Sujata ${product.title} page and have a question.`)}
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#111827] text-white hover:bg-emerald-900 transition-all text-xs font-bold uppercase tracking-widest shadow-md hover:shadow-xl active:scale-95 touch-manipulation"
           >
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            <span>Ask Doctor on WhatsApp (Free Consultation) ➔</span>
+            <span>Ask Us on WhatsApp ➔</span>
           </a>
         </div>
 
@@ -2785,7 +2827,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
     </div>
   </div>
 
-  {/* 💬 WhatsApp Doctor Consultation Protocol (Answers Clinical Questions Without Distracting Buy Box) */}
+  {/* WhatsApp help strip. No doctor is on staff: medical questions go to the customer's own doctor. */}
   <section class="w-full bg-[#FAF9F6] pb-16 px-6 lg:px-12">
     <div class="max-w-4xl mx-auto p-5 sm:p-7 rounded-3xl bg-gradient-to-r from-emerald-950 via-[#064E3B] to-emerald-950 border border-emerald-500/20 text-white flex flex-col sm:flex-row items-center justify-between gap-5 shadow-2xl">
       <div class="flex items-center gap-4">
@@ -2793,8 +2835,8 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
           <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.83.896 2.796.896 3.182 0 5.768-2.587 5.768-5.766.001-3.182-2.585-5.783-5.768-5.783zm9.969 5.766c0 5.516-4.484 10-10 10-1.748 0-3.385-.45-4.814-1.238l-7.186 1.883 1.916-7.004c-.854-1.488-1.348-3.218-1.348-5.054 0-5.517 4.484-10 10-10 5.516 0 10 4.483 10 10z"/></svg>
         </div>
         <div>
-          <p class="text-base sm:text-lg font-bold font-['Playfair_Display']">Have personal dosage or health questions?</p>
-          <p class="text-xs sm:text-sm text-emerald-200/90 font-light">Get free Ayurvedic doctor consultation & routine guidance on WhatsApp</p>
+          <p class="text-base sm:text-lg font-bold font-['Playfair_Display']">Questions before you order?</p>
+          <p class="text-xs sm:text-sm text-emerald-200/90 font-light">Product, delivery and order help on WhatsApp. For medical advice, please ask your own doctor.</p>
         </div>
       </div>
       <a 
@@ -2803,7 +2845,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
         rel="noopener noreferrer"
         class="w-full sm:w-auto bg-[#25D366] hover:bg-[#20ba59] active:scale-95 text-white text-xs font-black px-6 py-3 rounded-xl flex items-center justify-center gap-2 shrink-0 transition-all shadow-[0_4px_15px_rgba(37,211,102,0.35)]"
       >
-        <span>Chat with Doctor</span>
+        <span>Chat on WhatsApp</span>
         <span>→</span>
       </a>
     </div>

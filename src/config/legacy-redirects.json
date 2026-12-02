@@ -153,7 +153,7 @@
     },
     {
       "source": "/learn/sea-buckthorn-for-fatty-liver-and-diabetes",
-      "destination": "/learn/pure-himalayan-sea-buckthorn-buying-guide",
+      "destination": "/learn/sea-buckthorn-capsules-buyers-guide",
       "reason": "Disease-named slug retired (never indexed); compliance"
     },
     {
@@ -175,6 +175,16 @@
       "source": "/product/spirulin-powder",
       "destination": "/product/sujata-spirulina-tablets",
       "reason": "Powder unlisted, return date unconfirmed (owner decision 2026-11-25); permanent until relisted"
+    },
+    {
+      "source": "/learn/pure-himalayan-sea-buckthorn-buying-guide",
+      "destination": "/learn/sea-buckthorn-capsules-buyers-guide",
+      "reason": "02-12-2026 compliance: page was built on unverified origin/cold-press claims; merged into the label-facts buyer's guide (no measurable GSC impressions)"
+    },
+    {
+      "source": "/learn/sea-buckthorn-benefits-for-skin-in-hindi",
+      "destination": "/learn/sea-buckthorn-in-hindi",
+      "reason": "02-12-2026 compliance: skin-disease claims (melasma, pigmentation); merged into the Hindi guide (no measurable GSC impressions)"
     }
   ]
 }

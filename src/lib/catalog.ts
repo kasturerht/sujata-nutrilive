@@ -41,7 +41,7 @@ const FALLBACK: Record<string, CatalogProduct> = {
     variants: [v('52738357985412', '60 Capsules', 499, 550), v('52777647407236', '120 Capsules', 799, 1100), v('67604020002948', '180 Capsules', 1099, 1650)]
   },
   'sujata-sea-buckthorn-capsules': {
-    handle: 'sujata-sea-buckthorn-capsules', title: 'Sujata Himalayan Sea Buckthorn Capsules (60 Veg Caps)', shortTitle: 'Sea Buckthorn Capsules',
+    handle: 'sujata-sea-buckthorn-capsules', title: 'Sujata Sea Buckthorn Capsules (60 Veg Caps)', shortTitle: 'Sea Buckthorn Capsules',
     image: '/products/sujata-sea-buckthorn-capsules-bottle-transparent.png', url: '/product/sujata-sea-buckthorn-capsules',
     variants: [v('52738358018180', '60 Capsules', 649, 799)]
   },

@@ -17,10 +17,8 @@ export const LEARN_GUIDES = [
   { path: '/learn/spirulina-in-marathi', title: 'स्पिरुलिना म्हणजे काय? (मराठी)', ingredient: 'spirulina', lang: 'mr' },
   { path: '/learn/spirulina-side-effects-in-marathi', title: 'स्पिरुलिनाचे दुष्परिणाम (मराठी)', ingredient: 'spirulina', lang: 'mr' },
   { path: '/learn/sea-buckthorn-capsules-buyers-guide', title: 'Sea buckthorn capsules: uses, dosage and price', ingredient: 'sea-buckthorn', lang: 'en' },
-  { path: '/learn/pure-himalayan-sea-buckthorn-buying-guide', title: 'Himalayan sea buckthorn buying guide', ingredient: 'sea-buckthorn', lang: 'en' },
   { path: '/learn/which-company-sea-buckthorn-is-best', title: 'Which company sea buckthorn is best in India?', ingredient: 'sea-buckthorn', lang: 'en' },
   { path: '/learn/sea-buckthorn-in-hindi', title: 'सी बकथॉर्न क्या है? (हिंदी)', ingredient: 'sea-buckthorn', lang: 'hi' },
-  { path: '/learn/sea-buckthorn-benefits-for-skin-in-hindi', title: 'सी बकथॉर्न और त्वचा (हिंदी)', ingredient: 'sea-buckthorn', lang: 'hi' },
   { path: '/learn/how-to-choose-supplement-brand-india-2026', title: 'How to choose a supplement brand in India', ingredient: 'general', lang: 'en' },
 ];
 
