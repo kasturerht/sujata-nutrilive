@@ -96,7 +96,7 @@ const FALLBACK: Record<string, CatalogProduct> = {
     variants: [v('52738358411396', '100ml Bottle', 250, 399)]
   },
   'sujata-spirulina-sea-buckthorn-combo': {
-    handle: 'sujata-spirulina-sea-buckthorn-combo', title: 'Daily Super Immunity Combo (Spirulina Tablets + Sea Buckthorn Capsules)', shortTitle: 'Spirulina Tablets + Sea Buckthorn Combo',
+    handle: 'sujata-spirulina-sea-buckthorn-combo', title: 'Spirulina Tablets + Sea Buckthorn Capsules Combo', shortTitle: 'Spirulina Tablets + Sea Buckthorn Combo',
     image: '/products/sujata-combo-spirulina-sea-buckthorn.jpg', url: '/product/sujata-spirulina-sea-buckthorn-combo',
     variants: [v('52738358444164', '90 Spirulina Tablets + 60 Sea Buckthorn Capsules', 950, 1250), v('52738358476932', '120 Spirulina Tablets + 60 Sea Buckthorn Capsules', 1099, 1498)]
   },

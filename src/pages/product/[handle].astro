@@ -16,7 +16,11 @@ const shopifyDomain = import.meta.env.PUBLIC_SHOPIFY_STOREFRONT_DOMAIN || "tvczd
 
 // Live prices for copy that quotes a price (titles, FAQs, comparison rows), so marketing text can never
 // drift from what checkout charges. Sea buckthorn: 60 capsules at 2 a day = 30 days.
-const liveCopyCatalog = await getCatalogProducts(['sujata-sea-buckthorn-capsules']);
+const liveCopyCatalog = await getCatalogProducts(['sujata-sea-buckthorn-capsules', 'sujata-spirulina-sea-buckthorn-combo', 'sujata-spirulina-sea-buckthorn-combo-pack']);
+const priceList = (h: 'sujata-spirulina-sea-buckthorn-combo' | 'sujata-spirulina-sea-buckthorn-combo-pack') =>
+  liveCopyCatalog[h].variants.map((v) => `${v.title}: ${formatCatalogINR(v.price)}`).join('; ');
+const comboPackPrices = priceList('sujata-spirulina-sea-buckthorn-combo-pack');
+const comboTabPrices = priceList('sujata-spirulina-sea-buckthorn-combo');
 const seaBuckthornPrice = liveCopyCatalog['sujata-sea-buckthorn-capsules'].variants[0].price;
 const seaBuckthornPerDay = `₹${Math.round(seaBuckthornPrice / 30)}/day`;
 const SB_SCHEMA_DESCRIPTION = `Sujata Sea Buckthorn Capsules: 60 vegetarian capsules, each 0.5 g capsule containing 500 mg sea buckthorn (Hippophae rhamnoides) extract. Label dose: ${SEA_BUCKTHORN_LABEL.dose}. Serving size 2 capsules, 30 servings per bottle. Per capsule (label): omega-3 fatty acid 70.1 mg, omega-6 137 mg, omega-9 96.3 mg, vitamin C 4.5 mg, 0 g sugar. Manufactured by ${SEA_BUCKTHORN_LABEL.manufacturer} (Manufacturer FSSAI Lic. ${SEA_BUCKTHORN_LABEL.manufacturerFssai}); marketed by Sujata Nutrilive Agrotech, Nashik (FSSAI Central License ${SEA_BUCKTHORN_LABEL.brandFssai}).`;
@@ -819,14 +823,14 @@ const authoritativeSkuMap: Record<string, { defaultSku: string; defaultMpn: stri
     defaultSku: 'SJT-CMB-IMMUNITY',
     defaultMpn: 'SJT-CMB-IMMUNITY',
     variants: {
-      'combo': { sku: 'SJT-CMB-IMMUNITY', mpn: 'SJT-CMB-IMMUNITY', count: 2, unit: 'Bottle Super Immunity Combo' }
+      'combo': { sku: 'SJT-CMB-IMMUNITY', mpn: 'SJT-CMB-IMMUNITY', count: 2, unit: 'Bottle Combo' }
     }
   },
   'spirulina-sea-buckthorn-combo': {
     defaultSku: 'SJT-CMB-IMMUNITY',
     defaultMpn: 'SJT-CMB-IMMUNITY',
     variants: {
-      'combo': { sku: 'SJT-CMB-IMMUNITY', mpn: 'SJT-CMB-IMMUNITY', count: 2, unit: 'Bottle Super Immunity Combo' }
+      'combo': { sku: 'SJT-CMB-IMMUNITY', mpn: 'SJT-CMB-IMMUNITY', count: 2, unit: 'Bottle Combo' }
     }
   },
   'sujata-spirulina-sea-buckthorn-combo-pack': {
@@ -1495,173 +1499,88 @@ const productSeoConfigMap: Record<string, {
       ]
     }
   },
+  // Combos (rewritten 02-12-2026, compliance): facts from the two labels and live prices only. Removed the
+  // Marathi comparison tables (unverified "5-8 minute" absorption, bone-gelatin and "liver strain" claims
+  // about other products), "cellular"/"360°"/immunity benefit copy, dissolve timings and doses that
+  // contradicted the labels.
   'sujata-spirulina-sea-buckthorn-combo-pack': {
-    seoTitle: 'Spirulina & Sea Buckthorn Synergy Combo Pack (100% Veg Capsules) — ₹1,050 | Sujata Nutrilive',
-    metaDescription: '100% Vegetarian Capsule Synergy: Pure Spirulina Veg Capsules (62.39% Bio-Protein) + Sea Buckthorn Extract Capsules (500 mg each). ₹1,050 with Free COD.',
-    badgeHeading: '⭐ 100% Vegetarian Capsule Synergy (Spirulina + Sea Buckthorn)',
+    seoTitle: 'Spirulina Capsules + Sea Buckthorn Capsules Combo | Sujata Nutrilive',
+    metaDescription: `Spirulina veg capsules (62.39% protein, NABL report) + sea buckthorn extract capsules (500 mg each) in 1, 2 or 3-month packs. ${comboPackPrices}. Free COD.`,
+    badgeHeading: 'Spirulina Capsules + Sea Buckthorn Capsules',
     faqs: [
       {
-        question: "Why choose the Sujata 100% Veg Capsules Combo Pack?",
-        answer: "This Combo Pack contains vegetarian capsules of both pure Spirulina (62.39% protein, NABL report) and sea buckthorn extract (500 mg per capsule). Capsules avoid the taste of spirulina powder and are easy to carry.",
-        tag: "Veg Capsule Synergy"
+        question: "What is in the Spirulina Capsules + Sea Buckthorn Capsules combo?",
+        answer: "Each month's supply is one bottle of 60 Sujata Spirulina veg capsules (500 mg spirulina powder each; NABL report LAL-NN-131125023: 62.39% protein) and one bottle of 60 Sujata Sea Buckthorn veg capsules (500 mg sea buckthorn extract each). Both use vegetarian capsule shells.",
+        tag: "What's inside"
       },
       {
-        question: "What is the price and supply duration of the Veg Capsules Combo Pack?",
-        answer: "The 100% Veg Capsules Combo starts at ₹1,050 for a 1-month supply (60 Spirulina Capsules + 60 Sea Buckthorn Capsules, totaling 120 capsules). Multi-month protocol savings are available: 2 Months (240 capsules at ₹1,700) and 3 Months (360 capsules at ₹2,400) including Free Cash on Delivery across India.",
-        tag: "Price & Protocol"
+        question: "What does the combo cost?",
+        answer: `${comboPackPrices}. Free delivery and cash on delivery across India; UPI payments get an instant 10% discount.`,
+        tag: "Price"
       },
       {
-        question: "How should I consume the Veg Capsules Combo Pack daily?",
-        answer: "Take 1 Spirulina Veg Capsule and 1 Sea Buckthorn Veg Capsule together every morning with a glass of lukewarm water 20-30 minutes after breakfast.",
-        tag: "Morning Protocol"
+        question: "How do I take the two products?",
+        answer: "Follow each label. Spirulina capsules: 1 capsule twice a day after breakfast and lunch. Sea buckthorn capsules: 1 capsule twice a day with water after meals, or as directed by the physician. One bottle of each lasts 30 days.",
+        tag: "How to take"
       },
       {
-        question: "Who should choose the Veg Capsules Combo instead of the Tablets Combo?",
-        answer: "The Veg Capsules Combo is ideal for customers who prefer completely tasteless, odorless administration with zero aftertaste, or those who find swallowing tablets difficult. Both bottles use 100% vegetarian plant capsules.",
-        tag: "Capsules Advantage"
+        question: "Capsules combo or tablets combo: which should I choose?",
+        answer: "Both contain the same sea buckthorn capsules. Choose this capsules combo if you prefer swallowing capsules; choose the spirulina tablets combo if you prefer tablets or want the lower starting price.",
+        tag: "Choosing"
+      },
+      {
+        question: "Who should ask a doctor before taking these?",
+        answer: "Ask your doctor first if you are pregnant or breastfeeding, take blood-thinning or other regular medicines, have surgery coming up, or have a medical condition. Both are food supplements, not medicines.",
+        tag: "Safety"
+      },
+      {
+        question: "What are the FSSAI licences and lab reports?",
+        answer: "Both products are made by Spiru Swastha India Pvt. Ltd., Surat (Manufacturer FSSAI Lic. 10723998000433) and marketed by Sujata Nutrilive Agrotech, Nashik (FSSAI Central License 11526999001381). The spirulina has a NABL lab report (LAL-NN-131125023) for protein and iron; the sea buckthorn does not have a lab report, so we quote only its label.",
+        tag: "Licences"
       }
-    ],
-    comparisonTable: {
-      title: "सुजाता व्हेजिटेरियन कॅप्सूल्स कॉम्बो पॅक विरुद्ध सामान्य सप्लिमेंट्स",
-      subtitle: "वैज्ञानिक तुलना: १००% व्हेगन सेल्युलोज कॅप्सूल सिनर्जी विरुद्ध जिलेटिन/सिंथेटिक कॅप्सूल",
-      col2Title: "Sujata 100% Veg Caps Combo",
-      col3Title: "Animal Gelatin Capsules",
-      col4Title: "Synthetic Energy Pills",
-      rows: [
-        {
-          feature: "कॅप्सूल शेल (Capsule Shell Material)",
-          sujata: "१००% व्हेगन प्लांट सेल्युलोज (Pullulan/HPMC), शून्य वास व चव",
-          generic: "प्राण्यांच्या हाडांचे जिलेटिन (Non-Veg Gelatin)",
-          competitors: "सिंथेटिक प्लास्टिक पॉलीमर कोटिंग"
-        },
-        {
-          feature: "बायो-अवेलेबिलिटी (Cellular Absorption)",
-          sujata: "जठरात ५-८ मिनिटांत विरघळते, जलद रक्तप्रवाहात शोषण",
-          generic: "विरघळायला ३०-४५ मिनिटे लागतात",
-          competitors: "अपूर्ण शोषण, यकृतावर ताण"
-        },
-        {
-          feature: "३६०° पेशी पोषण (Dual Cellular Synergy)",
-          sujata: "६२.३९% प्रोटिन + ओमेगा ३, ६, ७, ९ व नैसर्गिक व्हिटॅमिन सी",
-          generic: "केवळ एकच घटक (Single isolate)",
-          competitors: "कॅफिन व तात्पुरते स्टिम्युलंट्स"
-        },
-        {
-          feature: "सुरक्षा व लॅब टेस्ट (NABL & FSSAI)",
-          sujata: "NABL प्रमाणित (IS 7219), FSSAI Central Lic #11526999001381",
-          generic: "अनियमित चाचण्या, भेसळीचा संशय",
-          competitors: "कोणताही लॅब रिपोर्ट उपलब्ध नसतो"
-        },
-        {
-          feature: "किंमत व बचत (Multi-Month Protocol)",
-          sujata: "₹१,०५० (१ महिना) / ₹१,७०० (२ महिने - थेट ₹५०० बचत)",
-          generic: "₹१,२००-₹१,५०० दरमहा (कोणतीही बचत नाही)",
-          competitors: "महागडे व अकार्यक्षम"
-        }
-      ]
-    }
+    ]
   },
   'sujata-spirulina-sea-buckthorn-combo': {
-    seoTitle: 'Daily Super Immunity Combo (Spirulina Tablets + Sea Buckthorn) — ₹950 | Sujata Nutrilive',
-    metaDescription: 'Pure Spirulina Tablets (0% Binders, 62.39% Bio-Protein) + Sea Buckthorn Extract Capsules (500 mg each). From ₹950. Free COD.',
-    badgeHeading: '⭐ Spirulina Tablets + Sea Buckthorn Extract Capsules',
+    seoTitle: 'Spirulina Tablets + Sea Buckthorn Capsules Combo | Sujata Nutrilive',
+    metaDescription: `Spirulina tablets (500 mg, no binders; 62.39% protein, NABL report) + sea buckthorn extract capsules (500 mg each). ${comboTabPrices}. Free COD.`,
+    badgeHeading: 'Spirulina Tablets + Sea Buckthorn Capsules',
     faqs: [
       {
-        question: "What is included in the Sujata Daily Super Immunity Combo (Tablets + Capsules)?",
-        answer: "This combo delivers 100% pure cold-compressed Spirulina Tablets (500mg, zero chemical binders or talc, 62.39% bio-protein, NABL IS 7219) paired with Sea Buckthorn Capsules (500 mg sea buckthorn extract per veg capsule). Choose between 90 Tablets + 60 Capsules (₹950) or 120 Tablets + 60 Capsules (₹1,099).",
-        tag: "Tablets Formulation"
+        question: "What is in the Spirulina Tablets + Sea Buckthorn Capsules combo?",
+        answer: "A bottle of Sujata Spirulina tablets (500 mg spirulina each, no binders; NABL report LAL-NN-131125023: 62.39% protein) and a bottle of 60 Sujata Sea Buckthorn veg capsules (500 mg sea buckthorn extract each).",
+        tag: "What's inside"
       },
       {
-        question: "How is this Combo different from the 100% Veg Capsules Combo Pack?",
-        answer: "This combo specifically features Spirulina in cold-compressed Tablet form (0% binders, dissolves naturally in lukewarm water in 12-15 minutes, allowing flexible micro-dosing and maximum value starting at ₹950) combined with Sea Buckthorn Capsules. In contrast, the Combo Pack (/combo-pack at ₹1,050) provides both Spirulina and Sea Buckthorn in 100% vegetarian plant pullulan capsules.",
-        tag: "Tablets vs Capsules Distinction"
+        question: "What does the combo cost?",
+        answer: `${comboTabPrices}. Free delivery and cash on delivery across India; UPI payments get an instant 10% discount.`,
+        tag: "Price"
       },
       {
-        question: "What are the clinical cellular synergy benefits of Spirulina Tablets with Sea Buckthorn?",
-        answer: "Spirulina tablets deliver 62.39% bio-protein and 290.89 mg/kg plant iron (NABL tested IS 7219) to restore red blood cell oxygenation and combat chronic fatigue. Sea Buckthorn capsules contain 500 mg sea buckthorn extract each; the label lists omega 3, 6 and 9 fatty acids and vitamin C. Together, they create 360° inner vitality and outer skin radiance.",
-        tag: "Cellular Synergy"
+        question: "How do I take the two products?",
+        answer: "Follow each label. Spirulina tablets: 1 to 2 tablets twice a day with water. Sea buckthorn capsules: 1 capsule twice a day with water after meals, or as directed by the physician. The 60 sea buckthorn capsules last 30 days.",
+        tag: "How to take"
       },
       {
-        question: "How to consume the Tablets & Capsules Combo daily for best results?",
-        answer: "Take 2 Spirulina Tablets and 1 Sea Buckthorn Capsule together in the morning with a glass of lukewarm water 20-30 minutes after breakfast.",
-        tag: "Daily Dosage Protocol"
+        question: "Tablets combo or capsules combo: which should I choose?",
+        answer: "Both contain the same sea buckthorn capsules. This combo has spirulina as tablets and a lower starting price; the capsules combo has spirulina in veg capsules for people who prefer capsules.",
+        tag: "Choosing"
       },
       {
-        question: "Are these certified by NABL labs and FSSAI?",
-        answer: "Yes. Both products are marketed by Sujata Nutrilive Agrotech under FSSAI Central License #11526999001381 and made by the contract manufacturer under FSSAI licence #10723998000433. The spirulina has a NABL lab report (Lilaba #LAL-NN-131125023) for protein and iron; the sea buckthorn does not have a lab report yet.",
-        tag: "NABL Purity Verification"
-      }
-    ],
-    comparisonTable: {
-      title: "सुजाता डेली सुपर इम्युनिटी कॉम्बो (टॅब्लेट्स + कॅप्सूल) विरुद्ध सिंथेटिक मल्टिव्हिटॅमिन्स",
-      subtitle: "वैज्ञानिक तुलना: १००% शुद्ध मायक्रोअल्गी गोळ्या + सी बकथॉर्न अर्क कॅप्सूल विरुद्ध केमिकल गोळ्या",
-      col2Title: "Sujata Immunity Combo (Tablets + Caps)",
-      col3Title: "Generic Multivitamins & Iron Pills",
-      col4Title: "Synthetic Chemical Boosters",
-      rows: [
-        {
-          feature: "घटक व फॉर्म्युलेशन (Formulation & Delivery)",
-          sujata: "०% केमिकल बाईंडर स्पिरुलिना गोळ्या + १००% वाईल्ड सी बकथॉर्न ऑइल कॅप्सूल",
-          generic: "सिंथेटिक केमिकल गोळ्या (३०-४०% टाल्क, PVPK30)",
-          competitors: "पेट्रोकेमिकल डिराइव्हड व्हिटॅमिन्स व स्टिम्युलंट्स"
-        },
-        {
-          feature: "सक्रिय पोषकद्रव्ये (Active Bio-Nutrients)",
-          sujata: "६२.३९% प्रोटिन, ओमेगा ७, ३, ६ व ९ चा नैसर्गिक स्रोत, नैसर्गिक आयर्न, व्हिटॅमिन सी व फायकोसायनिन",
-          generic: "सिंथेटिक फेरस सल्फेट (पचनास जड)",
-          competitors: "अपूर्ण पोषण, कृत्रिम फ्लेवर्स व साखर"
-        },
-        {
-          feature: "पचन व शोषण (Absorption & Digestion)",
-          sujata: "कोमट पाण्यात नैसर्गिक विरघळते, पचनास हलके (Zero Constipation)",
-          generic: "पचनाचा त्रास, बद्धकोष्ठता व काळी शौच",
-          competitors: "असिडिटी आणि जळजळ होते"
-        },
-        {
-          feature: "NABL लॅब अहवाल (स्पिरुलिना)",
-          sujata: "Lilaba #LAL-NN-131125023: ६२.३९% प्रोटिन; FSSAI Central License",
-          generic: "सहसा अहवाल प्रसिद्ध केला जात नाही",
-          competitors: "सहसा अहवाल प्रसिद्ध केला जात नाही"
-        },
-        {
-          feature: "किंमत व व्हॅल्यू (Daily Protocol Cost)",
-          sujata: "फक्त ₹९५० पासून सुरू (२ महिने पुरवठा, ₹१५-₹१८/दिवस)",
-          generic: "₹३०-₹५०/दिवस (वारंवार नवीन डबे विकत घ्यावे लागतात)",
-          competitors: "₹४०-₹६०/दिवस (परिणाम शून्य)"
-        }
-      ]
-    }
-  },
-  'spirulina-sea-buckthorn-combo': {
-    seoTitle: 'Daily Super Immunity Combo (Spirulina Tablets + Sea Buckthorn) — ₹950 | Sujata Nutrilive',
-    metaDescription: 'Pure Spirulina Tablets (0% Binders, 62.39% Bio-Protein) + Sea Buckthorn Extract Capsules (500 mg each). From ₹950. Free COD.',
-    badgeHeading: '⭐ Spirulina Tablets + Sea Buckthorn Extract Capsules',
-    faqs: [
-      {
-        question: "What is included in the Sujata Daily Super Immunity Combo (Tablets + Capsules)?",
-        answer: "This combo delivers 100% pure cold-compressed Spirulina Tablets (500mg, zero chemical binders or talc, 62.39% bio-protein, NABL IS 7219) paired with Sea Buckthorn Capsules (500 mg sea buckthorn extract per veg capsule). Choose between 90 Tablets + 60 Capsules (₹950) or 120 Tablets + 60 Capsules (₹1,099).",
-        tag: "Tablets Formulation"
+        question: "Who should ask a doctor before taking these?",
+        answer: "Ask your doctor first if you are pregnant or breastfeeding, take blood-thinning or other regular medicines, have surgery coming up, or have a medical condition. Both are food supplements, not medicines.",
+        tag: "Safety"
       },
       {
-        question: "How is this Combo different from the 100% Veg Capsules Combo Pack?",
-        answer: "This combo specifically features Spirulina in cold-compressed Tablet form (0% binders, dissolves naturally in lukewarm water in 12-15 minutes, allowing flexible micro-dosing and maximum value starting at ₹950) combined with Sea Buckthorn Capsules. In contrast, the Combo Pack (/combo-pack at ₹1,050) provides both Spirulina and Sea Buckthorn in 100% vegetarian plant pullulan capsules.",
-        tag: "Tablets vs Capsules Distinction"
+        question: "What are the FSSAI licences and lab reports?",
+        answer: "Both products are made by Spiru Swastha India Pvt. Ltd., Surat (Manufacturer FSSAI Lic. 10723998000433) and marketed by Sujata Nutrilive Agrotech, Nashik (FSSAI Central License 11526999001381). The spirulina has a NABL lab report (LAL-NN-131125023) for protein and iron; the sea buckthorn does not have a lab report, so we quote only its label.",
+        tag: "Licences"
       }
     ]
   },
-  'spirulina-sea-buckthorn-combo-pack': {
-    seoTitle: 'Spirulina & Sea Buckthorn Synergy Combo Pack (100% Veg Capsules) — ₹1,050 | Sujata Nutrilive',
-    metaDescription: '100% Vegetarian Capsule Synergy: Pure Spirulina Veg Capsules (62.39% Bio-Protein) + Sea Buckthorn Extract Capsules (500 mg each). ₹1,050 with Free COD.',
-    badgeHeading: '⭐ 100% Vegetarian Capsule Synergy (Spirulina + Sea Buckthorn)',
-    faqs: [
-      {
-        question: "Why choose the Sujata 100% Veg Capsules Combo Pack?",
-        answer: "This Combo Pack contains vegetarian capsules of both pure Spirulina (62.39% protein, NABL report) and sea buckthorn extract (500 mg per capsule). Capsules avoid the taste of spirulina powder and are easy to carry.",
-        tag: "Veg Capsule Synergy"
-      }
-    ]
-  }
 };
+// Old Shopify handles share the same reviewed copy.
+productSeoConfigMap['spirulina-sea-buckthorn-combo'] = productSeoConfigMap['sujata-spirulina-sea-buckthorn-combo'];
+productSeoConfigMap['spirulina-sea-buckthorn-combo-pack'] = productSeoConfigMap['sujata-spirulina-sea-buckthorn-combo-pack'];
 
 const currentHandleKey = (handle || '').toLowerCase();
 const seoConfig = productSeoConfigMap[currentHandleKey];
@@ -2467,7 +2386,8 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
   {isSeaBuckthornPdp && <SeaBuckthornLabelFacts price={seaBuckthornPrice} perDay={seaBuckthornPerDay} />}
 
   {/* 🌟 Section 2: The Sujata Purity Moat Comparative Table Section */}
-  {!isSeaBuckthornPdp && (
+  {/* Hidden wherever sea buckthorn is in the pack: its extraction method is undocumented. */}
+  {!/buckthorn/.test((handle || '').toLowerCase()) && (
   <section id="purity-moat" class="w-full py-24 md:py-32 border-t border-black/[0.05] z-20 relative bg-[#FAF9F6]">
     <div class="max-w-[85rem] mx-auto px-6 lg:px-12">
       <div class="mb-14 text-center max-w-2xl mx-auto">
