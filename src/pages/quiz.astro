@@ -69,10 +69,10 @@ const quizSchemas = [
   {
     "@type": "WebApplication",
     "@id": `${pageUrl}/#webapp`,
-    "name": "Sujata 1-Minute Routine Finder & Cellular Dosage Calculator",
-    "description": "Interactive personalized assessment tool to discover your ideal daily Spirulina and Sea Buckthorn protocol based on lifestyle, energy levels, and health goals.",
+    "name": "Sujata 1-Minute Routine Finder",
+    "description": "Answer 3 questions to choose a Sujata spirulina format and pack, with the dose printed on the label.",
     "url": pageUrl,
-    "applicationCategory": "HealthApplication",
+    "applicationCategory": "LifestyleApplication",
     "operatingSystem": "All modern web browsers",
     "offers": {
       "@type": "Offer",
@@ -102,8 +102,8 @@ const quizSchemas = [
 ---
 
 <StoreLayout 
-  title="Free 1-Minute Health & Supplement Quiz | Sujata Nutrilive"
-  description="Take our 60-second interactive health quiz to find your personalized Spirulina and Sea Buckthorn dosage, best format, and custom 30-day wellness routine."
+  title="1-Minute Spirulina Routine Finder | Sujata Nutrilive"
+  description="Answer 3 quick questions to choose spirulina tablets or capsules and the right pack size, with the dose printed on the label."
   extraSchema={quizSchemas}
 >
 
@@ -128,13 +128,13 @@ const quizSchemas = [
       <div class="text-center max-w-2xl mx-auto mb-10">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-900/10 mb-4 shadow-sm">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span class="text-emerald-900 text-[10px] font-black uppercase tracking-[0.25em]">Apothecary Assessment • 60 Seconds</span>
+          <span class="text-emerald-900 text-[10px] font-black uppercase tracking-[0.25em]">Routine Finder • 60 Seconds</span>
         </div>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-['Playfair_Display'] font-black text-[#111827] leading-[1.12] mb-3">
-          Find Your Ideal Cellular Protocol.
+          Find Your Spirulina Routine.
         </h1>
         <p class="text-gray-500 text-xs sm:text-sm font-light leading-relaxed">
-          Answer 3 quick lifestyle questions to discover your personalized dosage, ideal product format, and 30-day biological roadmap.
+          Answer 3 quick questions to choose a format and pack size. The dose is always the one printed on the label.
         </p>
       </div>
 
@@ -167,43 +167,43 @@ const quizSchemas = [
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             
-            <button type="button" class="quiz-option-btn p-5 rounded-2xl border-2 border-gray-200 hover:border-emerald-600 bg-white hover:bg-emerald-50/30 transition-all text-left flex items-start gap-4 cursor-pointer group" data-goal="energy" data-goal-title="Sustained Cellular Energy">
+            <button type="button" class="quiz-option-btn p-5 rounded-2xl border-2 border-gray-200 hover:border-emerald-600 bg-white hover:bg-emerald-50/30 transition-all text-left flex items-start gap-4 cursor-pointer group" data-goal="energy" data-goal-title="Daily Energy & Nutrition">
               <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
                 ⚡
               </div>
               <div class="flex flex-col">
                 <span class="text-sm font-bold text-[#111827] group-hover:text-emerald-900">Sustained Daily Energy</span>
-                <span class="text-xs text-gray-500 font-light mt-1">Combat 3 PM fatigue, brain fog & low morning stamina with raw non-heme iron.</span>
+                <span class="text-xs text-gray-500 font-light mt-1">Plant protein and iron as part of a daily routine.</span>
               </div>
             </button>
 
-            <button type="button" class="quiz-option-btn p-5 rounded-2xl border-2 border-gray-200 hover:border-emerald-600 bg-white hover:bg-emerald-50/30 transition-all text-left flex items-start gap-4 cursor-pointer group" data-goal="gut" data-goal-title="Gut Alkalization & Detox">
+            <button type="button" class="quiz-option-btn p-5 rounded-2xl border-2 border-gray-200 hover:border-emerald-600 bg-white hover:bg-emerald-50/30 transition-all text-left flex items-start gap-4 cursor-pointer group" data-goal="gut" data-goal-title="Daily Greens & Nutrition">
               <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
                 🌿
               </div>
               <div class="flex flex-col">
-                <span class="text-sm font-bold text-[#111827] group-hover:text-emerald-900">Gut Alkalization & Detox</span>
-                <span class="text-xs text-gray-500 font-light mt-1">Eliminate chronic acidity, morning bloating & sluggish digestion via Chlorophyll-a.</span>
+                <span class="text-sm font-bold text-[#111827] group-hover:text-emerald-900">Daily Greens</span>
+                <span class="text-xs text-gray-500 font-light mt-1">An easy way to add a green food to your day if you eat few vegetables.</span>
               </div>
             </button>
 
-            <button type="button" class="quiz-option-btn p-5 rounded-2xl border-2 border-gray-200 hover:border-emerald-600 bg-white hover:bg-emerald-50/30 transition-all text-left flex items-start gap-4 cursor-pointer group" data-goal="beauty" data-goal-title="Hair Density & Skin Radiance">
+            <button type="button" class="quiz-option-btn p-5 rounded-2xl border-2 border-gray-200 hover:border-emerald-600 bg-white hover:bg-emerald-50/30 transition-all text-left flex items-start gap-4 cursor-pointer group" data-goal="beauty" data-goal-title="Hair & Skin Nutrition">
               <div class="w-12 h-12 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
                 ✨
               </div>
               <div class="flex flex-col">
-                <span class="text-sm font-bold text-[#111827] group-hover:text-emerald-900">Hair Density & Radiant Skin</span>
+                <span class="text-sm font-bold text-[#111827] group-hover:text-emerald-900">Hair & Skin Nutrition</span>
                 <span class="text-xs text-gray-500 font-light mt-1">Plant protein, B-vitamins and natural pigments in your daily routine.</span>
               </div>
             </button>
 
-            <button type="button" class="quiz-option-btn p-5 rounded-2xl border-2 border-gray-200 hover:border-emerald-600 bg-white hover:bg-emerald-50/30 transition-all text-left flex items-start gap-4 cursor-pointer group" data-goal="recovery" data-goal-title="Athletic Endurance & Recovery">
+            <button type="button" class="quiz-option-btn p-5 rounded-2xl border-2 border-gray-200 hover:border-emerald-600 bg-white hover:bg-emerald-50/30 transition-all text-left flex items-start gap-4 cursor-pointer group" data-goal="recovery" data-goal-title="Active Lifestyle Protein">
               <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
                 🏋️‍♂️
               </div>
               <div class="flex flex-col">
-                <span class="text-sm font-bold text-[#111827] group-hover:text-emerald-900">Athletic & Muscle Recovery</span>
-                <span class="text-xs text-gray-500 font-light mt-1">Accelerate post-workout lactic acid flush & support muscle protein synthesis.</span>
+                <span class="text-sm font-bold text-[#111827] group-hover:text-emerald-900">Active Lifestyle</span>
+                <span class="text-xs text-gray-500 font-light mt-1">A plant protein source for people who train.</span>
               </div>
             </button>
 
@@ -236,10 +236,10 @@ const quizSchemas = [
                 <div class="w-full aspect-video rounded-2xl overflow-hidden mb-4 bg-emerald-50/50 border border-emerald-100 flex items-center justify-center p-3">
                   <img src={tabletsProduct.image} alt={tabletsProduct.title} class="h-full object-contain group-hover:scale-110 transition-transform" />
                 </div>
-                <span class="text-[10px] font-black uppercase tracking-widest text-emerald-800 block mb-1">Cold-Pressed 500mg</span>
+                <span class="text-[10px] font-black uppercase tracking-widest text-emerald-800 block mb-1">No Binders • 500mg</span>
                 <h3 class="text-base font-bold text-[#111827] mb-1">{tabletsProduct.title}</h3>
                 <p class="text-xs text-gray-500 font-light leading-relaxed">
-                  100% pure cold-compressed spirulina tablets. Zero chemical binders, zero fillers. Easy to swallow with water.
+                  500 mg spirulina tablets with no binders. Lowest cost per day. Swallow with water.
                 </p>
               </div>
               <div class="mt-6 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-bold">
@@ -264,7 +264,7 @@ const quizSchemas = [
                 <span class="text-[10px] font-black uppercase tracking-widest text-emerald-800 block mb-1">Odourless & Travel-Friendly</span>
                 <h3 class="text-base font-bold text-[#111827] mb-1">{capsulesProduct.title}</h3>
                 <p class="text-xs text-gray-500 font-light leading-relaxed">
-                  100% plant-cellulose vegetarian capsules. Zero taste, zero algae odour, zero prep time. Take 2 capsules on the go.
+                  500 mg spirulina in plant-based veg capsules. No taste or smell. 1 capsule twice a day.
                 </p>
               </div>
               <div class="mt-6 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-bold">
@@ -289,7 +289,7 @@ const quizSchemas = [
 
           <div class="space-y-4">
             
-            <button type="button" class="quiz-lifestyle-btn w-full p-5 rounded-2xl border-2 border-gray-200 hover:border-emerald-600 bg-white hover:bg-emerald-50/30 transition-all text-left flex items-center justify-between cursor-pointer group" data-lifestyle="desk" data-dosage="2 Capsules (1g daily maintenance) or 1 Scoop (3g raw powder) in the morning with lukewarm water before breakfast">
+            <button type="button" class="quiz-lifestyle-btn w-full p-5 rounded-2xl border-2 border-gray-200 hover:border-emerald-600 bg-white hover:bg-emerald-50/30 transition-all text-left flex items-center justify-between cursor-pointer group" data-lifestyle="desk" data-dosage="">
               <div class="flex items-center gap-4">
                 <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
                   💼
@@ -302,27 +302,27 @@ const quizSchemas = [
               <span class="text-emerald-600 text-sm font-bold hidden sm:inline group-hover:translate-x-1 transition-transform">Select →</span>
             </button>
 
-            <button type="button" class="quiz-lifestyle-btn w-full p-5 rounded-2xl border-2 border-gray-200 hover:border-emerald-600 bg-white hover:bg-emerald-50/30 transition-all text-left flex items-center justify-between cursor-pointer group" data-lifestyle="active" data-dosage="3 Capsules (1.5g) or 1.5 Scoops (4.5g powder) pre/post workout with fresh water">
+            <button type="button" class="quiz-lifestyle-btn w-full p-5 rounded-2xl border-2 border-gray-200 hover:border-emerald-600 bg-white hover:bg-emerald-50/30 transition-all text-left flex items-center justify-between cursor-pointer group" data-lifestyle="active" data-dosage="">
               <div class="flex items-center gap-4">
                 <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
                   🏃
                 </div>
                 <div class="flex flex-col">
                   <span class="text-sm font-bold text-[#111827] group-hover:text-emerald-900">Active Fitness & Workout Enthusiast</span>
-                  <span class="text-xs text-gray-500 font-light mt-0.5">Regular gym training, running, yoga, or sports requiring high iron oxygenation.</span>
+                  <span class="text-xs text-gray-500 font-light mt-0.5">Regular gym training, running, yoga or sports.</span>
                 </div>
               </div>
               <span class="text-emerald-600 text-sm font-bold hidden sm:inline group-hover:translate-x-1 transition-transform">Select →</span>
             </button>
 
-            <button type="button" class="quiz-lifestyle-btn w-full p-5 rounded-2xl border-2 border-gray-200 hover:border-emerald-600 bg-white hover:bg-emerald-50/30 transition-all text-left flex items-center justify-between cursor-pointer group" data-lifestyle="wellness" data-dosage="2 Capsules (1g daily maintenance) or 1 Scoop (3g raw powder) every morning with a glass of water">
+            <button type="button" class="quiz-lifestyle-btn w-full p-5 rounded-2xl border-2 border-gray-200 hover:border-emerald-600 bg-white hover:bg-emerald-50/30 transition-all text-left flex items-center justify-between cursor-pointer group" data-lifestyle="wellness" data-dosage="">
               <div class="flex items-center gap-4">
                 <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
                   🧘
                 </div>
                 <div class="flex flex-col">
-                  <span class="text-sm font-bold text-[#111827] group-hover:text-emerald-900">Holistic Wellness & Healthy Aging</span>
-                  <span class="text-xs text-gray-500 font-light mt-0.5">Focusing on deep natural longevity, immune resilience & gut cleansing.</span>
+                  <span class="text-sm font-bold text-[#111827] group-hover:text-emerald-900">General Daily Nutrition</span>
+                  <span class="text-xs text-gray-500 font-light mt-0.5">Want a simple daily routine with plant protein and iron.</span>
                 </div>
               </div>
               <span class="text-emerald-600 text-sm font-bold hidden sm:inline group-hover:translate-x-1 transition-transform">Select →</span>
@@ -342,10 +342,10 @@ const quizSchemas = [
             </div>
           </div>
           <h3 class="text-xl font-['Playfair_Display'] font-black text-[#111827] mb-2" id="analysis-text">
-            Analyzing Biological Profile...
+            Matching your answers...
           </h3>
           <span class="text-xs font-mono text-emerald-700 tracking-wider">
-            MAPPING BIO-AVAILABILITY &amp; DOSAGE ALGORITHM
+            CHOOSING FORMAT &amp; PACK
           </span>
         </div>
 
@@ -365,22 +365,22 @@ const quizSchemas = [
                   ✨ Your suggested routine
                 </span>
                 <span class="text-xs font-mono text-amber-400 font-bold" id="result-badge-goal">
-                  Target: Energy &amp; Cellular Vitality
+                  Goal: Daily Energy &amp; Nutrition
                 </span>
               </div>
 
-              <span class="text-[11px] font-mono text-emerald-200/80 uppercase tracking-widest block mb-1">Your Prescribed Protocol:</span>
+              <span class="text-[11px] font-mono text-emerald-200/80 uppercase tracking-widest block mb-1">Your suggested routine:</span>
               <h3 class="text-2xl sm:text-3xl font-['Playfair_Display'] font-black text-white mb-4" id="result-routine-title">
-                The Morning Bio-Shield Protocol
+                Your Daily Spirulina Routine
               </h3>
 
               {/* Prescribed Dosage Card */}
               <div class="bg-black/40 border border-white/10 rounded-2xl p-4 sm:p-5 mb-8 backdrop-blur-md">
                 <div class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1 flex items-center gap-2">
-                  <span>⏱️ Prescribed Timing &amp; Dosage</span>
+                  <span>⏱️ How to take (as printed on the label)</span>
                 </div>
                 <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed font-light" id="result-dosage-text">
-                  Take 2 capsules (1g daily maintenance) or 1 scoop (3g whole-food powder) in the morning with lukewarm water before breakfast.
+                  Capsules: 1 capsule twice a day, after breakfast and lunch. Tablets: 1 to 2 tablets twice a day with water.
                 </p>
               </div>
 
@@ -393,7 +393,7 @@ const quizSchemas = [
                   </div>
                   <div class="flex flex-col">
                     <span class="text-sm font-black text-[#111827]" id="result-product-title">{tabletsProduct.title}</span>
-                    <span class="text-xs text-gray-500 font-light">Sub-40°C Cold-Pressed • 30-Day Protocol</span>
+                    <span class="text-xs text-gray-500 font-light">500 mg • NABL-tested spirulina batch</span>
                     <span class="text-base font-black text-emerald-800 mt-1" id="result-product-price">₹{tabletsProduct.price}</span>
                   </div>
                 </div>
@@ -446,7 +446,7 @@ const quizSchemas = [
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 text-center text-xs font-bold text-gray-500 uppercase tracking-wider">
         <div class="p-3 bg-white border border-gray-100 rounded-xl">✓ FSSAI Approved</div>
         <div class="p-3 bg-white border border-gray-100 rounded-xl">✓ NABL Lab Certified</div>
-        <div class="p-3 bg-white border border-gray-100 rounded-xl">✓ 100% Raw Cold-Pressed</div>
+        <div class="p-3 bg-white border border-gray-100 rounded-xl">✓ No Binders or Fillers</div>
         <div class="p-3 bg-white border border-gray-100 rounded-xl">✓ 90-Day Satisfaction Return</div>
       </div>
 
@@ -473,14 +473,14 @@ const quizSchemas = [
       // State
       let quizAnswers = {
         goal: 'energy',
-        goalTitle: 'Sustained Cellular Energy',
+        goalTitle: 'Daily Energy & Nutrition',
         format: 'capsules',
         formatTitle: 'Sujata Premium Spirulina Capsules (60 Caps)',
         price: 499,
         image: '/products/sujata-spirulina-capsules-bottle.jpg',
         variantId: 'gid://shopify/ProductVariant/52738357985412',
         lifestyle: 'desk',
-        dosage: 'Take 2 capsules in the morning with lukewarm water before breakfast'
+        dosage: ''
       };
 
       // Step 1 Click Handlers
@@ -488,7 +488,7 @@ const quizSchemas = [
       goalBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           quizAnswers.goal = btn.getAttribute('data-goal') || 'energy';
-          quizAnswers.goalTitle = btn.getAttribute('data-goal-title') || 'Sustained Cellular Energy';
+          quizAnswers.goalTitle = btn.getAttribute('data-goal-title') || 'Daily Energy & Nutrition';
 
           step1Pane.classList.add('hidden');
           step2Pane.classList.remove('hidden');
@@ -521,21 +521,21 @@ const quizSchemas = [
       lifestyleBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           quizAnswers.lifestyle = btn.getAttribute('data-lifestyle') || 'desk';
-          quizAnswers.dosage = btn.getAttribute('data-dosage') || 'Take 2 capsules (1g maintenance) or 1 scoop (3g raw powder) in the morning with water';
+          quizAnswers.dosage = '';
 
           step3Pane.classList.add('hidden');
           progressHeader.classList.add('hidden');
           analysisPane.classList.remove('hidden');
           analysisPane.classList.add('flex');
 
-          // Simulated 1.5s clinical algorithmic analysis
+          // Short transition before the result
           const analysisText = document.getElementById('analysis-text');
           setTimeout(() => {
-            if (analysisText) analysisText.innerText = "Synthesizing Bio-Active Synergy...";
+            if (analysisText) analysisText.innerText = "Checking formats...";
           }, 600);
 
           setTimeout(() => {
-            if (analysisText) analysisText.innerText = "Formulating Custom Routine...";
+            if (analysisText) analysisText.innerText = "Picking your pack...";
           }, 1100);
 
           setTimeout(() => {
@@ -557,15 +557,18 @@ const quizSchemas = [
         const prodPrice = document.getElementById('result-product-price');
         const waLink = document.getElementById('quiz-whatsapp-link');
 
-        if (goalBadge) goalBadge.innerText = `Target: ${quizAnswers.goalTitle}`;
+        if (goalBadge) goalBadge.innerText = `Goal: ${quizAnswers.goalTitle}`;
         if (routineTitle) {
-          if (quizAnswers.goal === 'energy') routineTitle.innerText = "The Morning Cellular Vitality Protocol";
-          else if (quizAnswers.goal === 'gut') routineTitle.innerText = "The Deep Gut Alkalization Protocol";
-          else if (quizAnswers.goal === 'beauty') routineTitle.innerText = "The Collagen & Cellular Glow Protocol";
-          else routineTitle.innerText = "The Athletic Cellular Recovery Protocol";
+          if (quizAnswers.goal === 'energy') routineTitle.innerText = "Your Morning Spirulina Routine";
+          else if (quizAnswers.goal === 'gut') routineTitle.innerText = "Your Daily Greens Routine";
+          else if (quizAnswers.goal === 'beauty') routineTitle.innerText = "Your Daily Nutrition Routine";
+          else routineTitle.innerText = "Your Active-Day Protein Routine";
         }
 
-        if (dosageText) dosageText.innerText = quizAnswers.dosage;
+        // Dose comes from the product label only (not from goal or lifestyle).
+        if (dosageText) dosageText.innerText = /tablet/i.test(quizAnswers.format || quizAnswers.formatTitle || '')
+          ? 'Per label: 1 to 2 tablets twice a day with water. Ask your doctor first if pregnant, breastfeeding or on medicines.'
+          : 'Per label: 1 capsule twice a day, after breakfast and lunch. Ask your doctor first if pregnant, breastfeeding or on medicines.';
         if (prodImage) prodImage.setAttribute('src', quizAnswers.image);
         if (prodTitle) prodTitle.innerText = quizAnswers.formatTitle;
         if (prodPrice) prodPrice.innerText = `₹${quizAnswers.price}`;
@@ -579,7 +582,7 @@ const quizSchemas = [
         try {
           if (typeof window.dispatchStoreEvent === 'function') {
             window.dispatchStoreEvent('CompleteRegistration', {
-              content_name: `Quiz: ${quizAnswers.goalTitle || 'Vitality Protocol'}`,
+              content_name: `Quiz: ${quizAnswers.goalTitle || 'Daily Routine'}`,
               recommended: quizAnswers.formatTitle || 'Sujata Spirulina',
               value: quizAnswers.price || 350
             });
@@ -595,7 +598,7 @@ const quizSchemas = [
           window.addItemToLocalCart({
             id: quizAnswers.variantId,
             title: quizAnswers.formatTitle,
-            subtitle: `Prescribed for ${quizAnswers.goalTitle}`,
+            subtitle: `Quiz pick: ${quizAnswers.goalTitle}`,
             price: quizAnswers.price,
             image: quizAnswers.image,
             quantity: 1
