@@ -55,3 +55,7 @@ __pycache__/
 reports/
 *.txt
 *.log
+
+# Amazon review-request automation (local state)
+scripts/amazon/review-requests-log.json
+scripts/amazon/request-reviews.log
