@@ -6,13 +6,20 @@ const shopifyDomain = import.meta.env.PUBLIC_SHOPIFY_STOREFRONT_DOMAIN || "tvczd
 const storefrontToken = import.meta.env.PUBLIC_SHOPIFY_STOREFRONT_TOKEN || "7e0a0176aede63ce4c6b199e18684018";
 
 let noCodHandles = ["sujata-spiruglow-bath-soap"];
+// Cart add-on: variant id -> product handle, plus the two 1-tap offers (live Shopify price/image).
+const variantHandles: Record<string, string> = {};
+const addonOffers: Record<string, any> = {};
+const ADDON_SOURCES: Record<string, { handle: string; variant: RegExp; title: string; subtitle: string }> = {
+  sb: { handle: 'sujata-sea-buckthorn-capsules', variant: /60/, title: 'Sujata Sea Buckthorn Capsules - 60 Capsules', subtitle: '500 mg extract per veg capsule' },
+  spirulina: { handle: 'sujata-spirulina-tablets', variant: /120/, title: 'Sujata Spirulina Tablets - 120 Tablets (500mg)', subtitle: 'NABL-tested batch · 62.39% protein' },
+};
 try {
   if (shopifyDomain && storefrontToken) {
     const catalogRes = await fetch(`https://${shopifyDomain}/api/2024-01/graphql.json`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': storefrontToken },
       body: JSON.stringify({
-        query: `{ products(first: 50) { edges { node { id handle tags } } } }`
+        query: `{ products(first: 50) { edges { node { id handle tags featuredImage { url } variants(first: 10) { edges { node { id title availableForSale price { amount } } } } } } } }`
       })
     });
     const catalogData = await catalogRes.json();
@@ -24,6 +31,13 @@ try {
       });
       if (isNoCod) {
         fetchedNoCod.push(node.handle);
+      }
+      const vs = (node.variants?.edges || []).map((v: any) => v.node);
+      vs.forEach((v: any) => { variantHandles[String(v.id).split('/').pop() as string] = node.handle; });
+      for (const [key, src] of Object.entries(ADDON_SOURCES)) {
+        if (node.handle !== src.handle) continue;
+        const v = vs.find((x: any) => src.variant.test(x.title || '') && x.availableForSale);
+        if (v) addonOffers[key] = { id: v.id, title: src.title, subtitle: src.subtitle, price: Math.round(parseFloat(v.price.amount)), image: node.featuredImage?.url ? `${node.featuredImage.url}${node.featuredImage.url.includes('?') ? '&' : '?'}width=160` : '' };
       }
     });
     if (fetchedNoCod.length > 0) {
@@ -44,7 +58,7 @@ try {
 <div id="cart-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9998] opacity-0 pointer-events-none transition-opacity duration-300 ease-out"></div>
 
 {/* The Premium Drawer (Responsive width across Mobile, Tablet, Laptop, Desktop) */}
-<div id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" data-domain={shopifyDomain} data-token={storefrontToken} data-no-cod-handles={JSON.stringify(noCodHandles)} class="fixed top-0 right-0 w-full sm:w-[440px] md:w-[460px] lg:w-[475px] h-[100dvh] h-screen bg-[#FAF9F6] z-[9999] translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-2xl flex flex-col border-l border-gray-200">
+<div id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" data-domain={shopifyDomain} data-token={storefrontToken} data-no-cod-handles={JSON.stringify(noCodHandles)} data-variant-handles={JSON.stringify(variantHandles)} data-addon-offers={JSON.stringify(addonOffers)} class="fixed top-0 right-0 w-full sm:w-[440px] md:w-[460px] lg:w-[475px] h-[100dvh] h-screen bg-[#FAF9F6] z-[9999] translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-2xl flex flex-col border-l border-gray-200">
   
   {/* 1. Drawer Header (Compact & Crisp) */}
   <div class="px-4 sm:px-5 py-3 sm:py-3.5 border-b border-gray-200 flex items-center justify-between bg-white shrink-0">
@@ -293,6 +307,51 @@ try {
       if (window.sujataOverlay) window.sujataOverlay.closed('cart');
     };
 
+    // 1-tap add-on: spirulina in cart without sea buckthorn -> offer SB 60; SB without spirulina -> offer tablets 120.
+    // Nothing when a combo is already in the cart or both are present.
+    function readDrawerJson(attr) {
+      try { return JSON.parse(document.getElementById('cart-drawer')?.getAttribute(attr) || '{}'); } catch (e) { return {}; }
+    }
+    function cartHandleOf(item, map) {
+      const h = item.handle || map[String(item.id || '').split('/').pop()];
+      if (h) return h;
+      const t = String(item.title || '').toLowerCase();
+      if (/combo/.test(t)) return 'combo';
+      if (/sea buckthorn/.test(t)) return 'sujata-sea-buckthorn-capsules';
+      if (/spirulina (tablet|capsule|powder)/.test(t)) return 'sujata-spirulina';
+      return '';
+    }
+    function pickAddonOffer(items) {
+      const offers = readDrawerJson('data-addon-offers');
+      const map = readDrawerJson('data-variant-handles');
+      const hs = items.map(i => cartHandleOf(i, map));
+      if (hs.some(h => /combo/.test(h))) return null;
+      const hasSb = hs.includes('sujata-sea-buckthorn-capsules');
+      const hasSpir = hs.some(h => /^sujata-spirulina(-tablets|-capsules|-powder)?$/.test(h));
+      const ids = new Set(items.map(i => String(i.id)));
+      let o = null;
+      if (hasSpir && !hasSb) o = offers.sb ? { ...offers.sb, key: 'sb' } : null;
+      else if (hasSb && !hasSpir) o = offers.spirulina ? { ...offers.spirulina, key: 'spirulina' } : null;
+      return o && !ids.has(String(o.id)) ? o : null;
+    }
+    function renderAddonOffer(items) {
+      const o = pickAddonOffer(items);
+      if (!o) return '';
+      const lead = o.key === 'sb' ? 'Often bought together' : 'Pair with spirulina';
+      return `
+        <div class="mt-2.5 p-2.5 bg-white rounded-xl border border-dashed border-emerald-400 flex items-center gap-2.5" data-addon-key="${o.key}">
+          <div class="w-12 h-12 bg-[#FAF9F6] rounded-lg p-1 flex items-center justify-center shrink-0 border border-gray-100">
+            ${o.image ? `<img src="${o.image}" alt="" class="w-full h-full object-contain" loading="lazy" />` : '🌿'}
+          </div>
+          <div class="flex-1 min-w-0">
+            <span class="text-[9px] font-black uppercase tracking-wider text-emerald-700 block">${lead}</span>
+            <p class="text-[11.5px] font-bold text-[#111827] leading-snug truncate" title="${o.title}">${o.title}</p>
+            <span class="text-[10px] text-gray-500 block truncate">${o.subtitle} · <strong class="text-[#111827]">${formatINR(o.price)}</strong></span>
+          </div>
+          <button type="button" class="cart-addon-btn shrink-0 bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-black px-3 py-2 rounded-lg touch-manipulation cursor-pointer" data-addon-key="${o.key}" aria-label="Add ${o.title} to cart">+ Add</button>
+        </div>`;
+    }
+
     // Render Cart HTML
     window.renderSujataCart = function() {
       const items = getLocalCart();
@@ -479,7 +538,7 @@ try {
             <div class="flex items-start justify-between gap-1">
               <div class="min-w-0 flex-1 pr-1">
                 <p class="text-xs sm:text-[13px] font-bold text-[#111827] font-sans truncate leading-snug" title="${item.title}">${item.title}</p>
-                <span class="text-[9.5px] sm:text-[10px] text-[#166534] font-semibold block mt-0.5 truncate">${item.subtitle || '100% Pure Cold-Pressed'}</span>${item.unavailable ? '<span class="text-[10px] text-red-700 font-bold block mt-0.5">Currently out of stock: please remove to continue</span>' : ''}
+                <span class="text-[9.5px] sm:text-[10px] text-[#166534] font-semibold block mt-0.5 truncate">${item.subtitle || ''}</span>${item.unavailable ? '<span class="text-[10px] text-red-700 font-bold block mt-0.5">Currently out of stock: please remove to continue</span>' : ''}
               </div>
               <button class="cart-remove-btn shrink-0 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gray-100 hover:bg-red-50 hover:text-red-600 text-gray-400 text-xs flex items-center justify-center transition-colors cursor-pointer touch-manipulation" data-id="${item.id}" title="Remove item" aria-label="Remove ${item.title}">
                 ✕
@@ -497,7 +556,7 @@ try {
             </div>
           </div>
         </div>
-      `).join('') + `
+      `).join('') + renderAddonOffer(items) + `
         <div class="mt-2.5 p-3 bg-gradient-to-r from-amber-50/90 to-emerald-50/80 border border-amber-200/80 rounded-xl flex items-start gap-2.5 shadow-2xs">
           <span class="text-base shrink-0 mt-0.5">🛡️</span>
           <div class="text-[10px] sm:text-[10.5px] text-emerald-950 font-medium leading-relaxed">
@@ -521,8 +580,8 @@ try {
       } else {
         items.push({
           id: product.id,
-          title: product.title || 'Pure Spirulina Formulation',
-          subtitle: product.subtitle || '100% Pure Cold-Pressed',
+          title: product.title || 'Sujata Nutrilive product',
+          subtitle: product.subtitle || '',
           price: safePrice,
           image: product.image || '/spirulina-bottle.png',
           quantity: safeQty,
@@ -1093,8 +1152,8 @@ try {
       const safePrice = Math.max(1, parseInt(product.price) || 299);
       const item = {
         id: product.id,
-        title: product.title || 'Pure Spirulina Formulation',
-        subtitle: product.subtitle || '100% Pure Cold-Pressed',
+        title: product.title || 'Sujata Nutrilive product',
+        subtitle: product.subtitle || '',
         price: safePrice,
         image: product.image || '/spirulina-bottle.png',
         quantity: safeQty,
@@ -1168,6 +1227,17 @@ try {
         }
         try { localStorage.setItem('sujata_selected_payment_mode', 'cod'); } catch(e) {}
         window.renderSujataCart();
+      }
+
+      // 1-tap add-on
+      const addonBtn = e.target.closest('.cart-addon-btn');
+      if (addonBtn) {
+        const o = pickAddonOffer(getLocalCart());
+        if (o && typeof window.addItemToLocalCart === 'function') {
+          window.addItemToLocalCart({ id: o.id, title: o.title, subtitle: o.subtitle, price: o.price, image: o.image, quantity: 1 });
+          if (typeof window.sujataTrackClick === 'function') window.sujataTrackClick('cart_addon_add', { addon: o.key, value: o.price, currency: 'INR' });
+        }
+        return;
       }
 
       // Quantity buttons (+ / -)

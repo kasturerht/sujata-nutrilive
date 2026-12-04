@@ -855,6 +855,23 @@ const unifiedSchemaGraph = {
         }
       };
 
+      // 🌟 2b. CTA click tracker (GA4 custom event, sent straight to the GA4 ID like purchases).
+      //  Any element with data-track="<name>" is tracked on click; data-track-* attributes become params.
+      window.sujataTrackClick = function (name, params) {
+        if (window.__SUJATA_STAFF__ || typeof window.gtag !== 'function') return;
+        try { window.gtag('event', name, Object.assign({ send_to: googleTagId, page_path: location.pathname }, params || {})); } catch (e) {}
+      };
+      document.addEventListener('click', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-track]') : null;
+        if (!el) return;
+        var p = {};
+        for (var i = 0; i < el.attributes.length; i++) {
+          var a = el.attributes[i];
+          if (a.name.indexOf('data-track-') === 0) p[a.name.slice(11).replace(/-/g, '_')] = a.value;
+        }
+        window.sujataTrackClick(el.getAttribute('data-track'), p);
+      }, true);
+
       // 🌟 3. Unified, idempotent purchase tracker (called from the Razorpay success handler AND /thank-you).
       //  - One idempotency key per transaction, so the handler + thank-you page never double-count.
       //  - Meta Pixel: GTM "Meta Pixel - Purchase" tag via a single dataLayer 'Purchase' event (eventID = order ID).

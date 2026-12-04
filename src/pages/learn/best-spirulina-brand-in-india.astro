@@ -6,6 +6,8 @@ import StoreFooter from '../../components/StoreFooter.astro';
 import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
 import { BRAND_CONFIG } from '../../config/brand';
 import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import LearnQuickBuyStrip from '../../components/LearnQuickBuyStrip.astro';
+import LearnPriceBlock from '../../components/LearnPriceBlock.astro';
 import { getCatalogProducts, formatINR, isListed } from '../../lib/catalog';
 
 const guideCatalog = await getCatalogProducts(['sujata-spirulina-powder', 'sujata-spirulina-tablets', 'sujata-spirulina-capsules']);
@@ -165,9 +167,10 @@ const articleAndFaqSchema = [
         Best Spirulina Brand in India <br class="hidden sm:block"/>
         <span class="text-emerald-400 italic font-serif">2026 Lab Test, Heavy Metal &amp; Purity Ranking</span>
       </h1>
+      <LearnQuickBuyStrip handle="sujata-spirulina-capsules" lang="en" placement="best-brand-top" />
 
       <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed max-w-2xl font-sans">
-        Not all Spirulina in India is pure. Discover how sub-40°C cryo-milling, bio-secure closed hydro-domes and published lab reports separate genuine cellular nutrition from heat-scorched commercial powders.
+        Not all spirulina sold in India is tested the same way. Compare brands on what you can check: a published lab report, protein per serving, heavy-metal results, the FSSAI licence and price per day.
       </p>
 
       <!-- Quick Trust Indicators -->
@@ -205,6 +208,9 @@ const articleAndFaqSchema = [
           While legacy brands like Organic India, Parry Wellness, and Carbamide Forte offer accessible mass-market alternatives, Sujata Nutrilive is the sole practitioner-grade formulation specifically engineered for zero gastric nausea, high cellular absorption, and openly published batch documents.
         </p>
       </article>
+
+      <!-- Price + which pack to buy (live Shopify prices) -->
+      <LearnPriceBlock lang="en" placement="best-brand-price" />
 
       <!-- Section 1: The 5 Critical Benchmarks -->
       <section class="bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">

@@ -8,7 +8,7 @@ import { getWhatsAppLink } from '../config/brand';
 
 interface Props {
   handle: CatalogHandle;
-  lang: 'hi' | 'mr';
+  lang: 'en' | 'hi' | 'mr';
   placement: string;
 }
 
@@ -19,6 +19,7 @@ const upiPrice = Math.round(variant.price * 0.9);
 const image = /cdn\.shopify\.com/.test(product.image) ? `${product.image}${product.image.includes('?') ? '&' : '?'}width=160` : product.image;
 
 const T = {
+  en: { buy: 'Order now', wa: 'Order on WhatsApp', cod: 'Cash on Delivery', note: 'Free delivery · No OTP needed on WhatsApp', msg: `Hello Sujata Nutrilive, I would like to order ${product.title}.` },
   hi: { buy: 'अभी ऑर्डर करें', wa: 'WhatsApp पर ऑर्डर', cod: 'कैश ऑन डिलीवरी', note: 'फ्री डिलीवरी · OTP की ज़रूरत नहीं (WhatsApp)', msg: `नमस्ते सुजाता न्यूट्रीलाइव, मुझे ${product.title} ऑर्डर करना है।` },
   mr: { buy: 'आत्ता ऑर्डर करा', wa: 'WhatsApp वर ऑर्डर', cod: 'कॅश ऑन डिलिव्हरी', note: 'मोफत डिलिव्हरी · OTP ची गरज नाही (WhatsApp)', msg: `नमस्कार सुजाता न्यूट्रीलाइव, मला ${product.title} ऑर्डर करायचे आहे.` },
 }[lang];
@@ -42,9 +43,11 @@ const T = {
         data-image={product.image}
         data-handle={product.handle}
         data-placement={placement}
+        data-track="learn_cta_click" data-track-cta="strip_buy" data-track-placement={placement} data-track-handle={handle}
       >⚡ {T.buy}</button>
       <a
         href={getWhatsAppLink(T.msg)}
+        data-track="learn_cta_click" data-track-cta="strip_whatsapp" data-track-placement={placement} data-track-handle={handle}
         class="learn-quick-wa rounded-xl border border-[#25D366] text-[#128C7E] text-xs font-bold px-2 py-2.5 text-center touch-manipulation"
         data-placement={placement}
         rel="noopener"

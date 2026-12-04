@@ -8,7 +8,7 @@ import StoreFooter from '../../components/StoreFooter.astro';
 import LearnBuyCard from '../../components/LearnBuyCard.astro';
 import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
 import { BRAND_CONFIG } from '../../config/brand';
-import { getCatalogProducts, formatINR } from '../../lib/catalog';
+import { getCatalogProducts, formatINR, isListed } from '../../lib/catalog';
 
 const pageUrl = 'https://www.sujatanutrilive.com/learn/spirulina-price-in-india-buyers-guide';
 const pageTitle = 'Spirulina Price in India (2026): Cost Per Day & Per Gram';
@@ -26,6 +26,7 @@ const FORMATS = [
 type Row = { format: string; handle: string; url: string; pack: string; price: number; mrp: number | null; grams: number; days: number; perDay: number; perGram: number; upiPerDay: number; serving: string };
 const rows: Row[] = [];
 for (const f of FORMATS) {
+  if (!isListed(f.handle)) continue; // out-of-stock formats are not priced or linked
   const p = catalog[f.handle];
   for (const variant of p.variants) {
     const units = parseInt((variant.title.match(/(\d+)/) || ['', '0'])[1], 10);
@@ -200,11 +201,13 @@ const structuredSchemas = [
         </p>
         <LearnBuyCard handle="sujata-spirulina-capsules" variantIndex={1} placement="price-guide-capsules" badge="Zero taste" heading="Sujata Spirulina Veg Capsules (500mg)" points={['60, 120 or 180 capsules', 'Plant shell, no gelatin', 'Best for sensitive stomachs']} />
 
+        {isListed('sujata-spirulina-powder') && (<Fragment>
         <h3 class="mt-8 font-serif text-xl font-bold text-[#111827]">Lowest cost per gram: powder</h3>
         <p class="mt-1 text-sm leading-relaxed text-gray-700">
           {powder ? `At ${money(powder.perGram)} per gram, powder gives you the most spirulina for the money.` : 'Powder gives you the most spirulina for the money.'} The catch: it clumps in plain water, so it is only good value if you blend it into smoothies, shakes or chaas.
         </p>
         <LearnBuyCard handle="sujata-spirulina-powder" placement="price-guide-powder" badge="Most spirulina per rupee" heading="Sujata Pure Spirulina Powder (100g)" compact={true} />
+        </Fragment>)}
       </section>
 
       <section aria-labelledby="included-heading" class="rounded-2xl border border-gray-200 bg-white p-6">

@@ -7,6 +7,7 @@ import StoreHeader from '../../components/StoreHeader.astro';
 import StoreFooter from '../../components/StoreFooter.astro';
 import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
 import { BRAND_CONFIG } from '../../config/brand';
+import LearnPriceBlock from '../../components/LearnPriceBlock.astro';
 import LearnBuyCard from '../../components/LearnBuyCard.astro';
 
 const pageTitle = "Spirulina in Hindi: स्पिरुलिना क्या है? फायदे, खुराक और कीमत (2026)";
@@ -151,7 +152,7 @@ const articleAndFaqSchema = [
       <LearnQuickBuyStrip handle="sujata-spirulina-capsules" lang="hi" placement="spirulina-in-hindi-top" />
 
       <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed max-w-2xl font-sans">
-        एनीमिया, थकावट और प्रोटीन की कमी दूर करने वाला विश्व-स्तरीय सुपरफूड। जानिए 62.39% प्लांट प्रोटीन, 290.89 mg/kg आयरन और पूरी सच्चाई — ज़ीरो AI फ्लफ।
+        स्पिरुलिना प्रोटीन और आयरन वाला नीला-हरा शैवाल (algae) है। जानिए हिंदी नाम, फायदे, खुराक, नुकसान और कीमत। हमारे स्पिरुलिना बैच की NABL लैब रिपोर्ट में 62.39% प्रोटीन और 290.89 mg/kg आयरन।
       </p>
 
       <!-- Featured Snippet / AI Overview Bait -->
@@ -221,15 +222,8 @@ const articleAndFaqSchema = [
         </div>
       </article>
 
-      <LearnBuyCard
-        handle="sujata-spirulina-capsules"
-        lang="hi"
-        placement="hindi-after-definition"
-        badge="लैब-टेस्टेड • गंधहीन कैप्सूल"
-        heading="सुजाता शुद्ध स्पिरुलिना कैप्सूल्स (500mg)"
-        pitch="62.39% प्लांट प्रोटीन और 290.89 mg/kg आयरन - NABL लैब प्रमाणित। रोज़ाना 2 कैप्सूल नाश्ते के बाद।"
-        points={["FSSAI लाइसेंस #11526999001381", "0% केमिकल बाइंडर, मछली जैसी गंध नहीं", "कैश ऑन डिलीवरी या UPI पर 10% छूट"]}
-      />
+      <!-- Price + which pack to buy (live Shopify prices) -->
+      <LearnPriceBlock lang="hi" placement="hindi-price" headingId="keemat" />
 
       <!-- 2. 10 फायदे -->
       <article class="bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">

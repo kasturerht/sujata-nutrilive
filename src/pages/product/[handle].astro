@@ -279,7 +279,17 @@ function formatINR(val: string | number) {
   return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(num));
 }
 
-const initialVariant = variants[0];
+// Default to the 2-month pack where one exists (combo "2-Month Pack"; capsules "120 Capsules" = 60 days at 2/day).
+const defaultIdx = (() => {
+  const i = variants.findIndex((v: any) => /\b2[- ]?Months?\b/i.test(v.title || ''));
+  if (i >= 0) return i;
+  if (handle === 'sujata-spirulina-capsules') return Math.max(0, variants.findIndex((v: any) => /^120\s*Capsules/i.test(v.title || '')));
+  return 0;
+})();
+// Saving vs buying the first (1-month) pack twice; the default pack is exactly 2x the first.
+const twoMonthSaving = defaultIdx > 0 ? Math.round(2 * parseFloat(variants[0]?.price?.amount || '0') - parseFloat(variants[defaultIdx]?.price?.amount || '0')) : 0;
+const withSaving = (perk: string) => twoMonthSaving > 0 ? `${perk ? perk + ' · ' : ''}Save ₹${formatINR(twoMonthSaving)} vs 2 × 1-month` : perk;
+const initialVariant = variants[defaultIdx];
 const initialPrice = initialVariant?.price ? parseFloat(initialVariant.price.amount) : (product.priceRange ? parseFloat(product.priceRange.minVariantPrice.amount) : 0);
 // Compare-at (MRP) only when Shopify has one: never invent a strikethrough price (Consumer Protection Act, misleading discounts).
 const initialComparePrice = initialVariant?.compareAtPrice ? parseFloat(initialVariant.compareAtPrice.amount) : 0;
@@ -1855,11 +1865,11 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
     if (/free soaps?/i.test(title)) {
       perkText = '🎁 Includes 2 Free Handcrafted Luxury Soaps';
     } else if (/free chikki/i.test(title)) {
-      perkText = '🔥 Includes Free Immunity Chikki + Maximum Savings';
+      perkText = '🎁 Includes Free Chikki';
     } else if (months === 1) {
-      perkText = '🌿 30-Day Pure Starter Protocol';
+      perkText = '📦 30-Day Supply';
     } else {
-      perkText = `⚡ Intensive ${daysSupply}-Day Vitality Routine`;
+      perkText = `📦 ${daysSupply}-Day Supply`;
     }
   } else {
     const countMatch = (title || '').match(/(\d+)\s*(Tablets?|Capsules?|Pouch|Bar|ml|g)?/i);
@@ -1878,7 +1888,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
     if (daysSupply > 0) {
       perkText = `⚡ ${daysSupply}-Day Supply (${count} Count)`;
     } else {
-      perkText = '🌿 100% Pure Cryo-Nutraceutical Formulation';
+      perkText = '';
     }
   }
 
@@ -2035,12 +2045,14 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
                     const vPrice = v.price?.amount || "0";
                     const vCompare = v.compareAtPrice?.amount || "";
                     const numericPrice = parseFloat(vPrice) || 0;
-                    const { shortLabel, perkText, perDayCost, daysSupply, isBestValue } = getVariantDetails(v.title || '', numericPrice, product?.title || '');
+                    const meta = getVariantDetails(v.title || '', numericPrice, product?.title || '');
+                    const { shortLabel, perDayCost, daysSupply, isBestValue } = meta;
+                    const perkText = (i === defaultIdx && defaultIdx > 0) ? withSaving(meta.perkText) : meta.perkText;
 
                     return (
                       <button 
                         type="button"
-                        class={`variant-btn relative py-2 px-1.5 sm:px-3 rounded-xl text-center transition-all duration-200 touch-manipulation cursor-pointer flex flex-col items-center justify-center min-h-[42px] border-2 ${i === 0 ? 'border-[#111827] text-[#111827] bg-white shadow-xs font-black selected-variant' : 'border-transparent text-gray-600 hover:text-[#111827] font-bold'}`}
+                        class={`variant-btn relative py-2 px-1.5 sm:px-3 rounded-xl text-center transition-all duration-200 touch-manipulation cursor-pointer flex flex-col items-center justify-center min-h-[42px] border-2 ${i === defaultIdx ? 'border-[#111827] text-[#111827] bg-white shadow-xs font-black selected-variant' : 'border-transparent text-gray-600 hover:text-[#111827] font-bold'}`}
                         data-variant-id={v.id}
                         data-base-price={vPrice}
                         data-base-compare={vCompare}
@@ -2064,8 +2076,9 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
 
                 {/* 🌟 Tier 2: Dynamic Perk & Savings Banner (High Contrast Reassurance) */}
                 {(() => {
-                  const firstPrice = parseFloat(variants[0]?.price?.amount || "0") || 0;
-                  const firstMeta = getVariantDetails(variants[0]?.title || '', firstPrice, product?.title || '');
+                  const firstPrice = parseFloat(variants[defaultIdx]?.price?.amount || "0") || 0;
+                  const baseMeta = getVariantDetails(variants[defaultIdx]?.title || '', firstPrice, product?.title || '');
+                  const firstMeta = { ...baseMeta, perkText: defaultIdx > 0 ? withSaving(baseMeta.perkText) : baseMeta.perkText };
                   return (
                     <div id="variant-perk-banner" class="mt-1.5 px-3 py-1.5 rounded-xl bg-emerald-50/90 border border-emerald-200/70 flex items-center justify-between text-xs text-emerald-950 font-medium transition-all duration-200">
                       <div class="flex items-center gap-1.5 min-w-0">
@@ -2171,7 +2184,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
                 type="button"
                 data-domain={shopifyDomain} 
                 data-token={storefrontToken}
-                data-variant-id={variants[0]?.id || `prod_${product.id}`}
+                data-variant-id={variants[defaultIdx]?.id || `prod_${product.id}`}
                 data-title={product.title}
                 data-base-price={price}
                 data-base-compare={initialComparePrice}
@@ -2197,9 +2210,9 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
                 type="button"
                 data-domain={shopifyDomain} 
                 data-token={storefrontToken}
-                data-default-variant={variants[0]?.id || (product?.id ? `prod_${product.id}` : '')}
+                data-default-variant={variants[defaultIdx]?.id || (product?.id ? `prod_${product.id}` : '')}
                 data-default-title={product?.title || 'Sujata Formulation'}
-                data-variant-id={variants[0]?.id || `prod_${product.id}`}
+                data-variant-id={variants[defaultIdx]?.id || `prod_${product.id}`}
                 data-title={product.title}
                 data-base-price={price}
                 data-base-compare={initialComparePrice}
@@ -2788,7 +2801,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
       </div>
       <div class="flex flex-col min-w-0">
         <span class="text-xs font-bold text-white truncate max-w-[70px] min-[380px]:max-w-[95px] sm:max-w-[130px] font-['Playfair_Display'] leading-tight">{product.title}</span>
-        <span id="sticky-variant-title" class="text-[9px] text-emerald-200/90 truncate font-semibold block leading-tight">{variants[0]?.title && variants[0]?.title !== 'Default Title' ? variants[0]?.title : ''}</span>
+        <span id="sticky-variant-title" class="text-[9px] text-emerald-200/90 truncate font-semibold block leading-tight">{variants[defaultIdx]?.title && variants[defaultIdx]?.title !== 'Default Title' ? variants[defaultIdx]?.title : ''}</span>
         <!-- Preserved DOM IDs for Dynamic Intent Engine Compatibility -->
         <span class="hidden" id="sticky-benefit-pill">COD Available</span>
         <span class="hidden" id="sticky-display-price">₹{price}</span>
@@ -2804,7 +2817,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
         class="flex-1 max-w-[125px] bg-white/10 hover:bg-white/20 active:bg-white/30 text-white border border-white/20 px-2 py-1.5 rounded-xl font-bold flex flex-col items-center justify-center active:scale-95 transition-all touch-manipulation cursor-pointer min-h-[42px] shadow-sm relative"
         data-domain={shopifyDomain} 
         data-token={storefrontToken} 
-        data-variant-id={variants[0]?.id || (product?.id ? `prod_${product.id}` : '')}
+        data-variant-id={variants[defaultIdx]?.id || (product?.id ? `prod_${product.id}` : '')}
         data-title={product.title}
         data-base-price={price}
         data-base-compare={initialComparePrice}
@@ -2831,7 +2844,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
         class="flex-1 max-w-[155px] bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-black px-2 py-1.5 rounded-xl font-black flex flex-col items-center justify-center shadow-[0_4px_15px_rgba(16,185,129,0.35)] active:scale-95 transition-all touch-manipulation cursor-pointer relative overflow-hidden min-h-[42px]"
         data-domain={shopifyDomain} 
         data-token={storefrontToken} 
-        data-variant-id={variants[0]?.id || (product?.id ? `prod_${product.id}` : '')}
+        data-variant-id={variants[defaultIdx]?.id || (product?.id ? `prod_${product.id}` : '')}
         data-title={product.title}
         data-base-price={price}
         data-base-compare={initialComparePrice}

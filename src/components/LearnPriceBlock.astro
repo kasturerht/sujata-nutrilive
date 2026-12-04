@@ -1,0 +1,107 @@
+---
+// src/components/LearnPriceBlock.astro
+// "Price and which one to buy" block for high-traffic guides (live Shopify prices, src/lib/catalog.ts).
+// Per-day cost uses the label dose of 2 a day (tablets / capsules). Each row has a 1-click order button
+// (window.directCheckoutItem -> Razorpay) and a details link. Clicks: GA4 "learn_cta_click".
+import { getCatalogProducts, formatINR, isListed, type CatalogHandle } from '../lib/catalog';
+
+interface Props {
+  lang?: 'en' | 'hi' | 'mr';
+  placement: string;
+  headingId?: string;
+}
+const { lang = 'en', placement, headingId = 'price' } = Astro.props;
+
+const ROWS: { handle: CatalogHandle; variant: RegExp; units: number; perDay: number; key: 'tab' | 'cap' | 'combo' | 'sb' }[] = [
+  { handle: 'sujata-spirulina-tablets', variant: /120/, units: 120, perDay: 2, key: 'tab' },
+  { handle: 'sujata-spirulina-capsules', variant: /^120/, units: 120, perDay: 2, key: 'cap' },
+  { handle: 'sujata-spirulina-sea-buckthorn-combo-pack', variant: /2[- ]?Month/i, units: 120, perDay: 2, key: 'combo' },
+  { handle: 'sujata-sea-buckthorn-capsules', variant: /60/, units: 60, perDay: 2, key: 'sb' },
+];
+
+const T = {
+  en: {
+    h: 'Price: which Sujata pack to buy', sub: 'Live prices. Free delivery on every order. Cash on Delivery or 10% off with UPI.',
+    days: 'days', perDay: '/day', upi: 'UPI', buy: 'Order', more: 'Details',
+    tab: { name: 'Spirulina Tablets', pack: '120 tablets (500 mg)', who: 'Lowest cost per day. No binders.' },
+    cap: { name: 'Spirulina Veg Capsules', pack: '120 capsules (500 mg)', who: 'No taste or smell. Easy to swallow.' },
+    combo: { name: 'Spirulina + Sea Buckthorn Combo', pack: '2-month pack: 120 + 120 capsules', who: 'Both products for 2 months, for less than buying separately.' },
+    sb: { name: 'Sea Buckthorn Capsules', pack: '60 veg capsules (500 mg extract)', who: 'Sea buckthorn on its own.' },
+    note: 'Per-day cost at 2 tablets / capsules a day. Follow the dose on the label.',
+  },
+  hi: {
+    h: 'कीमत: कौन सा सुजाता पैक लें', sub: 'लाइव कीमतें। हर ऑर्डर पर फ्री डिलीवरी। कैश ऑन डिलीवरी या UPI पर 10% छूट।',
+    days: 'दिन', perDay: '/दिन', upi: 'UPI', buy: 'ऑर्डर करें', more: 'जानकारी',
+    tab: { name: 'स्पिरुलिना टैबलेट', pack: '120 टैबलेट (500 mg)', who: 'प्रति दिन सबसे कम खर्च। बाइंडर नहीं।' },
+    cap: { name: 'स्पिरुलिना वेज कैप्सूल', pack: '120 कैप्सूल (500 mg)', who: 'स्वाद या गंध नहीं। निगलने में आसान।' },
+    combo: { name: 'स्पिरुलिना + सी बकथॉर्न कॉम्बो', pack: '2 महीने का पैक: 120 + 120 कैप्सूल', who: 'दोनों प्रोडक्ट 2 महीने के लिए, अलग-अलग खरीदने से कम कीमत में।' },
+    sb: { name: 'सी बकथॉर्न कैप्सूल', pack: '60 वेज कैप्सूल (500 mg एक्सट्रैक्ट)', who: 'केवल सी बकथॉर्न।' },
+    note: 'प्रति दिन खर्च 2 टैबलेट / कैप्सूल रोज़ के हिसाब से। लेबल पर लिखी खुराक ही लें।',
+  },
+  mr: {
+    h: 'किंमत: कोणता सुजाता पॅक घ्यावा', sub: 'लाइव्ह किंमती. प्रत्येक ऑर्डरवर मोफत डिलिव्हरी. कॅश ऑन डिलिव्हरी किंवा UPI वर 10% सूट.',
+    days: 'दिवस', perDay: '/दिवस', upi: 'UPI', buy: 'ऑर्डर करा', more: 'माहिती',
+    tab: { name: 'स्पिरुलिना टॅब्लेट्स', pack: '120 टॅब्लेट्स (500 mg)', who: 'दररोजचा खर्च सर्वात कमी. बाईंडर नाही.' },
+    cap: { name: 'स्पिरुलिना व्हेज कॅप्सूल्स', pack: '120 कॅप्सूल्स (500 mg)', who: 'चव किंवा वास नाही. गिळायला सोपे.' },
+    combo: { name: 'स्पिरुलिना + सी बकथॉर्न कॉम्बो', pack: '2 महिन्यांचा पॅक: 120 + 120 कॅप्सूल्स', who: 'दोन्ही प्रोडक्ट्स 2 महिन्यांसाठी, वेगवेगळे घेण्यापेक्षा कमी किमतीत.' },
+    sb: { name: 'सी बकथॉर्न कॅप्सूल्स', pack: '60 व्हेज कॅप्सूल्स (500 mg एक्सट्रॅक्ट)', who: 'फक्त सी बकथॉर्न.' },
+    note: 'दररोजचा खर्च रोज 2 टॅब्लेट / कॅप्सूल्सनुसार. लेबलवरील डोसच घ्या.',
+  },
+}[lang];
+
+const catalog = await getCatalogProducts(ROWS.map((r) => r.handle));
+const rows = ROWS.filter((r) => isListed(r.handle)).flatMap((r) => {
+  const p = catalog[r.handle];
+  const v = p.variants.find((x) => r.variant.test(x.title) && x.available);
+  if (!v) return [];
+  const days = Math.floor(r.units / r.perDay);
+  return [{ ...r, p, v, days, perDay: v.price / days, upi: Math.round(v.price * 0.9), copy: T[r.key] }];
+});
+---
+{rows.length > 0 && (
+<section class="learn-price-block not-prose my-6 rounded-2xl border border-emerald-400/40 bg-white text-[#111827] p-4 sm:p-5 shadow-xl font-sans" aria-labelledby={headingId} data-placement={placement}>
+  <h2 id={headingId} class="text-lg sm:text-xl font-serif font-bold text-[#111827]">{T.h}</h2>
+  <p class="text-xs text-gray-600 mt-1">{T.sub}</p>
+  <ul class="mt-3 divide-y divide-gray-100">
+    {rows.map((r) => (
+      <li class="py-3 flex items-center gap-3">
+        <div class="min-w-0 flex-1">
+          <a href={r.p.url} class="text-sm font-bold leading-snug hover:text-[#166534]" data-track="learn_cta_click" data-track-cta="price_details" data-track-placement={placement} data-track-handle={r.handle}>{r.copy.name}</a>
+          <p class="text-[11px] text-gray-500">{`${r.copy.pack} · ${r.days} ${T.days}`}</p>
+          <p class="text-[11px] text-gray-700 mt-0.5">{r.copy.who}</p>
+        </div>
+        <div class="text-right shrink-0">
+          <p class="text-sm font-black">{formatINR(r.v.price)}</p>
+          <p class="text-[10.5px] font-bold text-emerald-700">{`${formatINR(r.upi)} ${T.upi}`}</p>
+          <p class="text-[10px] text-gray-500">₹{r.perDay.toFixed(1)}{T.perDay}</p>
+          <button
+            type="button"
+            class="learn-price-buy mt-1.5 rounded-lg bg-[#166534] hover:bg-[#064E3B] text-white text-[11px] font-bold px-3 py-2 touch-manipulation"
+            data-variant-id={r.v.id}
+            data-title={`${r.p.title} - ${r.v.title}`}
+            data-price={r.v.price}
+            data-image={r.p.image}
+            data-handle={r.handle}
+            data-track="learn_cta_click" data-track-cta="price_buy" data-track-placement={placement} data-track-handle={r.handle}
+          >⚡ {T.buy}</button>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p class="text-[10px] text-gray-500 mt-2">{T.note}</p>
+</section>
+)}
+
+<script>
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement)?.closest?.('.learn-price-buy') as HTMLButtonElement | null;
+    if (!btn) return;
+    const d = btn.dataset;
+    const w = window as any;
+    if (typeof w.directCheckoutItem === 'function') {
+      w.directCheckoutItem({ id: d.variantId, title: d.title, price: Number(d.price), image: d.image, handle: d.handle, quantity: 1 });
+    } else {
+      window.location.href = `/product/${d.handle}`;
+    }
+  });
+</script>
