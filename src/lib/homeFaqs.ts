@@ -31,7 +31,7 @@ export const homeFaqs: HomeFaq[] = [
   },
   {
     question: "Powder or capsules: which should I choose?",
-    answer: "Both contain the same 100% pure spirulina with no binders or fillers. Choose capsules (2 a day, about 1 g) for a zero-taste, travel-friendly routine. Choose powder (1 scoop, about 3 g) if you like mixing it into lemon water, smoothies or coconut water and want a larger daily serving."
+    answer: "Both contain the same 100% spirulina; the manufacturer's batch CoA covers capsules and powder. Choose capsules (2 a day, about 1 g) for a zero-taste, travel-friendly routine. Choose powder (1 scoop, about 3 g) if you like mixing it into lemon water, smoothies or coconut water and want a larger daily serving."
   },
   {
     question: "Why choose Sea Buckthorn capsules over bottled sea buckthorn juice?",

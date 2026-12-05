@@ -16,11 +16,17 @@ const shopifyDomain = import.meta.env.PUBLIC_SHOPIFY_STOREFRONT_DOMAIN || "tvczd
 
 // Live prices for copy that quotes a price (titles, FAQs, comparison rows), so marketing text can never
 // drift from what checkout charges. Sea buckthorn: 60 capsules at 2 a day = 30 days.
-const liveCopyCatalog = await getCatalogProducts(['sujata-sea-buckthorn-capsules', 'sujata-spirulina-sea-buckthorn-combo', 'sujata-spirulina-sea-buckthorn-combo-pack']);
-const priceList = (h: 'sujata-spirulina-sea-buckthorn-combo' | 'sujata-spirulina-sea-buckthorn-combo-pack') =>
+const liveCopyCatalog = await getCatalogProducts(['sujata-sea-buckthorn-capsules', 'sujata-spirulina-sea-buckthorn-combo', 'sujata-spirulina-sea-buckthorn-combo-pack', 'sujata-spirulina-tablets', 'sujata-spirulina-capsules']);
+const priceList = (h: 'sujata-spirulina-sea-buckthorn-combo' | 'sujata-spirulina-sea-buckthorn-combo-pack' | 'sujata-spirulina-tablets' | 'sujata-spirulina-capsules') =>
   liveCopyCatalog[h].variants.map((v) => `${v.title}: ${formatCatalogINR(v.price)}`).join('; ');
 const comboPackPrices = priceList('sujata-spirulina-sea-buckthorn-combo-pack');
 const comboTabPrices = priceList('sujata-spirulina-sea-buckthorn-combo');
+const tabletPrices = priceList('sujata-spirulina-tablets');
+const tabletVariantsLive = liveCopyCatalog['sujata-spirulina-tablets'].variants;
+const tablet120Live = tabletVariantsLive.find((v) => /120/.test(v.title)) || tabletVariantsLive[tabletVariantsLive.length - 1];
+const tabletPerDay = `${formatCatalogINR(Math.round(tablet120Live.price / 60))}–${formatCatalogINR(Math.round(tablet120Live.price / 30))}/day`;
+const capsule60Live = liveCopyCatalog['sujata-spirulina-capsules'].variants[0];
+const capsulePerDay = `${formatCatalogINR(Math.round(capsule60Live.price / 30))}/day`;
 const seaBuckthornPrice = liveCopyCatalog['sujata-sea-buckthorn-capsules'].variants[0].price;
 const seaBuckthornPerDay = `₹${Math.round(seaBuckthornPrice / 30)}/day`;
 const SB_SCHEMA_DESCRIPTION = `Sujata Sea Buckthorn Capsules: 60 vegetarian capsules, each 0.5 g capsule containing 500 mg sea buckthorn (Hippophae rhamnoides) extract. Label dose: ${SEA_BUCKTHORN_LABEL.dose}. Serving size 2 capsules, 30 servings per bottle. Per capsule (label): omega-3 fatty acid 70.1 mg, omega-6 137 mg, omega-9 96.3 mg, vitamin C 4.5 mg, 0 g sugar. Manufactured by ${SEA_BUCKTHORN_LABEL.manufacturer} (Manufacturer FSSAI Lic. ${SEA_BUCKTHORN_LABEL.manufacturerFssai}); marketed by Sujata Nutrilive Agrotech, Nashik (FSSAI Central License ${SEA_BUCKTHORN_LABEL.brandFssai}).`;
@@ -309,41 +315,41 @@ const isNoCodProduct = (product?.tags || []).some((t: string) => {
 const productClinicalDossierMap: Record<string, { ingredients: any[]; timeline: any[] }> = {
   'sujata-spirulina-powder': {
     ingredients: [
-      { symbol: "Ph", name: "Phycocyanin", desc: "The natural blue pigment of spirulina. Heat-sensitive, so our spirulina is dried below 40 °C.", color: "text-blue-400", border: "border-blue-500/30" },
-      { symbol: "Fe", name: "Natural Plant Iron (Fe)", desc: "Natural plant iron. Iron contributes to normal haemoglobin formation and normal oxygen transport in the body.", color: "text-orange-400", border: "border-orange-500/30" },
-      { symbol: "Ch", name: "Active Chlorophyll", desc: "The green pigment that gives spirulina its colour.", color: "text-emerald-400", border: "border-emerald-500/30" },
-      { symbol: "EAA", name: "18 Amino Acid Matrix", desc: "62.39% complete plant protein (IS 7219). Repairs muscle tissue, rebuilds connective fibers, and sustains energy.", color: "text-amber-400", border: "border-amber-500/30" }
+      { symbol: "62.39%", name: "Protein (NABL report)", desc: "Lilaba Analytical Laboratories report LAL-NN-131125023 (IS 7219), spirulina powder batch SP/SS/Nov01/2025.", color: "text-amber-400", border: "border-amber-500/30" },
+      { symbol: "Fe", name: "Iron (NABL report)", desc: "290.89 mg/kg iron (as Fe) in the same report.", color: "text-orange-400", border: "border-orange-500/30" },
+      { symbol: "Ph", name: "Phycocyanin", desc: "The natural blue pigment of spirulina. Not measured by an accredited lab, so no figure is given.", color: "text-blue-400", border: "border-blue-500/30" },
+      { symbol: "100g", name: "Pure Spirulina Powder", desc: "100 g pouch. Mix into water, juice or smoothies.", color: "text-emerald-400", border: "border-emerald-500/30" }
     ],
     timeline: [
-      { time: "Hour 01", title: "Metabolic Activation", desc: "Rapidly absorbed micro-nutrients flood the bloodstream. Brain fog lifts with steady, non-jittery energy." },
-      { time: "Day 07", title: "Digestive & Gut Detox", desc: "Natural chlorophyll balances microbiome ecology. Bloating subsides and daily digestion smooths out." },
-      { time: "Day 30", title: "Cellular Fortification", desc: "Red blood cell oxygenation peaks. Stamina remains steady throughout the day, and immune shield strengthens." }
+      { time: "Day 1", title: "Start at the label dose", desc: "Follow the dose printed on the pouch." },
+      { time: "Week 2", title: "Keep it daily", desc: "Take it at the same time each day, with water, after a meal." },
+      { time: "Day 30+", title: "A settled habit", desc: "Most people judge how they feel after 4 to 8 weeks of regular use; results vary between individuals. Food supplement, not a medicine." }
     ]
   },
   'sujata-spirulina-tablets': {
     ingredients: [
-      { symbol: "GLA", name: "Gamma-Linolenic Acid", desc: "Rare anti-inflammatory fatty acid. Regulates hormonal equilibrium and eases joint stiffness.", color: "text-amber-400", border: "border-amber-500/30" },
-      { symbol: "SOD", name: "Superoxide Dismutase", desc: "An antioxidant enzyme found naturally in spirulina. Heat-sensitive; not measured by an accredited lab.", color: "text-cyan-400", border: "border-cyan-500/30" },
-      { symbol: "Fe", name: "Natural Plant Iron (Fe)", desc: "Non-heme algal iron. Iron contributes to normal haemoglobin formation and to the reduction of tiredness.", color: "text-orange-400", border: "border-orange-500/30" },
-      { symbol: "EAA", name: "Pure Microalgae Protein", desc: "100% pure compressed spirulina without talc or chemical binders. Delivers all essential amino acids.", color: "text-emerald-400", border: "border-emerald-500/30" }
+      { symbol: "62.39%", name: "Protein (NABL report)", desc: "Lilaba Analytical Laboratories report LAL-NN-131125023 (IS 7219), spirulina powder batch SP/SS/Nov01/2025.", color: "text-amber-400", border: "border-amber-500/30" },
+      { symbol: "Fe", name: "Iron (NABL report)", desc: "290.89 mg/kg iron (as Fe) in the same report.", color: "text-orange-400", border: "border-orange-500/30" },
+      { symbol: "Ph", name: "Phycocyanin", desc: "The natural blue pigment of spirulina. Not measured by an accredited lab, so no figure is given.", color: "text-blue-400", border: "border-blue-500/30" },
+      { symbol: "500mg", name: "Spirulina per Tablet", desc: "Each tablet contains 500 mg spirulina. 60 or 120 tablets per bottle.", color: "text-emerald-400", border: "border-emerald-500/30" }
     ],
     timeline: [
-      { time: "Week 01", title: "Clean Enteric Absorption", desc: "Tablets dissolve gently without reflux or grassy aftertaste, providing sustained physical stamina." },
-      { time: "Week 02", title: "Anti-Fatigue Repair", desc: "Enzymes and micro-minerals alleviate post-work fatigue and support joint flexibility." },
-      { time: "Day 30+", title: "A Settled Daily Habit", desc: "A full month of consistent daily nutrition. Most people judge how they feel after 4 to 8 weeks of regular use; results vary between individuals." }
+      { time: "Day 1", title: "Start at the label dose", desc: "1 to 2 tablets twice a day with water, as printed on the label." },
+      { time: "Week 2", title: "Keep it daily", desc: "Take it at the same time each day, with water, after a meal." },
+      { time: "Day 30+", title: "A settled habit", desc: "Most people judge how they feel after 4 to 8 weeks of regular use; results vary between individuals. Food supplement, not a medicine." }
     ]
   },
   'sujata-spirulina-capsules': {
     ingredients: [
-      { symbol: "GLA", name: "Gamma-Linolenic Acid", desc: "Essential lipid compound for nerve calmness, cellular elasticity, and hormonal balance.", color: "text-amber-400", border: "border-amber-500/30" },
-      { symbol: "Ph", name: "Phycocyanin", desc: "The natural blue pigment of spirulina.", color: "text-blue-400", border: "border-blue-500/30" },
-      { symbol: "B-Cx", name: "B-Complex Vitamins", desc: "Fuels cellular ATP energy production and enhances mental focus without caffeine.", color: "text-purple-400", border: "border-purple-500/30" },
-      { symbol: "Veg", name: "Plant Cellulose Shell", desc: "100% vegetarian HPMC shell ensuring zero odor, gentle digestion, and rapid absorption.", color: "text-emerald-400", border: "border-emerald-500/30" }
+      { symbol: "62.39%", name: "Protein (NABL report)", desc: "Lilaba Analytical Laboratories report LAL-NN-131125023 (IS 7219), spirulina powder batch SP/SS/Nov01/2025.", color: "text-amber-400", border: "border-amber-500/30" },
+      { symbol: "Fe", name: "Iron (NABL report)", desc: "290.89 mg/kg iron (as Fe) in the same report.", color: "text-orange-400", border: "border-orange-500/30" },
+      { symbol: "Ph", name: "Phycocyanin", desc: "The natural blue pigment of spirulina. Not measured by an accredited lab, so no figure is given.", color: "text-blue-400", border: "border-blue-500/30" },
+      { symbol: "Veg", name: "500 mg per Veg Capsule", desc: "Each vegetarian capsule contains 500 mg spirulina. Manufacturer CoA SJT-2026-B08: lead < 0.01 ppm.", color: "text-emerald-400", border: "border-emerald-500/30" }
     ],
     timeline: [
-      { time: "Week 01", title: "Odorless Micro-Nutrition", desc: "Gentle plant capsules deliver essential nutrients directly to the digestive tract with zero odor." },
-      { time: "Week 02", title: "Neural Clarity & Focus", desc: "B-complex and antioxidants optimize cognitive processing speed and reduce afternoon burnout." },
-      { time: "Day 30+", title: "Deep Immune Shield", desc: "Builds a resilient cellular defense barrier against seasonal infections and daily physical stress." }
+      { time: "Day 1", title: "Start at the label dose", desc: "1 capsule twice a day, as printed on the label." },
+      { time: "Week 2", title: "Keep it daily", desc: "Take it at the same time each day, with water, after a meal." },
+      { time: "Day 30+", title: "A settled habit", desc: "Most people judge how they feel after 4 to 8 weeks of regular use; results vary between individuals. Food supplement, not a medicine." }
     ]
   },
   'sujata-sea-buckthorn-capsules': {
@@ -1104,7 +1110,7 @@ const productAdditionalProperties: Record<string, Array<{ name: string; value: s
     { name: "Manufacturer FSSAI License", value: "10723998000433" },
     { name: "Protein Concentration", value: "62.39% (NABL IS 7219 Certified)" },
     { name: "Natural Plant Iron", value: "290.89 mg/kg" },
-    { name: "Binder Formulation", value: "Zero Chemical Binders, Zero Talc, Zero Synthetic Glazes" },
+    { name: "Spirulina per Tablet", value: "500 mg" },
     { name: "Country of Origin", value: "India" }
   ],
   'spirulina-tablets': [
@@ -1112,7 +1118,7 @@ const productAdditionalProperties: Record<string, Array<{ name: string; value: s
     { name: "Manufacturer FSSAI License", value: "10723998000433" },
     { name: "Protein Concentration", value: "62.39% (NABL IS 7219 Certified)" },
     { name: "Natural Plant Iron", value: "290.89 mg/kg" },
-    { name: "Binder Formulation", value: "Zero Chemical Binders, Zero Talc, Zero Synthetic Glazes" },
+    { name: "Spirulina per Tablet", value: "500 mg" },
     { name: "Country of Origin", value: "India" }
   ]
 };
@@ -1298,214 +1304,145 @@ const productSeoConfigMap: Record<string, {
       }
     ]
   },
+  // Spirulina capsules (rewritten 05-12-2026): label facts, NABL values and the manufacturer CoA only.
   'sujata-spirulina-capsules': {
-    seoTitle: 'Spirulina Capsules India (60 Veg Caps) — 100% Pure 62.39% Plant Protein & Iron | Sujata Nutrilive',
-    metaDescription: 'Buy 100% pure cold-pressed Spirulina Capsules in India. 290.89 mg/kg natural iron (as Fe), 62.39% plant protein (NABL-verified). 90-Day Satisfaction Return & Free COD.',
-    badgeHeading: '🌿 100% Pure Cold-Pressed Spirulina (Zero Synthetic Binders)',
+    seoTitle: 'Spirulina Capsules 500mg, 60 Veg Caps | Sujata Nutrilive',
+    metaDescription: 'Sujata spirulina capsules, 500 mg each in a vegetarian shell. NABL report LAL-NN-131125023: 62.39% protein, 290.89 mg/kg iron. Free COD.',
+    badgeHeading: '500 mg Spirulina per Veg Capsule • NABL Report LAL-NN-131125023',
     faqs: [
       {
-        question: "What is Spirulina and what are its primary health benefits?",
-        answer: "Spirulina (Arthrospira platensis) is an ancient blue-green microalgae recognized by the WHO as the most nutrient-dense superfood on the planet. Sujata Cold-Pressed Spirulina delivers 62.39% complete plant protein (IS 7219), 290.89 mg/kg natural iron (as Fe): iron contributes to normal haemoglobin formation and to the reduction of tiredness.",
-        tag: "WHO Nutrient Powerhouse"
+        question: "What is in each Sujata spirulina capsule?",
+        answer: "Each vegetarian capsule contains 500 mg spirulina. The spirulina was tested by NABL-accredited Lilaba Analytical Laboratories (report LAL-NN-131125023): 62.39% protein (IS 7219) and 290.89 mg/kg iron.",
+        tag: "What's inside"
       },
       {
-        question: "How much Spirulina should I take per day? (Dosage Protocol)",
-        answer: "For daily maintenance and vitality, take 2 vegetarian capsules daily with lukewarm water 20-30 minutes after breakfast. A 2-capsule dose provides exactly 1g pure biomass containing 0.624g complete plant protein and 0.291mg natural non-heme iron. For active fitness or loose whole-food powder, 1 level scoop (3g) delivers 1.872g protein and 0.873mg iron.",
-        tag: "Dosage Protocol"
+        question: "How many capsules should I take a day?",
+        answer: "Follow the label: 1 capsule twice a day. Two capsules give 1 g spirulina, about 0.62 g protein. A 60-capsule bottle lasts 30 days.",
+        tag: "How to take"
       },
       {
         question: "Spirulina me kitna protein hota hai?",
-        answer: "Sujata Spirulina contains 62.39% complete bio-available vegetable protein by weight (verified by Lilaba NABL lab test under IS 7219), including all 9 essential amino acids and 18 total amino acids, without any cholesterol, dairy, or synthetic isolate fillers.",
-        tag: "Vegan Protein Science"
+        answer: "Sujata spirulina tested at 62.39% protein (Lilaba NABL report LAL-NN-131125023, IS 7219 method). Two 500 mg capsules give about 0.62 g protein.",
+        tag: "Protein"
       },
       {
-        question: "Spirulina in Marathi: स्पिरुलिना म्हणजे काय आणि याचे काय फायदे आहेत? कसे घ्यावे?",
-        answer: "स्पिरुलिना हे निसर्गातील सर्वात पौष्टिक नैसर्गिक शेवाळ (Microalgae) आहे. यात ६२.३९% नैसर्गिक वनस्पती प्रोटीन (IS 7219 प्रमाणित), २९०.८९ mg/kg लोह (Iron) आणि व्हिटॅमिन्स मुबलक प्रमाणात असतात. सुजाता स्पिरुलिना कॅप्सूल्स सकाळी नाश्त्यानंतर १ ते २ कॅप्सूल्स कोमट पाण्यासोबत घेतल्याने दिवसभराचा थकवा दूर होतो, ॲनिमियापासून आराम मिळतो आणि शरीराची प्रतिकारशक्ती वाढते.",
-        tag: "Marathi Vernacular Moat"
+        question: "What do the heavy-metal results say?",
+        answer: "The manufacturer's batch CoA SJT-2026-B08 (spirulina capsules and powder) reports lead below 0.01 ppm and arsenic, cadmium and mercury below detection. It is the manufacturer's own document, not a NABL report.",
+        tag: "Heavy metals"
       },
       {
-        question: "Where to buy authentic cold-pressed Spirulina in India?",
-        answer: "You can buy 100% authentic, lab-tested Sujata Cold-Pressed Spirulina directly from our official website (www.sujatanutrilive.com) with free delivery across India, cash on delivery, and a 90-Day Satisfaction Return Policy (see /refund-policy for terms).",
-        tag: "Direct Purchase Channel"
+        question: "Where can I buy Sujata spirulina capsules?",
+        answer: "On sujatanutrilive.com with free delivery across India, cash on delivery and a 90-Day Satisfaction Return Policy (see /refund-policy), and on Amazon.in (ASIN B0GMQYS6M4).",
+        tag: "Where to buy"
       },
       {
-        question: "Can people with thyroid, diabetes, or blood pressure consume Spirulina?",
-        answer: "Yes, absolutely. Pure cold-pressed spirulina is a natural whole-food microalgae with zero synthetic stimulants, zero sugar, and zero synthetic hormones. Simply maintain a 1-hour gap between your prescribed morning allopathic medication and your spirulina intake.",
-        tag: "Safety & Medication Gap"
+        question: "Who should ask a doctor before taking spirulina?",
+        answer: "Ask your doctor first if you are pregnant or breastfeeding, take regular medicines, or have a medical condition such as a thyroid disorder, diabetes or high blood pressure. Spirulina is a food supplement, not a medicine.",
+        tag: "Safety"
       }
     ]
   },
+  // Spirulina tablets (rewritten 05-12-2026): label facts and live prices only. No binder, drying,
+  // dissolution or health-condition claims; no tablet spec sheet is on file.
   'sujata-spirulina-tablets': {
-    seoTitle: 'Spirulina Tablets 500mg (Zero Binders) — 60/120 Tabs | Sujata',
-    metaDescription: 'Buy 100% pure Spirulina Tablets (500mg) online in India. Cold-compressed without chemical binders or talc. Rich in 290.89 mg/kg natural iron & 62.39% plant protein. ₹350 | Free COD.',
-    badgeHeading: '🌿 100% Pure Compressed Microalgae (Zero Chemical Binders)',
+    seoTitle: 'Spirulina Tablets 500mg — 60/120 Tablets | Sujata',
+    metaDescription: `Sujata spirulina tablets, 500 mg spirulina each. NABL report LAL-NN-131125023: 62.39% protein, 290.89 mg/kg iron. ${tabletPrices}. Free COD.`,
+    badgeHeading: '500 mg Spirulina per Tablet • NABL Report LAL-NN-131125023',
     faqs: [
       {
-        question: "सुजाता स्पिरुलिना गोळ्या बाजारातील इतर गोळ्यांपेक्षा कशा वेगळ्या आहेत? (Zero Chemical Binders)",
-        answer: "बाजारातील बहुतेक गोळ्या बनवताना ३०% ते ४०% केमिकल बाईंडर्स (जसे की PVP, टाल्क, मॅग्नेशियम स्टिअर्रेट किंवा खडूची पावडर) वापरली जाते, ज्यामुळे पोट फुगणे किंवा अपचनाचा त्रास होतो. सुजाता स्पिरुलिना टॅब्लेट्स Sub-40°C कोल्ड कॉम्प्रेस मेकॅनिकल तंत्रज्ञानाने १००% शुद्ध मायक्रोअल्गी दाबून बनवल्या जातात. यात शून्य केमिकल बाईंडर्स आणि शून्य आर्टिफिशिअल कोटिंग असते. त्यामुळे ही कोमट पाण्यात सहज विरघळते आणि गॅस किंवा दुर्गंधीचा त्रास होत नाही.",
-        tag: "Zero-Binder Technology"
+        question: "What is in each Sujata spirulina tablet?",
+        answer: "Each tablet contains 500 mg spirulina. The spirulina was tested by NABL-accredited Lilaba Analytical Laboratories (report LAL-NN-131125023, spirulina powder batch SP/SS/Nov01/2025): 62.39% protein (IS 7219) and 290.89 mg/kg iron.",
+        tag: "What's inside"
       },
       {
-        question: "सुजाता स्पिरुलिना गोळ्या पाण्यात विरघळतात का? (Zero-Binder Water Dissolution Test)",
-        answer: "होय, अगदी सहज. एक सुजाता स्पिरुलिना गोळी एका काचेच्या पेल्यात कोमट पाण्यात टाकल्यास १२ ते १५ मिनिटांत ती नैसर्गिकरित्या विरघळते आणि पाणी गडद हिरवे होते. हीच १००% शुद्धतेची आणि शून्य केमिकल बाईंडर असण्याची खरी खूण आहे.",
-        tag: "Water Dissolution Test"
+        question: "How many tablets should I take a day?",
+        answer: "Follow the label: 1 to 2 tablets twice a day with water (2 to 4 tablets a day). A 120-tablet bottle lasts 30 to 60 days.",
+        tag: "How to take"
       },
       {
-        question: "स्पिरुलिना गोळ्या घेण्याची योग्य वेळ आणि पद्धत कोणती? (Dosage & Timing)",
-        answer: "दररोज सकाळी नाश्त्यानंतर २० ते ३० मिनिटांनी २ गोळ्या एका ग्लास कोमट पाण्यासोबत किंवा लिंबू पाण्यासोबत घ्याव्यात. लिंबामधील नैसर्गिक व्हिटॅमिन सी मुळे स्पिरुलिनामधील नॉन-हीम प्लांट आयर्नचे शोषण ३००% वेगाने होते.",
-        tag: "Dosage Protocol"
+        question: "What do the tablets cost?",
+        answer: `${tabletPrices}. With the 120-tablet bottle that is about ${tabletPerDay} at the label dose. Free delivery and cash on delivery across India; UPI payments get an instant 10% discount.`,
+        tag: "Price"
       },
       {
-        question: "सुजाता स्पिरुलिना गोळ्यांची किंमत किती आहे? (Price & Value Packs)",
-        answer: "सुजाता १००% व्हेगन स्पिरुलिना गोळ्या (५००mg) ६० गोळ्यांच्या पॅकसाठी ₹३५० (MRP ₹४००, ₹११.६६/दिवस) आणि १२० गोळ्यांच्या व्हॅल्यू पॅकसाठी ₹५५० (MRP ₹६९९, ₹९.१६/दिवस) उपलब्ध आहेत. १२० गोळ्यांच्या पॅकवर थेट ₹१५० रोख बचत होते. सर्व ऑर्डर्सवर फ्री डिलिव्हरी आणि कॅश ऑन डिलिव्हरी (COD) उपलब्ध आहे.",
-        tag: "Transparent Pricing"
+        question: "Tablets or capsules: which should I choose?",
+        answer: `Both contain 500 mg spirulina per unit. Tablets cost the least per day (about ${tabletPerDay}); capsules (about ${capsulePerDay}) have no taste and use a vegetarian shell. The manufacturer's heavy-metal CoA (SJT-2026-B08) covers the capsules and powder, not the tablets.`,
+        tag: "Choosing"
       },
       {
-        question: "महिलांसाठी ॲनिमिया, केस गळणे आणि थकव्यासाठी हे फायदेशीर आहे का?",
-        answer: "होय, अत्यंत गुणकारी आहे. सुजाता स्पिरुलिनामध्ये २९०.८९ mg/kg बायो-अवेलेबल नैसर्गिक प्लांट आयर्न आणि १८ आवश्यक अमिनो ॲसिड्स असतात. हे लाल रक्तपेशींमधील हिमोग्लोबिन वाढवून केस गळणे आणि दिवसभराचा थकवा मुळापासून दूर करते, आणि ॲलोपॅथिक आयर्नच्या गोळ्यांप्रमाणे बद्धकोष्ठता (Constipation) होत नाही.",
-        tag: "Women's Health & Iron"
+        question: "Who should ask a doctor before taking spirulina?",
+        answer: "Ask your doctor first if you are pregnant or breastfeeding, take regular medicines, or have a medical condition. Spirulina tablets are a food supplement, not a medicine, and are not intended to diagnose, treat, cure or prevent any disease.",
+        tag: "Safety"
       },
       {
-        question: "थायरॉईड, बीपी किंवा मधुमेहाचे रुग्ण स्पिरुलिना घेऊ शकतात का?",
-        answer: "होय, नक्कीच. शुद्ध स्पिरुलिना हे नैसर्गिक संपूर्ण अन्न (Whole Food) असून त्यात कोणतीही साखर, स्टिम्युलंट्स किंवा हार्मोन्स नसतात. फक्त आपल्या सकाळच्या नेहमीच्या औषधांनंतर १ तासाचे अंतर ठेवून स्पिरुलिनाचे सेवन करावे.",
-        tag: "Safety & Medication Gap"
-      },
-      {
-        question: "सुजाता स्पिरुलिना गोळ्यांची लॅब चाचणी आणि शुद्धतेचे निकष काय आहेत?",
-        answer: "सुजाता स्पिरुलिना FSSAI परवानाधारक उत्पादकाकडे (#10723998000433) तयार होते. NABL मान्यताप्राप्त प्रयोगशाळेच्या अहवालात (Lilaba Report #LAL-NN-131125023, IS 7219) ६२.३९% प्रोटिन आणि २९०.८९ mg/kg नैसर्गिक लोह नोंदवले आहे. हा अहवाल प्रोटिन व खनिजांचा आहे; त्यात हेवी मेटल्सची चाचणी नाही.",
-        tag: "NABL Lab Verification"
+        question: "Who makes the tablets, and what are the licences?",
+        answer: "Made by Spiru Swastha India Pvt Ltd, Surat (Manufacturer FSSAI 10723998000433) and marketed by Sujata Nutrilive Agrotech, Nashik (FSSAI Central License 11526999001381). The NABL report is on the Science page.",
+        tag: "Licences"
       }
     ],
     comparisonTable: {
-      title: "सुजाता १००% कोल्ड-कॉम्प्रेस्ड गोळ्या विरुद्ध इतर ब्रँड्स आणि केमिकल गोळ्या",
-      subtitle: "वैज्ञानिक तुलना: शून्य केमिकल बाईंडर्स (Pure Microalgae) विरुद्ध ३०-४०% टाल्क आणि केमिकल गोळ्या",
-      col2Title: "Sujata (0% Binders)",
-      col3Title: "Generic Commercial Tablets",
-      col4Title: "Synthetic Multivitamins / Iron",
+      title: "Sujata spirulina tablets vs capsules",
+      subtitle: "Label facts and live website prices. Use the last column to check any other brand.",
+      col2Title: "Sujata Tablets",
+      col3Title: "Sujata Capsules",
+      col4Title: "Any other brand: check",
       rows: [
-        {
-          feature: "केमिकल बाईंडर्स व टाल्क (Binders & Excipients)",
-          sujata: "०% बाईंडर्स (१००% शुद्ध मायक्रोअल्गी मेकॅनिकल कॉम्प्रेस्ड)",
-          generic: "३०% ते ४०% PVP, टाल्क, मॅग्नेशियम स्टिअर्रेट",
-          competitors: "१००% सिंथेटिक केमिकल कोटिंग व फिलर्स"
-        },
-        {
-          feature: "सुकवण्याचे तापमान (Dehydration Temperature)",
-          sujata: "Sub-40°C क्रायो-ड्रायिंग (प्रोटिन व एन्झाइम्स ६२.३९% जिवंत)",
-          generic: "१६०°C–२००°C हाय-हीट (जळलेला दुर्गंध येतो)",
-          competitors: "केमिकल सॉल्व्हेंट प्रोसेस"
-        },
-        {
-          feature: "पाण्यात विरघळणे (Dissolution & Digestion)",
-          sujata: "कोमट पाण्यात १२-१५ मिनिटांत नैसर्गिक विरघळते",
-          generic: "केमिकल कोटिंगमुळे विरघळायला २-३ तास लागतात",
-          competitors: "बद्धकोष्ठता (Constipation) व काळी शौच होते"
-        },
-        {
-          feature: "NABL लॅब अहवाल (प्रोटिन व लोह)",
-          sujata: "Lilaba #LAL-NN-131125023: ६२.३९% प्रोटिन",
-          generic: "सहसा अहवाल प्रसिद्ध केला जात नाही",
-          competitors: "सहसा अहवाल प्रसिद्ध केला जात नाही"
-        },
-        {
-          feature: "पाण्याचा स्रोत व शेती (Cultivation & Ecology)",
-          sujata: "नाशिकच्या बंद बायो-डोम तळ्यांमधील शुद्ध भूजल",
-          generic: "उघडी औद्योगिक तळी (कचऱ्याचा धोका)",
-          competitors: "पेट्रोकेमिकल सिंथेसिस"
-        },
-        {
-          feature: "दैनंदिन खर्च व गॅरंटी (Cost & Guarantee)",
-          sujata: "फक्त ₹९.१६/दिवस + ९० दिवसांची परतावा गॅरंटी",
-          generic: "₹१८–₹३०/दिवस (कोणतीही गॅरंटी नाही)",
-          competitors: "₹१५–₹३५/दिवस (पचनाचा त्रास होतो)"
-        }
+        { feature: "Spirulina per unit", sujata: "500 mg", generic: "500 mg (vegetarian capsule)", competitors: "Composition line on the pack" },
+        { feature: "Label dose", sujata: "1–2 tablets twice a day", generic: "1 capsule twice a day", competitors: "Units per serving" },
+        { feature: "Cost per day", sujata: tabletPerDay, generic: capsulePerDay, competitors: "Price ÷ days the bottle lasts" },
+        { feature: "Lab report", sujata: "NABL LAL-NN-131125023 (62.39% protein)", generic: "NABL LAL-NN-131125023 + manufacturer CoA SJT-2026-B08", competitors: "Ask for a report number" }
       ]
     }
   },
+  // Spirulina tablets (rewritten 05-12-2026): label facts and live prices only. No binder, drying,
+  // dissolution or health-condition claims; no tablet spec sheet is on file.
   'spirulina-tablets': {
-    seoTitle: 'Spirulina Tablets 500mg (Zero Binders) — 60/120 Tabs | Sujata',
-    metaDescription: 'Buy 100% pure Spirulina Tablets (500mg) online in India. Cold-compressed without chemical binders or talc. Rich in 290.89 mg/kg natural iron & 62.39% plant protein. ₹350 | Free COD.',
-    badgeHeading: '🌿 100% Pure Compressed Microalgae (Zero Chemical Binders)',
+    seoTitle: 'Spirulina Tablets 500mg — 60/120 Tablets | Sujata',
+    metaDescription: `Sujata spirulina tablets, 500 mg spirulina each. NABL report LAL-NN-131125023: 62.39% protein, 290.89 mg/kg iron. ${tabletPrices}. Free COD.`,
+    badgeHeading: '500 mg Spirulina per Tablet • NABL Report LAL-NN-131125023',
     faqs: [
       {
-        question: "सुजाता स्पिरुलिना गोळ्या बाजारातील इतर गोळ्यांपेक्षा कशा वेगळ्या आहेत? (Zero Chemical Binders)",
-        answer: "बाजारातील बहुतेक गोळ्या बनवताना ३०% ते ४०% केमिकल बाईंडर्स (जसे की PVP, टाल्क, मॅग्नेशियम स्टिअर्रेट किंवा खडूची पावडर) वापरली जाते, ज्यामुळे पोट फुगणे किंवा अपचनाचा त्रास होतो. सुजाता स्पिरुलिना टॅब्लेट्स Sub-40°C कोल्ड कॉम्प्रेस मेकॅनिकल तंत्रज्ञानाने १००% शुद्ध मायक्रोअल्गी दाबून बनवल्या जातात. यात शून्य केमिकल बाईंडर्स आणि शून्य आर्टिफिशिअल कोटिंग असते. त्यामुळे ही कोमट पाण्यात सहज विरघळते आणि गॅस किंवा दुर्गंधीचा त्रास होत नाही.",
-        tag: "Zero-Binder Technology"
+        question: "What is in each Sujata spirulina tablet?",
+        answer: "Each tablet contains 500 mg spirulina. The spirulina was tested by NABL-accredited Lilaba Analytical Laboratories (report LAL-NN-131125023, spirulina powder batch SP/SS/Nov01/2025): 62.39% protein (IS 7219) and 290.89 mg/kg iron.",
+        tag: "What's inside"
       },
       {
-        question: "सुजाता स्पिरुलिना गोळ्या पाण्यात विरघळतात का? (Zero-Binder Water Dissolution Test)",
-        answer: "होय, अगदी सहज. एक सुजाता स्पिरुलिना गोळी एका काचेच्या पेल्यात कोमट पाण्यात टाकल्यास १२ ते १५ मिनिटांत ती नैसर्गिकरित्या विरघळते आणि पाणी गडद हिरवे होते. हीच १००% शुद्धतेची आणि शून्य केमिकल बाईंडर असण्याची खरी खूण आहे.",
-        tag: "Water Dissolution Test"
+        question: "How many tablets should I take a day?",
+        answer: "Follow the label: 1 to 2 tablets twice a day with water (2 to 4 tablets a day). A 120-tablet bottle lasts 30 to 60 days.",
+        tag: "How to take"
       },
       {
-        question: "स्पिरुलिना गोळ्या घेण्याची योग्य वेळ आणि पद्धत कोणती? (Dosage & Timing)",
-        answer: "दररोज सकाळी नाश्त्यानंतर २० ते ३० मिनिटांनी २ गोळ्या एका ग्लास कोमट पाण्यासोबत किंवा लिंबू पाण्यासोबत घ्याव्यात. लिंबामधील नैसर्गिक व्हिटॅमिन सी मुळे स्पिरुलिनामधील नॉन-हीम प्लांट आयर्नचे शोषण ३००% वेगाने होते.",
-        tag: "Dosage Protocol"
+        question: "What do the tablets cost?",
+        answer: `${tabletPrices}. With the 120-tablet bottle that is about ${tabletPerDay} at the label dose. Free delivery and cash on delivery across India; UPI payments get an instant 10% discount.`,
+        tag: "Price"
       },
       {
-        question: "सुजाता स्पिरुलिना गोळ्यांची किंमत किती आहे? (Price & Value Packs)",
-        answer: "सुजाता १००% व्हेगन स्पिरुलिना गोळ्या (५००mg) ६० गोळ्यांच्या पॅकसाठी ₹३५० (MRP ₹४००, ₹११.६६/दिवस) आणि १२० गोळ्यांच्या व्हॅल्यू पॅकसाठी ₹५५० (MRP ₹६९९, ₹९.१६/दिवस) उपलब्ध आहेत. १२० गोळ्यांच्या पॅकवर थेट ₹१५० रोख बचत होते. सर्व ऑर्डर्सवर फ्री डिलिव्हरी आणि कॅश ऑन डिलिव्हरी (COD) उपलब्ध आहे.",
-        tag: "Transparent Pricing"
+        question: "Tablets or capsules: which should I choose?",
+        answer: `Both contain 500 mg spirulina per unit. Tablets cost the least per day (about ${tabletPerDay}); capsules (about ${capsulePerDay}) have no taste and use a vegetarian shell. The manufacturer's heavy-metal CoA (SJT-2026-B08) covers the capsules and powder, not the tablets.`,
+        tag: "Choosing"
       },
       {
-        question: "महिलांसाठी ॲनिमिया, केस गळणे आणि थकव्यासाठी हे फायदेशीर आहे का?",
-        answer: "होय, अत्यंत गुणकारी आहे. सुजाता स्पिरुलिनामध्ये २९०.८९ mg/kg बायो-अवेलेबल नैसर्गिक प्लांट आयर्न आणि १८ आवश्यक अमिनो ॲसिड्स असतात. हे लाल रक्तपेशींमधील हिमोग्लोबिन वाढवून केस गळणे आणि दिवसभराचा थकवा मुळापासून दूर करते, आणि ॲलोपॅथिक आयर्नच्या गोळ्यांप्रमाणे बद्धकोष्ठता (Constipation) होत नाही.",
-        tag: "Women's Health & Iron"
+        question: "Who should ask a doctor before taking spirulina?",
+        answer: "Ask your doctor first if you are pregnant or breastfeeding, take regular medicines, or have a medical condition. Spirulina tablets are a food supplement, not a medicine, and are not intended to diagnose, treat, cure or prevent any disease.",
+        tag: "Safety"
       },
       {
-        question: "थायरॉईड, बीपी किंवा मधुमेहाचे रुग्ण स्पिरुलिना घेऊ शकतात का?",
-        answer: "होय, नक्कीच. शुद्ध स्पिरुलिना हे नैसर्गिक संपूर्ण अन्न (Whole Food) असून त्यात कोणतीही साखर, स्टिम्युलंट्स किंवा हार्मोन्स नसतात. फक्त आपल्या सकाळच्या नेहमीच्या औषधांनंतर १ तासाचे अंतर ठेवून स्पिरुलिनाचे सेवन करावे.",
-        tag: "Safety & Medication Gap"
-      },
-      {
-        question: "सुजाता स्पिरुलिना गोळ्यांची लॅब चाचणी आणि शुद्धतेचे निकष काय आहेत?",
-        answer: "सुजाता स्पिरुलिना FSSAI परवानाधारक उत्पादकाकडे (#10723998000433) तयार होते. NABL मान्यताप्राप्त प्रयोगशाळेच्या अहवालात (Lilaba Report #LAL-NN-131125023, IS 7219) ६२.३९% प्रोटिन आणि २९०.८९ mg/kg नैसर्गिक लोह नोंदवले आहे. हा अहवाल प्रोटिन व खनिजांचा आहे; त्यात हेवी मेटल्सची चाचणी नाही.",
-        tag: "NABL Lab Verification"
+        question: "Who makes the tablets, and what are the licences?",
+        answer: "Made by Spiru Swastha India Pvt Ltd, Surat (Manufacturer FSSAI 10723998000433) and marketed by Sujata Nutrilive Agrotech, Nashik (FSSAI Central License 11526999001381). The NABL report is on the Science page.",
+        tag: "Licences"
       }
     ],
     comparisonTable: {
-      title: "सुजाता १००% कोल्ड-कॉम्प्रेस्ड गोळ्या विरुद्ध इतर ब्रँड्स आणि केमिकल गोळ्या",
-      subtitle: "वैज्ञानिक तुलना: शून्य केमिकल बाईंडर्स (Pure Microalgae) विरुद्ध ३०-४०% टाल्क आणि केमिकल गोळ्या",
-      col2Title: "Sujata (0% Binders)",
-      col3Title: "Generic Commercial Tablets",
-      col4Title: "Synthetic Multivitamins / Iron",
+      title: "Sujata spirulina tablets vs capsules",
+      subtitle: "Label facts and live website prices. Use the last column to check any other brand.",
+      col2Title: "Sujata Tablets",
+      col3Title: "Sujata Capsules",
+      col4Title: "Any other brand: check",
       rows: [
-        {
-          feature: "केमिकल बाईंडर्स व टाल्क (Binders & Excipients)",
-          sujata: "०% बाईंडर्स (१००% शुद्ध मायक्रोअल्गी मेकॅनिकल कॉम्प्रेस्ड)",
-          generic: "३०% ते ४०% PVP, टाल्क, मॅग्नेशियम स्टिअर्रेट",
-          competitors: "१००% सिंथेटिक केमिकल कोटिंग व फिलर्स"
-        },
-        {
-          feature: "सुकवण्याचे तापमान (Dehydration Temperature)",
-          sujata: "Sub-40°C क्रायो-ड्रायिंग (प्रोटिन व एन्झाइम्स ६२.३९% जिवंत)",
-          generic: "१६०°C–२००°C हाय-हीट (जळलेला दुर्गंध येतो)",
-          competitors: "केमिकल सॉल्व्हेंट प्रोसेस"
-        },
-        {
-          feature: "पाण्यात विरघळणे (Dissolution & Digestion)",
-          sujata: "कोमट पाण्यात १२-१५ मिनिटांत नैसर्गिक विरघळते",
-          generic: "केमिकल कोटिंगमुळे विरघळायला २-३ तास लागतात",
-          competitors: "बद्धकोष्ठता (Constipation) व काळी शौच होते"
-        },
-        {
-          feature: "NABL लॅब अहवाल (प्रोटिन व लोह)",
-          sujata: "Lilaba #LAL-NN-131125023: ६२.३९% प्रोटिन",
-          generic: "सहसा अहवाल प्रसिद्ध केला जात नाही",
-          competitors: "सहसा अहवाल प्रसिद्ध केला जात नाही"
-        },
-        {
-          feature: "पाण्याचा स्रोत व शेती (Cultivation & Ecology)",
-          sujata: "नाशिकच्या बंद बायो-डोम तळ्यांमधील शुद्ध भूजल",
-          generic: "उघडी औद्योगिक तळी (कचऱ्याचा धोका)",
-          competitors: "पेट्रोकेमिकल सिंथेसिस"
-        },
-        {
-          feature: "दैनंदिन खर्च व गॅरंटी (Cost & Guarantee)",
-          sujata: "फक्त ₹९.१६/दिवस + ९० दिवसांची परतावा गॅरंटी",
-          generic: "₹१८–₹३०/दिवस (कोणतीही गॅरंटी नाही)",
-          competitors: "₹१५–₹३५/दिवस (पचनाचा त्रास होतो)"
-        }
+        { feature: "Spirulina per unit", sujata: "500 mg", generic: "500 mg (vegetarian capsule)", competitors: "Composition line on the pack" },
+        { feature: "Label dose", sujata: "1–2 tablets twice a day", generic: "1 capsule twice a day", competitors: "Units per serving" },
+        { feature: "Cost per day", sujata: tabletPerDay, generic: capsulePerDay, competitors: "Price ÷ days the bottle lasts" },
+        { feature: "Lab report", sujata: "NABL LAL-NN-131125023 (62.39% protein)", generic: "NABL LAL-NN-131125023 + manufacturer CoA SJT-2026-B08", competitors: "Ask for a report number" }
       ]
     }
   },
@@ -1552,12 +1489,12 @@ const productSeoConfigMap: Record<string, {
   },
   'sujata-spirulina-sea-buckthorn-combo': {
     seoTitle: 'Spirulina Tablets + Sea Buckthorn Capsules Combo | Sujata Nutrilive',
-    metaDescription: `Spirulina tablets (500 mg, no binders; 62.39% protein, NABL report) + sea buckthorn extract capsules (500 mg each). ${comboTabPrices}. Free COD.`,
+    metaDescription: `Spirulina tablets (500 mg; 62.39% protein, NABL report) + sea buckthorn extract capsules (500 mg each). ${comboTabPrices}. Free COD.`,
     badgeHeading: 'Spirulina Tablets + Sea Buckthorn Capsules',
     faqs: [
       {
         question: "What is in the Spirulina Tablets + Sea Buckthorn Capsules combo?",
-        answer: "A bottle of Sujata Spirulina tablets (500 mg spirulina each, no binders; NABL report LAL-NN-131125023: 62.39% protein) and a bottle of 60 Sujata Sea Buckthorn veg capsules (500 mg sea buckthorn extract each).",
+        answer: "A bottle of Sujata Spirulina tablets (500 mg spirulina each; NABL report LAL-NN-131125023: 62.39% protein) and a bottle of 60 Sujata Sea Buckthorn veg capsules (500 mg sea buckthorn extract each).",
         tag: "What's inside"
       },
       {
@@ -1605,8 +1542,8 @@ const priceLabel = shownPrices.length
 const PriceLabel = priceLabel.charAt(0).toUpperCase() + priceLabel.slice(1); // sentence-initial form
 const SNIPPET_META: Record<string, { title: string; description: string }> = {
   'sujata-spirulina-tablets': {
-    title: `Spirulina Tablets 500mg, No Binders – ${priceLabel} | Sujata`,
-    description: `Pure spirulina tablets (500mg), cold-pressed with no binders or talc. NABL-tested: 62.39% protein, 290.89 mg/kg iron. ${PriceLabel}, free COD.`,
+    title: `Spirulina Tablets 500mg, NABL Tested – ${priceLabel} | Sujata`,
+    description: `Spirulina tablets, 500 mg each. NABL-tested spirulina: 62.39% protein, 290.89 mg/kg iron. 60 or 120 tablets. ${PriceLabel}, free COD.`,
   },
   'sujata-spirulina-capsules': {
     title: `Spirulina Veg Capsules, ${priceLabel} | Sujata Nutrilive`,
@@ -1651,7 +1588,7 @@ const SNIPPET_META: Record<string, { title: string; description: string }> = {
   },
   'sujata-spirulina-sea-buckthorn-combo': {
     title: `Spirulina Tablets + Sea Buckthorn Combo, ${priceLabel} | Sujata`,
-    description: `Spirulina tablets (no binders) + sea buckthorn extract capsules in one pack. NABL-tested spirulina: 62.39% protein. ${PriceLabel}, free COD.`,
+    description: `Spirulina tablets (500 mg) + sea buckthorn extract capsules in one pack. NABL-tested spirulina: 62.39% protein. ${PriceLabel}, free COD.`,
   },
 };
 
@@ -1784,27 +1721,27 @@ const moringaVideoDef: ProductVideoDefinition = {
 
 const spirulinaTabletsVideoDef: ProductVideoDefinition = {
   videoId: 'WbhJp-tZVj4',
-  title: 'How Sujata Spirulina Is Made: Closed Hydro-Dome Cultivation & Binder-Free Tablets | Sujata Nutrilive',
-  description: 'Sujata spirulina is grown and processed by our contract manufacturer, Spiru Swastha India Pvt Ltd (Surat, Gujarat; Manufacturer FSSAI Lic. 10723998000433), in closed hydro-domes, dried at low temperature and compressed into tablets without chemical binders or talc. Sujata Nutrilive Agrotech is based in Nashik, Maharashtra, and dispatches every order from there.',
+  title: 'How Sujata Spirulina Is Made: Cultivation to Tablets | Sujata Nutrilive',
+  description: 'Sujata spirulina is grown and processed by our contract manufacturer, Spiru Swastha India Pvt Ltd (Surat, Gujarat; Manufacturer FSSAI Lic. 10723998000433), then harvested, dried and pressed into tablets. Sujata Nutrilive Agrotech is based in Nashik, Maharashtra, and dispatches every order from there.',
   uploadDate: '2026-10-10T12:00:00Z',
   duration: 'PT1M1S',
   clips: [
-    { name: 'Stage 1: Closed Hydro-Dome Raceway Ponds (Contract Manufacturer, Surat)', start: 0, end: 20 },
-    { name: 'Stage 2: Industrial SS304 Micro-Mesh Vibrating Screen Harvest', start: 20, end: 42 },
-    { name: 'Stage 3: Sub-40°C Low-Temperature Solar Dehydration (Preserving Phycocyanin & SOD)', start: 42, end: 55 },
-    { name: 'Stage 4: Cold Mechanical Tablet Compression (Zero Binders, Zero Talc)', start: 55, end: 61 }
+    { name: 'Stage 1: Cultivation at our contract manufacturer, Surat', start: 0, end: 20 },
+    { name: 'Stage 2: Harvesting', start: 20, end: 42 },
+    { name: 'Stage 3: Drying', start: 42, end: 55 },
+    { name: 'Stage 4: Tablet pressing', start: 55, end: 61 }
   ],
   badgeText: 'Made in Surat by our FSSAI-licensed partner • Dispatched from Nashik',
   headline: 'How Sujata Spirulina Is Made',
-  subheadline: 'A 1-minute look at closed hydro-dome cultivation, low-temperature drying and binder-free tablet compression at our contract manufacturer in Surat, Gujarat.',
+  subheadline: 'A 1-minute look at cultivation, harvesting, drying and tablet pressing at our contract manufacturer in Surat, Gujarat.',
   speechAuthor: 'Sujata Nutrilive Agrotech, Nashik',
-  speechQuote: 'आमची स्पिरुलिना सुरत (गुजरात) येथील FSSAI परवानाधारक उत्पादक बंद हायड्रो-डोममध्ये पिकवतात आणि आम्ही प्रत्येक ऑर्डर नाशिकहून पाठवतो. गोळ्या तयार करताना कोणताही केमिकल बाईंडर किंवा टाल्क वापरला जात नाही.',
+  speechQuote: 'आमची स्पिरुलिना सुरत (गुजरात) येथील FSSAI परवानाधारक उत्पादक पिकवतात व प्रक्रिया करतात, आणि आम्ही प्रत्येक ऑर्डर नाशिकहून पाठवतो.',
   posterImage: 'https://i.ytimg.com/vi/WbhJp-tZVj4/maxresdefault.jpg',
   endSecond: null,
   assurances: [
     'Contract-manufactured by Spiru Swastha India Pvt Ltd, Surat (Manufacturer FSSAI Lic. 10723998000433)',
-    'Low-temperature drying · 62.39% protein (NABL report)',
-    'No chemical binders, no talc · Dispatched from Nashik'
+    '62.39% protein (NABL report LAL-NN-131125023)',
+    'Dispatched from Nashik'
   ]
 };
 
@@ -2397,118 +2334,6 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
   {/* Sea buckthorn: label facts, how to take, safety, Hindi/Marathi summary (replaces the generic
        "cold-pressed vs commercial" table, which does not apply to this product). */}
   {isSeaBuckthornPdp && <SeaBuckthornLabelFacts price={seaBuckthornPrice} perDay={seaBuckthornPerDay} />}
-
-  {/* 🌟 Section 2: The Sujata Purity Moat Comparative Table Section */}
-  {/* Hidden wherever sea buckthorn is in the pack: its extraction method is undocumented. */}
-  {!/buckthorn/.test((handle || '').toLowerCase()) && (
-  <section id="purity-moat" class="w-full py-24 md:py-32 border-t border-black/[0.05] z-20 relative bg-[#FAF9F6]">
-    <div class="max-w-[85rem] mx-auto px-6 lg:px-12">
-      <div class="mb-14 text-center max-w-2xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-900/10 mb-4 backdrop-blur-md shadow-sm">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span class="text-emerald-800 text-[11px] font-black uppercase tracking-[0.3em]">Pure Moat</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-['Playfair_Display'] font-black text-[#111827] leading-[1.15] mb-4">
-          Sujata Raw <span class="italic text-gray-400 font-light">vs.</span> Commercial
-        </h2>
-        <p class="text-gray-500 text-xs md:text-sm font-light leading-relaxed">
-          We do not compromise. Here is a clinical, side-by-side analysis of Sujata's cold-pressed molecular structure compared to high-heat commercial alternatives.
-        </p>
-      </div>
-
-      {/* Modern Responsive Grid Comparison Table */}
-      <div class="w-full border border-[#022c22]/10 rounded-[2rem] bg-white shadow-[0_20px_50px_rgba(0,0,0,0.02)] overflow-hidden">
-        
-        {/* Header Row - Hidden on mobile, flex on desktop */}
-        <div class="hidden md:grid grid-cols-12 bg-gray-50/50 border-b border-[#022c22]/10 font-bold uppercase tracking-widest text-xs text-gray-500">
-          <div class="col-span-4 p-6 flex items-center">Molecular Metric</div>
-          <div class="col-span-4 p-6 border-l border-r border-[#022c22]/10 bg-[#f0fdf4]/25 flex flex-col gap-1.5">
-            <span class="bg-[#166534] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider w-fit">
-              ✨ Gold Standard
-            </span>
-            <span class="text-xs font-black text-[#111827] uppercase tracking-wider">
-              Sujata (Raw & Cold-Pressed)
-            </span>
-          </div>
-          <div class="col-span-4 p-6 flex items-center">Commercial Brands (Heat-Processed)</div>
-        </div>
-
-        {/* Row 1: Extraction Method */}
-        <div class="grid grid-cols-1 md:grid-cols-12 border-b border-[#022c22]/10 group hover:bg-[#FAF9F6]/20 transition-all duration-300">
-          <div class="col-span-1 md:col-span-4 p-6 md:p-8 flex flex-col justify-center border-b md:border-b-0 border-[#022c22]/5">
-            <h3 class="font-['Playfair_Display'] font-black text-lg text-[#111827]">Extraction Method</h3>
-            <p class="text-[10px] text-gray-400 uppercase tracking-wider mt-1 font-bold">Processing Thermal Thresholds</p>
-          </div>
-          <div class="col-span-1 md:col-span-4 p-6 md:p-8 border-b md:border-b-0 md:border-l md:border-r border-[#022c22]/10 bg-[#f0fdf4]/10 flex items-start gap-4">
-            <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 font-bold text-sm">✅</div>
-            <div class="flex flex-col">
-              <span class="text-xs font-bold text-emerald-950 uppercase tracking-widest md:hidden mb-1">Sujata</span>
-              <span class="text-sm font-black text-[#111827]">Sub-40°C Cold Extraction</span>
-              <span class="text-xs text-gray-500 font-light mt-1">Locks in vital enzymes, nutrients, and active compounds.</span>
-            </div>
-          </div>
-          <div class="col-span-1 md:col-span-4 p-6 md:p-8 flex items-start gap-4">
-            <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center shrink-0 font-bold text-sm">❌</div>
-            <div class="flex flex-col">
-              <span class="text-xs font-bold text-gray-400 uppercase tracking-widest md:hidden mb-1">Commercial</span>
-              <span class="text-sm font-bold text-gray-700">High-Heat Drying (70°C+)</span>
-              <span class="text-xs text-gray-500 font-light mt-1">Destroys heat-sensitive phycocyanin and antioxidant potency.</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Row 2: Binders & Fillers */}
-        <div class="grid grid-cols-1 md:grid-cols-12 border-b border-[#022c22]/10 group hover:bg-[#FAF9F6]/20 transition-all duration-300">
-          <div class="col-span-1 md:col-span-4 p-6 md:p-8 flex flex-col justify-center border-b md:border-b-0 border-[#022c22]/5">
-            <h3 class="font-['Playfair_Display'] font-black text-lg text-[#111827]">Binders & Fillers</h3>
-            <p class="text-[10px] text-gray-400 uppercase tracking-wider mt-1 font-bold">Purity vs Chemical Additives</p>
-          </div>
-          <div class="col-span-1 md:col-span-4 p-6 md:p-8 border-b md:border-b-0 md:border-l md:border-r border-[#022c22]/10 bg-[#f0fdf4]/10 flex items-start gap-4">
-            <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 font-bold text-sm">✅</div>
-            <div class="flex flex-col">
-              <span class="text-xs font-bold text-emerald-950 uppercase tracking-widest md:hidden mb-1">Sujata</span>
-              <span class="text-sm font-black text-[#111827]">Zero Added Excipients (100% Pure Biomass Fill)</span>
-              <span class="text-xs text-gray-500 font-light mt-1">100% pure Arthrospira platensis fill with zero added tableting binders, INS 551 silica, or stearates.</span>
-            </div>
-          </div>
-          <div class="col-span-1 md:col-span-4 p-6 md:p-8 flex items-start gap-4">
-            <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center shrink-0 font-bold text-sm">❌</div>
-            <div class="flex flex-col">
-              <span class="text-xs font-bold text-gray-400 uppercase tracking-widest md:hidden mb-1">Commercial</span>
-              <span class="text-sm font-bold text-gray-700">Common Tableting Excipients</span>
-              <span class="text-xs text-gray-500 font-light mt-1">Commercial tablets commonly utilize binders, lubricants, or anticaking silica aids.</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Row 3: Active Compounds */}
-        <div class="grid grid-cols-1 md:grid-cols-12 group hover:bg-[#FAF9F6]/20 transition-all duration-300">
-          <div class="col-span-1 md:col-span-4 p-6 md:p-8 flex flex-col justify-center border-b md:border-b-0 border-[#022c22]/5">
-            <h3 class="font-['Playfair_Display'] font-black text-lg text-[#111827]">Active Compounds</h3>
-            <p class="text-[10px] text-gray-400 uppercase tracking-wider mt-1 font-bold">Bio-Availability Index</p>
-          </div>
-          <div class="col-span-1 md:col-span-4 p-6 md:p-8 border-b md:border-b-0 md:border-l md:border-r border-[#022c22]/10 bg-[#f0fdf4]/10 flex items-start gap-4">
-            <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 font-bold text-sm">✅</div>
-            <div class="flex flex-col">
-              <span class="text-xs font-bold text-emerald-950 uppercase tracking-widest md:hidden mb-1">Sujata</span>
-              <span class="text-sm font-black text-[#111827]">Absolute Peak Bio-availability</span>
-              <span class="text-xs text-gray-500 font-light mt-1">Instant absorption because cell walls are kept thin and fragile under cold extraction.</span>
-            </div>
-          </div>
-          <div class="col-span-1 md:col-span-4 p-6 md:p-8 flex items-start gap-4">
-            <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center shrink-0 font-bold text-sm">❌</div>
-            <div class="flex flex-col">
-              <span class="text-xs font-bold text-gray-400 uppercase tracking-widest md:hidden mb-1">Commercial</span>
-              <span class="text-sm font-bold text-gray-700">Degraded Active Compounds</span>
-              <span class="text-xs text-gray-500 font-light mt-1">Nutrients are partially destroyed during processing, meaning much lower potency.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-  )}
 
   {/* 🌟 Section 3: Science Dossier */}
   <section id="science-dossier" class="w-full relative bg-[#022c22] text-white py-24 md:py-32 overflow-hidden z-20 border-t border-emerald-900/30">

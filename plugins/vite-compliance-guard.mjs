@@ -182,6 +182,29 @@ const RULES = [
     why: 'Unverified sea buckthorn figure (12× vitamin C, 190+ compounds, 12,000 ft, 3× absorption).',
     scanRaw: true
   },
+  // ---- Spirulina process / ranking / tablet claims (owner decision 05-12-2026) ----
+  // Spirulina is grown and processed by the contract manufacturer in Surat; no document on file
+  // supports a cultivation-structure or drying-temperature claim. Generic wording such as
+  // "dry spirulina below 40 °C" stays allowed.
+  {
+    id: 'unverified-process-claim',
+    pattern: /hydro[\s-]*domes?|हायड्रो[\s-]*डोम|\bcryo|क्रायो|sub[\s-]*40\b|सब[\s-]*४०/i,
+    why: 'Cultivation-structure or drying-temperature claim with no supporting document (owner decision 05-12-2026).',
+    scanRaw: true
+  },
+  {
+    id: 'self-ranking',
+    pattern: /\branks?(?:ed)?\s+(?:as\s+)?(?:the\s+)?#\s*1\b|#\s*1\s+best\b|\bnumber\s*(?:one|1)\s+(?:spirulina\s+|sea\s+buckthorn\s+)?brand|\bNo\.?\s*1\s+(?:spirulina\s+|sea\s+buckthorn\s+)?brand|practitioner[\s-]*grade/i,
+    why: 'Self-awarded ranking or grade: a self-serving review claim (owner decision 05-12-2026).',
+    scanRaw: true
+  },
+  {
+    id: 'tablet-binder-claim',
+    // The signed CoA covers capsules and raw powder only; no tablet spec sheet on file.
+    pattern: /tablet\w*[^.।\n<]{0,60}(?:\bno|zero|0\s*%|0\s*g|without|free\s+of)[\s\w-]{0,20}binders?|(?:\bno|zero|0\s*%|0\s*g)[\s-]*(?:chemical\s+|synthetic\s+|added\s+)?binders?[^.।\n<]{0,60}tablet|binder[\s-]*free[^.।\n<]{0,60}tablet|tablet\w*[^.।\n<]{0,60}binder[\s-]*free|(?:गोळ्या|टॅबलेट|टैबलेट)[^.।\n<]{0,80}(?:शून्य|बिना|विना)[^.।\n<]{0,20}बाईंडर/i,
+    why: 'Tablets: no signed spec sheet supports a binder-free claim (owner decision 05-12-2026).',
+    scanRaw: true
+  },
   {
     id: 'doctor-recommends-devanagari',
     pattern: /डॉक्टर(?:्स)?\s+(?:शिफारस\s+करतात|सलाह\s+देते\s+हैं|सुझाते\s+हैं|रेकमेंड)/,
@@ -240,6 +263,8 @@ function sentenceList(text) {
 // seo-change-log.json records past titles verbatim (an audit trail), so it is not live copy.
 const SKIP_FILE_RE = /(claims-guard\.ts|vite-compliance-guard\.mjs|seo-change-log\.json)$/;
 const SCAN_FILE_RE = /\.(astro|ts|tsx|js|jsx|mjs|md|mdx|json)$/i;
+// public/*.txt minus robots and verification-key files.
+const PUBLIC_TXT_RE = /^(?!robots|indexnow|google|bing|[0-9a-f]{20,}|sujatanutrilive2026indexer).*\.txt$/i;
 const SCAN_DIRS = ['src/pages', 'src/components', 'src/layouts', 'src/lib', 'src/content', 'src/data', 'src/config'];
 
 // A page whose URL names a disease or a weight-loss outcome is a claim by itself, whatever the copy says
@@ -319,6 +344,13 @@ export default function viteComplianceGuard() {
       const root = process.cwd();
       const files = [];
       for (const d of SCAN_DIRS) walkCollect(path.join(root, d), files);
+      // AI-facing text files (llms.txt, llms-full.txt) are copy too.
+      const pub = path.join(root, 'public');
+      if (fs.existsSync(pub)) {
+        for (const e of fs.readdirSync(pub, { withFileTypes: true })) {
+          if (e.isFile() && PUBLIC_TXT_RE.test(e.name)) files.push(path.join(pub, e.name));
+        }
+      }
 
       const violationsByFile = {};
       for (const f of files) {

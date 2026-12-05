@@ -17,7 +17,7 @@ const spCapsPrice = formatINR(Math.min(...catalog['sujata-spirulina-capsules'].v
 const sbCapsPrice = formatINR(Math.min(...catalog['sujata-sea-buckthorn-capsules'].variants.map((v) => v.price)));
 
 const pageTitle = "How to Choose a Supplement Brand in India (2026 Buyer's Checklist)";
-const pageDescription = "A pragmatic 2026 buyer's checklist for Indian supplement brands. FSSAI verification, public batch COA, cultivation transparency, binder audit, per-day price. Works for spirulina, sea buckthorn, shilajit, B12 and plant proteins. Food supplements, not medicines.";
+const pageDescription = "A pragmatic 2026 buyer's checklist for Indian supplement brands. FSSAI verification, public batch COA, manufacturer transparency, composition check, per-day price. Works for spirulina, sea buckthorn, shilajit, B12 and plant proteins. Food supplements, not medicines.";
 const pageUrl = "https://www.sujatanutrilive.com/learn/how-to-choose-supplement-brand-india-2026";
 
 const faqs = [
@@ -43,7 +43,7 @@ const faqs = [
   },
   {
     question: "Why is cultivation origin a legitimate filter and not just marketing?",
-    answer: "Because the raw material determines the final product. Closed hydro-dome spirulina (from a sealed, filtered-water facility) carries a very different contamination risk profile than open-raceway spirulina. Sea buckthorn extract and sea buckthorn oil differ in what they contain than lower-altitude plantation stock. Pure Himalayan shilajit's trace-mineral profile depends on the exact altitude of extraction. A brand that will not state its cultivation/harvest origin is asking you to buy on trust alone."
+    answer: "Because the raw material determines the final product. How and where spirulina is grown affects what it can pick up from its water, which is why a batch heavy-metal report matters. Sea buckthorn extract and sea buckthorn oil differ in what they contain than lower-altitude plantation stock. Pure Himalayan shilajit's trace-mineral profile depends on the exact altitude of extraction. A brand that will not state its cultivation/harvest origin is asking you to buy on trust alone."
   },
   {
     question: "How do I compare per-day cost fairly across brands?",
@@ -101,9 +101,9 @@ const criteria = [
   { emoji: '📄', title: 'Public batch COA', detail: 'Dated. Batch-specific. NABL/ILAC-accredited lab. Published on the brand\'s own site or sent on request within the hour.' },
   { emoji: '🏭', title: 'FSSAI manufacturer licence', detail: 'The number on the pack should resolve to a MANUFACTURER category on the FSS public database — not a trader-only licence.' },
   { emoji: '🌱', title: 'Cultivation origin declared', detail: 'Farm address, altitude, open-pond vs closed-dome / wild vs plantation. If the brand will not say, assume commodity.' },
-  { emoji: '🌡️', title: 'Processing temperature disclosed', detail: 'Cold-dried spirulina (sub-40 °C) vs spray-dried (160-180 °C). For sea buckthorn, the label should say whether it is an extract powder or an oil.' },
+  { emoji: '🌡️', title: 'Form and processing disclosed', detail: 'The brand should say who grows and processes the spirulina. For sea buckthorn, the label should say whether it is an extract powder or an oil.' },
   { emoji: '🧪', title: 'Heavy-metal panel with numbers', detail: 'Lead, Arsenic, Mercury — real ppm values, not a tick mark. India\'s FSS limits are the floor, not the target.' },
-  { emoji: '💊', title: 'Capsule or tablet composition', detail: '100% vegetarian cellulose shell. Zero talc, zero chemical binder, zero magnesium stearate on tablets.' },
+  { emoji: '💊', title: 'Capsule or tablet composition', detail: 'Read the composition line: capsule shell material, and any excipients declared on tablets (for example silicon dioxide or magnesium stearate).' },
   { emoji: '💰', title: 'Fair per-day price', detail: 'Convert every bottle to per-day cost at the label serving. For lab-verified plant supplements in 2026 India, ₹10-₹25/day is the sensible range.' },
   { emoji: '🧾', title: 'Satisfaction-based return', detail: 'A 90-day satisfaction return is honest. "Money-back if you don\'t feel vitality improve" is a medical outcome promise, which supplements cannot legally make.' },
 ];
@@ -182,7 +182,7 @@ const criteria = [
         badge="Passes 8/8 Checklist Items"
         heading="Sujata Spirulina Capsules (500mg × 60)"
         pitch={`${spCapsPrice} per bottle · about ₹15/day. Public Lilaba NABL lab report #LAL-NN-131125023. FSSAI Central License #11526999001381; manufacturer licence #10723998000433. Cold-air dehydration under 40 °C.`}
-        points={["Public batch Certificate of Analysis", "0 g sugar, 0 g lactose, 0 g binder", "Free Express Delivery + Cash on Delivery"]}
+        points={["Public batch Certificate of Analysis", "NABL report LAL-NN-131125023 (spirulina)", "Free Express Delivery + Cash on Delivery"]}
       />
 
       <!-- 2. Comparative shopper: what to ask the other brand -->
@@ -203,8 +203,8 @@ const criteria = [
             <p class="text-xs text-gray-400 leading-relaxed">You should receive the brand's licence number and its manufacturer's licence number, both verifiable on the FSSAI database. Sujata Nutrilive Agrotech, Nashik holds FSSAI Central License #11526999001381; its products are made by a contract manufacturer under FSSAI licence #10723998000433.</p>
           </div>
           <div class="bg-black/40 border border-white/10 rounded-xl p-4 sm:p-5">
-            <h3 class="font-bold text-amber-400 text-sm sm:text-base mb-2">③ "At what temperature is the raw material dried / extracted, and what is the cultivation source?"</h3>
-            <p class="text-xs text-gray-400 leading-relaxed">You should receive a specific temperature (spray-dried commodity is typically 160-180 °C; premium is sub-40 °C cold-air) and a specific cultivation method (closed hydro-dome vs open-pond, wild vs plantation). Sujata's spirulina is grown in closed hydro-domes by its contract manufacturer in Surat, Gujarat, and dehydrated below 40 °C; orders ship from Nashik. Sujata sea buckthorn capsules hold 500 mg sea buckthorn extract each, made by the same contract manufacturer; we hold no origin or extraction-method document for it, so we do not claim one.</p>
+            <h3 class="font-bold text-amber-400 text-sm sm:text-base mb-2">③ "Who grows and processes the raw material, and where?"</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">You should receive the name and location of the grower or manufacturer. Sujata's spirulina is grown and processed by its contract manufacturer, Spiru Swastha India Pvt Ltd, in Surat, Gujarat; orders ship from Nashik. Sujata sea buckthorn capsules hold 500 mg sea buckthorn extract each, made by the same contract manufacturer; we hold no origin or extraction-method document for it, so we do not claim one.</p>
           </div>
         </div>
       </article>

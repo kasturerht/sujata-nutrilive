@@ -156,7 +156,7 @@ function getProductBadgeAndBenefit(product: any, currentPrice: number) {
     defaultTag = "100% Pure";
     defaultBenefit = "🌱 62.39% Plant Protein (Lab Tested)";
   } else if (t.includes('tablet') || (t.includes('capsule') && t.includes('spirulina'))) {
-    defaultTag = "Zero Binders";
+    defaultTag = "500mg";
     defaultBenefit = "⚡ Plant Protein & Natural Iron";
   } else if (t.includes('sea buckthorn')) {
     defaultTag = "500mg Extract";
@@ -191,11 +191,11 @@ function getProductBadgeAndBenefit(product: any, currentPrice: number) {
   }
 
   // Factual product-format line (no unverified lab claims)
-  let purityDifferentiator = "100% Pure • Zero Binders";
+  let purityDifferentiator = "FSSAI Licensed";
   if (t.includes('powder') && t.includes('spirulina')) {
     purityDifferentiator = "Dried Below 40°C • Zero Fillers";
   } else if (t.includes('tablet')) {
-    purityDifferentiator = "Zero Binders • Zero Talc";
+    purityDifferentiator = "500mg • 60 or 120 Tablets";
   } else if (t.includes('capsule') && t.includes('spirulina')) {
     purityDifferentiator = "100% Veg Caps • 500mg Pure";
   } else if (t.includes('sea buckthorn')) {

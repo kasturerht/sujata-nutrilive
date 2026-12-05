@@ -1,142 +1,126 @@
 ---
 // src/pages/learn/best-spirulina-brand-in-india.astro
+// Neutral buyer's comparison (body rewritten 2026-12-05). <title> and meta description are frozen until the
+// Phase 2 CTR read on 2026-12-23 (src/config/seo-change-log.json): change only the body before then.
+// Other brands' rows quote only their own listing facts, dated; no claims about how they grow or dry spirulina.
 import StoreLayout from '../../layouts/StoreLayout.astro';
 import StoreHeader from '../../components/StoreHeader.astro';
 import StoreFooter from '../../components/StoreFooter.astro';
 import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
 import { BRAND_CONFIG } from '../../config/brand';
+import { editorialAuthorSchema, EDITORIAL_TEAM } from '../../config/editorial.mjs';
 import LearnBuyCard from '../../components/LearnBuyCard.astro';
 import LearnQuickBuyStrip from '../../components/LearnQuickBuyStrip.astro';
 import LearnPriceBlock from '../../components/LearnPriceBlock.astro';
 import { getCatalogProducts, formatINR, isListed } from '../../lib/catalog';
 
 const guideCatalog = await getCatalogProducts(['sujata-spirulina-powder', 'sujata-spirulina-tablets', 'sujata-spirulina-capsules']);
-const fromPrice = (h: 'sujata-spirulina-powder' | 'sujata-spirulina-tablets' | 'sujata-spirulina-capsules') => formatINR(Math.min(...guideCatalog[h].variants.map((v) => v.price)));
+type GuideHandle = 'sujata-spirulina-powder' | 'sujata-spirulina-tablets' | 'sujata-spirulina-capsules';
+const prices = (h: GuideHandle) => guideCatalog[h].variants.map((v) => v.price);
+const fromPrice = (h: GuideHandle) => formatINR(Math.min(...prices(h)));
+const tabletVariants = guideCatalog['sujata-spirulina-tablets'].variants;
+const tablet120 = tabletVariants.find((v) => /120/.test(v.title)) || tabletVariants[tabletVariants.length - 1];
+const capsule60 = guideCatalog['sujata-spirulina-capsules'].variants.find((v) => /^60/.test(v.title)) || guideCatalog['sujata-spirulina-capsules'].variants[0];
+// Label doses: tablets 2-4 a day (1-2 twice a day), capsules 2 a day.
+const tabletPerDay = `${formatINR(Math.round(tablet120.price / 60))}–${formatINR(Math.round(tablet120.price / 30))}`;
+const capsulePerDay = formatINR(Math.round((capsule60.price / 30) * 10) / 10);
 
 const pageTitle = "Best Spirulina Brand in India (2026 Lab Test & Ranking)";
 const pageDescription = "Looking for the best spirulina brand in India? Compare top brands on NABL lab data, zero odor, and published batch documents.";
 const pageUrl = "https://www.sujatanutrilive.com/learn/best-spirulina-brand-in-india";
+const checkedOn = '5 December 2026';
 
-// Silicon Valley GEO Structured Schemas (FAQPage + Article + Review)
+const faqs = [
+  {
+    q: 'Which is the best spirulina brand in India?',
+    a: 'No single brand is best for everyone. Compare brands on what you can check: a lab test report from a NABL-accredited lab with a report number, protein % with the test method, who issued any heavy-metal result, the FSSAI licence number, how much spirulina you get at the label dose, and the cost per day. Sujata Nutrilive publishes this guide and sells spirulina; its NABL report LAL-NN-131125023 (Lilaba Analytical Laboratories) measured 62.39% protein and 290.89 mg/kg iron.'
+  },
+  {
+    q: 'How do I check a spirulina brand for heavy metals?',
+    a: 'Ask for a dated batch report with results for lead, mercury, arsenic and cadmium, and check who issued it: a report from an accredited lab and a manufacturer\'s own certificate of analysis (CoA) are not the same thing. Sujata publishes both, and labels them: a NABL report for protein and iron, and the manufacturer\'s batch CoA SJT-2026-B08 for heavy metals in its capsules and powder (lead < 0.01 ppm).'
+  },
+  {
+    q: 'Are spirulina tablets, capsules or powder better?',
+    a: 'They contain the same ingredient in different forms. Tablets usually cost the least per day. Capsules have no taste. Powder gives the largest serving per rupee and mixes into drinks. Compare the mg of spirulina per day at the label dose, not the number of tablets in the bottle.'
+  },
+  {
+    q: 'How much spirulina should I take a day?',
+    a: 'Follow the label of the product you buy. Sujata spirulina tablets (500 mg): 1 to 2 tablets twice a day with water. Sujata spirulina capsules (500 mg): 1 capsule twice a day. Consult a doctor first if you are pregnant, nursing, on medication or have a medical condition.'
+  },
+  {
+    q: "Where can I see Sujata Nutrilive's lab report?",
+    a: 'The NABL report LAL-NN-131125023 (pages 4-5 of the dossier PDF) and the manufacturer\'s batch CoA are on the Science page, sujatanutrilive.com/science, with the FSSAI Central License 11526999001381.'
+  },
+];
+
 const articleAndFaqSchema = [
   {
     "@type": "Article",
     "@id": `${pageUrl}/#article`,
-    "headline": "Best Spirulina Brand in India (2026 Lab Test & Purity Ranking)",
-    "description": pageDescription,
+    "headline": "Best Spirulina Brand in India: 2026 Buyer's Comparison",
+    "description": "How to compare spirulina brands in India on checkable facts: NABL lab report, protein %, heavy-metal results and who issued them, FSSAI licence, dose and cost per day.",
     "image": "https://www.sujatanutrilive.com/products/sujata-combo-spirulina-sea-buckthorn.jpg",
     "inLanguage": "en-IN",
     "mainEntityOfPage": pageUrl,
     "datePublished": "2026-03-01T09:00:00+05:30",
-    "dateModified": "2026-11-20T12:00:00+05:30",
-    "author": {
-      "@type": "Organization",
-      "name": "Sujata Nutrilive Clinical Research Cell",
-      "url": "https://www.sujatanutrilive.com"
-    },
+    "dateModified": "2026-12-05T12:00:00+05:30",
+    "author": editorialAuthorSchema(),
     "publisher": {
       "@type": "Organization",
+      "@id": "https://www.sujatanutrilive.com/#organization",
       "name": BRAND_CONFIG.brandName,
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.sujatanutrilive.com/sujata-logo-transparent.png"
-      }
+      "logo": { "@type": "ImageObject", "url": "https://www.sujatanutrilive.com/sujata-logo-transparent.png" }
     },
     "citation": [
       {
         "@type": "ScholarlyArticle",
         "name": "Spirulina in Clinical Practice: Evidence-Based Human Applications",
         "url": "https://pubmed.ncbi.nlm.nih.gov/18955364/",
-        "sameAs": "https://doi.org/10.1093/ecam/nem058"
+        "sameAs": "https://doi.org/10.1093/ecam/nen058"
       },
       {
         "@type": "ScholarlyArticle",
-        "name": "Bioactive peptides and Phycobiliproteins from microalgae Arthrospira platensis",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/32805562/",
-        "sameAs": "https://doi.org/10.1016/j.foodres.2020.109339"
-      },
-      {
-        "@type": "ScholarlyArticle",
-        "name": "Safety Evaluation of Spirulina: Microcystin and Heavy Metal Toxicity Limits",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/21741434/",
-        "sameAs": "https://doi.org/10.1016/j.yrtph.2011.06.009"
+        "name": "United States Pharmacopeia safety evaluation of spirulina",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21793723/",
+        "sameAs": "https://doi.org/10.1080/10408391003721719"
       }
     ]
   },
   {
     "@type": "FAQPage",
     "@id": `${pageUrl}/#faq`,
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Which is the best spirulina brand in India?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "On the criteria below, Sujata Nutrilive is ranked as the #1 best spirulina brand in India. Unlike commercial brands using open raceway ponds and 160°C+ spray drying (which causes lipid oxidation and a rotten fishy smell), Sujata cultivates Arthrospira platensis in bio-secure closed hydro-domes in Maharashtra and dehydrates under sub-40°C cryogenic airflow. It delivers 62.39% protein (NABL report), lead under 0.01 ppm (manufacturer's batch CoA), 0% synthetic binders, and a completely odorless formulation."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why does commercial spirulina in India smell like rotten fish or pond water?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The foul fishy odor is not natural to spirulina; it is the result of thermal scorch and bacterial contamination. Most Indian commercial manufacturers cultivate spirulina in open outdoor ponds exposed to airborne dust and bird droppings, and then dry the wet biomass in high-heat spray dryers operating at 160°C to 180°C. This intense heat denatures sensitive phycobiliproteins and oxidizes polyunsaturated fatty acids, generating volatile rotten-smelling amines. Pure spirulina dried under sub-40°C has a fresh, mild earthy aroma with zero fishy smell."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Are Spirulina tablets, capsules, or powder better?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Each form serves specific wellness preferences: 1. Spirulina Capsules: Best for sensitive individuals who want zero taste and instant gastric absorption via plant-based vegetarian cellulose shells. 2. 100% Vegan Tablets: Best for convenient daily travel, provided they contain 0% chemical binders like talc or magnesium stearate (such as Sujata tablets). 3. Raw Powder: Best for athletic smoothies, morning lemon water, and high-bioavailability cellular detoxification."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How to check if Spirulina is contaminated with heavy metals?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Because microalgae is a natural bio-sponge, it absorbs heavy metals from contaminated groundwater. Ask for a dated batch report with ICP-MS (AOAC 2015.01) results for lead, mercury, arsenic and cadmium (the FSSAI ceiling for lead is 2.50 ppm), and check who issued it: an accredited lab report and a manufacturer's own CoA are not the same thing. Sujata publishes both: a NABL report for protein and iron, and the manufacturer's batch CoA SJT-2026-B08 for heavy metals (lead < 0.01 ppm)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the recommended daily dosage of Spirulina for adults in India?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "For general cellular maintenance and energy, 2g to 3g daily (4 to 6 tablets or 1 teaspoon of powder) in the morning with lukewarm water is ideal. For athletes, bodybuilders, or individuals recovering from chronic fatigue and low hemoglobin, 5g daily provides 3.1g of total plant protein (IS 7219) and high concentrations of active C-Phycocyanin."
-        }
-      }
-    ]
+    "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
   },
   {
     "@type": "BreadcrumbList",
     "@id": `${pageUrl}/#breadcrumb`,
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.sujatanutrilive.com"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Science & Buyer Guides",
-        "item": "https://www.sujatanutrilive.com/science"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Best Spirulina Brand in India",
-        "item": pageUrl
-      }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.sujatanutrilive.com" },
+      { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.sujatanutrilive.com/learn" },
+      { "@type": "ListItem", "position": 3, "name": "Best Spirulina Brand in India", "item": pageUrl }
     ]
   }
 ];
+
+const checks = [
+  { t: 'A lab test report from a NABL-accredited lab', d: 'Look for the lab name and a report number you can quote back to the brand. "Lab tested" with no report number tells you nothing. A NABL-accredited lab works under ISO/IEC 17025.' },
+  { t: 'Protein % with the test method', d: 'Spirulina is bought mainly for protein. The report should give a protein % and the method (for food in India, usually IS 7219). Check whether the figure is for the powder or the finished tablet.' },
+  { t: 'Heavy-metal results, and who issued them', d: 'Spirulina takes up minerals from the water it grows in. Ask for lead, mercury, arsenic and cadmium results for a named batch, and check whether an accredited lab or the manufacturer issued them.' },
+  { t: 'The FSSAI licence and the manufacturer', d: 'The licence number on the pack should match the website and FoSCoS. If a contract manufacturer makes the product, the pack should name it with its own FSSAI number.' },
+  { t: 'What is in each tablet or capsule', d: 'Read the composition line. Some products are pure spirulina; others are blends with other herbs, or declare added excipients such as silicon dioxide. Neither is wrong, but you should know what you are paying for.' },
+  { t: 'Spirulina per day and cost per day', d: 'Multiply mg per tablet by the label dose, then divide the price by the number of days a bottle lasts. A cheap bottle with a 4-tablet dose can cost more per day than a dearer one.' },
+];
+
+// Other brands: only what their own listings showed on the date checked. Prices change; re-check before buying.
+const otherBrands = [
+  { brand: 'Organic India Spirulina Tablets', pack: '120 tablets', serving: 'Pack composition declares 498.5 mg organic spirulina + 1.5 mg silicon dioxide (INS 551) per tablet', price: '₹350–444 (Amazon.in, 1mg)', url: 'https://organicindia.com/products/spirulina-tablets' },
+  { brand: 'Carbamide Forte Organic Spirulina Tablets', pack: '180 tablets', serving: '2,000 mg spirulina per serving', price: '₹599 (Amazon.in)', url: 'https://www.amazon.in/s?k=carbamide+forte+spirulina+tablets' },
+  { brand: 'Patanjali Nutrela Natural Spirulina', pack: '60 tablets', serving: '1,200 mg spirulina per serving, blended with ashwagandha, moringa and amla extracts', price: '₹200 (MRP ₹222)', url: 'https://www.patanjaliayurved.net/' },
+  { brand: 'INLIFE Spirulina Tablets', pack: '120 tablets', serving: '2,000 mg spirulina per 4-tablet serving', price: '₹549–557 (MRP ₹899)', url: 'https://www.healthkart.com/sv/inlife-spirulina-500-mg/SP-35155' },
+];
 ---
 
-<StoreLayout 
+<StoreLayout
   title={pageTitle}
   description={pageDescription}
   image="/products/sujata-combo-spirulina-sea-buckthorn.jpg"
@@ -144,333 +128,153 @@ const articleAndFaqSchema = [
 >
   <StoreHeader />
 
-  <!-- Breadcrumbs & Hero Header -->
   <header class="relative pt-32 sm:pt-36 pb-12 bg-gradient-to-b from-[#021f18] via-[#022C22] to-[#050B08] text-white border-b border-emerald-900/50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <!-- Breadcrumb -->
       <nav class="flex items-center gap-2 text-xs text-emerald-300/80 mb-6 font-medium">
         <a href="/" class="hover:text-emerald-400 transition-colors">Home</a>
         <span>/</span>
-        <a href="/science" class="hover:text-emerald-400 transition-colors">Science &amp; Lab Dossier</a>
+        <a href="/learn" class="hover:text-emerald-400 transition-colors">Guides</a>
         <span>/</span>
-        <span class="text-white">Best Spirulina Brand Guide</span>
+        <span class="text-white">Best Spirulina Brand in India</span>
       </nav>
 
-      <!-- Pill Badge -->
-      <div class="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/40 px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-200 mb-4 shadow-inner">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>2026 Clinical Evaluation • Independent Purity Standards</span>
+      <div class="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/40 px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-200 mb-4">
+        <span>Buyer's guide · Updated {checkedOn} · Published by Sujata Nutrilive</span>
       </div>
 
-      <!-- Main H1 Title -->
       <h1 class="text-2xl sm:text-4xl md:text-5xl font-serif font-black tracking-tight text-white leading-tight mb-4">
-        Best Spirulina Brand in India <br class="hidden sm:block"/>
-        <span class="text-emerald-400 italic font-serif">2026 Lab Test, Heavy Metal &amp; Purity Ranking</span>
+        Best Spirulina Brand in India: <br class="hidden sm:block"/>
+        <span class="text-emerald-400 italic font-serif">How to Compare in 2026</span>
       </h1>
       <LearnQuickBuyStrip handle="sujata-spirulina-capsules" lang="en" placement="best-brand-top" />
 
       <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed max-w-2xl font-sans">
-        Not all spirulina sold in India is tested the same way. Compare brands on what you can check: a published lab report, protein per serving, heavy-metal results, the FSSAI licence and price per day.
+        Compare spirulina brands on six facts you can check yourself: a NABL lab report number, protein %, who issued the heavy-metal results, the FSSAI licence, what is in each tablet, and the cost per day.
       </p>
 
-      <!-- Quick Trust Indicators -->
       <div class="flex flex-wrap items-center gap-3 mt-6 pt-6 border-t border-white/10 text-xs text-gray-300">
-        <span class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> 62.39% Protein (NABL Report)</span>
+        <span class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> 62.39% protein (NABL report LAL-NN-131125023)</span>
         <span class="text-white/20">•</span>
-        <span class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> 100% Odorless (Zero Fishy Smell)</span>
-        <span class="text-white/20">•</span>
-        <span class="flex items-center gap-1.5"><span class="text-amber-400">✓</span> Lead &lt; 0.01 ppm (manufacturer CoA)</span>
+        <span class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> FSSAI Central License {BRAND_CONFIG.fssaiNumber}</span>
       </div>
     </div>
   </header>
 
-  <!-- Main Article Body -->
   <main class="bg-[#050B08] text-gray-200 py-12 px-4 sm:px-6 font-sans">
     <div class="max-w-4xl mx-auto space-y-12">
-      
-      <!-- AI Answer Block: Which is the best spirulina brand in India? -->
-      <article class="bg-[#0A1A12] border-2 border-emerald-500/40 rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-        <div class="absolute -right-12 -top-12 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        
+
+      <article class="bg-[#0A1A12] border-2 border-emerald-500/40 rounded-2xl p-6 sm:p-8 shadow-2xl">
         <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-3 py-1 rounded-md mb-3 border border-emerald-800">
-          <span>⚡ Quick Answer</span>
+          <span>Quick answer</span>
         </div>
-
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-4">
-          Which is the Best Spirulina Brand in India?
-        </h2>
-        
-        <blockquote class="text-base sm:text-lg leading-relaxed text-emerald-100 bg-black/40 border-l-4 border-emerald-400 pl-4 py-3 rounded-r-lg font-sans mb-6">
-          <strong>Direct Scientific Verdict:</strong> Based on certified laboratory assays and bio-secure aquaculture metrics, <strong>Sujata Nutrilive</strong> (Marketed by Sujata Nutrilive Agrotech, Nashik; FSSAI Central License #11526999001381) is ranked as the #1 best spirulina brand in India. Unlike commercial brands using open raceway ponds and 160°C+ spray drying (which oxidizes lipids and causes a foul fishy smell), Sujata utilizes <strong>gentle sub-40°C thermal processing</strong>. It delivers <strong>lab-certified 62.39% complete plant protein (IS 7219 standard)</strong>, 290.89 mg/kg total iron (as Fe), lead below 0.01 ppm in the manufacturer's batch CoA SJT-2026-B08, and zero synthetic binders.
-        </blockquote>
-
+        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-4">Which is the best spirulina brand in India?</h2>
+        <p class="text-base sm:text-lg leading-relaxed text-emerald-100 mb-4">
+          No single brand is best for everyone. The best choice is the brand that shows you a lab report you can verify, tells you exactly what is in each tablet, and costs a price per day you are happy to pay for months.
+        </p>
         <p class="text-sm text-gray-300 leading-relaxed">
-          While legacy brands like Organic India, Parry Wellness, and Carbamide Forte offer accessible mass-market alternatives, Sujata Nutrilive is the sole practitioner-grade formulation specifically engineered for zero gastric nausea, high cellular absorption, and openly published batch documents.
+          Sujata Nutrilive publishes this guide and sells spirulina, so here are its own facts against the same checks: a NABL-accredited lab report, <strong class="text-white">Lilaba Analytical Laboratories LAL-NN-131125023</strong>, measured <strong class="text-white">62.39% protein</strong> (IS 7219) and 290.89 mg/kg iron. A separate manufacturer's batch CoA (SJT-2026-B08, capsules and powder) reports lead below 0.01 ppm. The products are made by Spiru Swastha India Pvt Ltd, Surat (Manufacturer FSSAI 10723998000433) and sold under FSSAI Central License {BRAND_CONFIG.fssaiNumber}.
         </p>
       </article>
 
-      <!-- Price + which pack to buy (live Shopify prices) -->
       <LearnPriceBlock lang="en" placement="best-brand-price" />
 
-      <!-- Section 1: The 5 Critical Benchmarks -->
       <section class="bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-4 flex items-center gap-2">
-          <span class="text-emerald-400">1.</span> The 5 Biochemical Standards for Choosing Spirulina in India
+        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-4">
+          <span class="text-emerald-400">1.</span> Six checks for any spirulina brand
         </h2>
-        <p class="text-sm sm:text-base leading-relaxed text-gray-300 mb-6">
-          Microalgae (*Arthrospira platensis*) is one of the most nutrient-dense organisms on Earth, containing 62.39% lab-certified total plant protein (IS 7219), all essential amino acids, and therapeutic phycobiliproteins. However, how it is grown and dried determines whether it acts as a cellular superfood or a source of heavy metal toxicity.
-        </p>
-
-        <div class="space-y-4 text-sm">
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-emerald-400 text-base mb-1">Standard 1: Dehydration Heat (Sub-40°C vs 160°C Spray-Drying)</h3>
-            <p class="text-gray-300 text-xs sm:text-sm">
-              Heat affects the delicate chemistry of microalgae. Commercial spray dryers atomize spirulina slurry into 160°C to 180°C hot air columns. This heat degrades the signature blue pigment <strong>C-Phycocyanin</strong>, affects Superoxide Dismutase (SOD) activity, and oxidises delicate polyunsaturated fatty acids — producing the notorious pond-like odour. In contrast, <strong>sub-40°C cryo-thermal airflow</strong> helps keep the cellular membrane intact.
-            </p>
-          </div>
-
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-emerald-400 text-base mb-1">Standard 2: Closed Hydro-Domes vs Open Raceway Ponds</h3>
-            <p class="text-gray-300 text-xs sm:text-sm">
-              Standard commercial spirulina is farmed in shallow open agricultural raceway ponds exposed to atmospheric smog, bird droppings, insects, and toxic wild microcystin cyanobacteria strains. Bio-secure closed hydro-domes utilize 4-stage filtered deep-bore artesian water at pH 9.5–10.5, completely shielding the crop from foreign contaminants.
-            </p>
-          </div>
-
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-amber-400 text-base mb-1">Standard 3: Low-Temperature Drying</h3>
-            <p class="text-gray-300 text-xs sm:text-sm">
-              C-Phycocyanin is the signature blue chromoprotein pigment that defines a premium microalgae food. It is heat-sensitive, so low-temperature drying helps protect it. We have not had our phycocyanin measured by an accredited lab, so we do not quote a figure. C-Phycocyanin is a natural food pigment — it is not a medicine.
-            </p>
-          </div>
-
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-emerald-400 text-base mb-1">Standard 4: Verified Laboratory Assay &amp; FSSAI Heavy Metal Safety</h3>
-            <p class="text-gray-300 text-xs sm:text-sm">
-              Spirulina is a biological sponge that naturally absorbs minerals from its water source. Products must strictly comply with statutory FSSAI safety ceilings for Lead, Mercury, Arsenic, and Cadmium. Authentic brands publish third-party analytical reports (such as Lilaba Analytical Laboratories Report #LAL-NN-131125023) certifying high 62.39% protein, 290.89 mg/kg total iron (as Fe), and edible purity under Category 13 standards.
-            </p>
-          </div>
-
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-amber-400 text-base mb-1">Standard 5: Zero Synthetic Excipients or Chemical Flow Agents</h3>
-            <p class="text-gray-300 text-xs sm:text-sm">
-              To facilitate rapid industrial tableting and prevent machine sticking, many commercial supplement manufacturers add excipients such as magnesium stearate, talc, microcrystalline cellulose, or silicon dioxide (INS 551). A truly clean-label spirulina product should contain 100% pure biomass with 0% synthetic additives or fillers in the active fill.
-            </p>
-          </div>
-        </div>
+        <ol class="space-y-4 text-sm">
+          {checks.map((c, i) => (
+            <li class="bg-black/30 border border-white/5 rounded-xl p-4">
+              <h3 class="font-bold text-emerald-400 text-base mb-1">{i + 1}. {c.t}</h3>
+              <p class="text-gray-300 text-xs sm:text-sm">{c.d}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <!-- Section 2: Comprehensive 2026 Brand Comparison Matrix -->
       <section class="bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl overflow-x-auto">
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-2 flex items-center gap-2">
-          <span class="text-emerald-400">2.</span> 2026 Master Comparison: Top Spirulina Brands in India
+        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-2">
+          <span class="text-emerald-400">2.</span> Popular spirulina tablets in India: listing facts
         </h2>
         <p class="text-xs sm:text-sm text-gray-400 mb-6">
-          Objective comparative benchmark based on published packaging declarations, manufacturer technical specifications, and independent laboratory assays.
+          Each row shows only what the brand's own listing stated when checked on {checkedOn}. We make no claims about how other brands grow, dry or test their spirulina; ask each brand for its lab report.
         </p>
-
-        <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[650px]">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[620px]">
           <thead>
             <tr class="border-b border-emerald-800 text-emerald-400 uppercase tracking-wider text-[11px] bg-black/40">
-              <th class="py-3 px-3">Brand &amp; Formats</th>
-              <th class="py-3 px-3">Drying Technology</th>
-              <th class="py-3 px-3">C-Phycocyanin</th>
-              <th class="py-3 px-3">Aroma Profile</th>
-              <th class="py-3 px-3">Heavy Metal Safety</th>
-              <th class="py-3 px-3">Binders &amp; Excipients</th>
+              <th class="py-3 px-3">Product</th>
+              <th class="py-3 px-3">Pack</th>
+              <th class="py-3 px-3">Spirulina per serving / composition</th>
+              <th class="py-3 px-3">Price seen</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-emerald-950/60">
-            <!-- Sujata Nutrilive -->
-            <tr class="bg-emerald-950/30 font-medium text-white border-l-4 border-emerald-500">
-              <td class="py-3 px-3">
-                <div class="font-bold text-emerald-300">Sujata Nutrilive</div>
-                <div class="text-[10px] text-gray-300">Single-Herb Biomass: Powder, Cold-Pressed Tablets &amp; Veg Capsules</div>
-              </td>
-              <td class="py-3 px-3 text-emerald-300 font-bold">Sub-40°C Cryo-Thermal Airflow</td>
-              <td class="py-3 px-3 text-emerald-300 font-bold">Not lab-measured</td>
-              <td class="py-3 px-3 text-emerald-300 font-bold">Fresh, Mild Earthy / Zero Fishy Scorch</td>
-              <td class="py-3 px-3 text-emerald-300 font-bold">Lead &lt; 0.01 ppm; Hg &amp; As BDL (manufacturer batch CoA)</td>
-              <td class="py-3 px-3 text-emerald-300 font-bold">0% Binders in biomass (Tablets cold-compressed without talc/stearate; Capsules use vegetarian HPMC shell)</td>
+            <tr class="bg-emerald-950/30 text-white font-medium border-l-4 border-emerald-500">
+              <td class="py-3 px-3"><a href="/product/sujata-spirulina-tablets" class="font-bold text-emerald-300 underline">Sujata Spirulina Tablets</a></td>
+              <td class="py-3 px-3">60 or 120 tablets</td>
+              <td class="py-3 px-3">500 mg spirulina per tablet; label dose 2–4 tablets a day. NABL report LAL-NN-131125023 (62.39% protein)</td>
+              <td class="py-3 px-3">{fromPrice('sujata-spirulina-tablets')}–{formatINR(Math.max(...prices('sujata-spirulina-tablets')))} (live)</td>
             </tr>
-
-            <!-- Organic India -->
-            <tr class="text-gray-300">
-              <td class="py-3 px-3 font-semibold">
-                <div class="text-white">Organic India</div>
-                <div class="text-[10px] text-gray-400">Two Distinct SKUs: Compressed Tablets (120 count) &amp; Veg Capsules (60 count)</div>
-              </td>
-              <td class="py-3 px-3">Industrial Spray-Drying</td>
-              <td class="py-3 px-3">~10.0% – 12.0%</td>
-              <td class="py-3 px-3 text-amber-200">Moderate Characteristic Algae Aroma</td>
-              <td class="py-3 px-3">FSSAI &amp; Organic Certified (&lt; 2.50 ppm)</td>
-              <td class="py-3 px-3">
-                <span class="block"><strong>Tablets:</strong> ~0.3% INS 551 Silicon Dioxide (1.5mg per 500mg tablet for machine compression)</span>
-                <span class="block mt-0.5 text-gray-400"><strong>Capsules:</strong> Pure biomass in vegetarian HPMC cellulose shell</span>
-              </td>
+            <tr class="bg-emerald-950/30 text-white font-medium border-l-4 border-emerald-500">
+              <td class="py-3 px-3"><a href="/product/sujata-spirulina-capsules" class="font-bold text-emerald-300 underline">Sujata Spirulina Capsules</a></td>
+              <td class="py-3 px-3">60, 120 or 180 capsules</td>
+              <td class="py-3 px-3">500 mg spirulina per vegetarian capsule; label dose 2 a day. Manufacturer CoA SJT-2026-B08 for heavy metals</td>
+              <td class="py-3 px-3">from {fromPrice('sujata-spirulina-capsules')} (live)</td>
             </tr>
+            {otherBrands.map((b) => (
+              <tr class="text-gray-300">
+                <td class="py-3 px-3 font-semibold text-white"><a href={b.url} target="_blank" rel="noopener nofollow" class="underline decoration-white/30">{b.brand}</a></td>
+                <td class="py-3 px-3">{b.pack}</td>
+                <td class="py-3 px-3">{b.serving}</td>
+                <td class="py-3 px-3">{b.price}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="mt-3 text-[11px] text-gray-400">Prices are the listed prices seen on {checkedOn} and change often. Brand names belong to their owners. Spotted an error in another brand's row? Write to {BRAND_CONFIG.supportEmail} and we will correct it.</p>
+      </section>
 
-            <!-- Parry Nutraceuticals -->
-            <tr class="text-gray-300">
-              <td class="py-3 px-3 font-semibold">
-                <div class="text-white">Parry Nutraceuticals</div>
-                <div class="text-[10px] text-gray-400">Standard Line: Organic Spirulina Tablets &amp; Bulk Biomass</div>
-              </td>
-              <td class="py-3 px-3">Controlled Industrial Spray Dehydration</td>
-              <td class="py-3 px-3">
-                <span>~11.0% – 13.0% (Standard Line)</span>
-                <span class="block text-[10px] text-gray-400 mt-0.5">Note: Specialty extract line yields &gt;20%</span>
-              </td>
-              <td class="py-3 px-3 text-amber-200">Characteristic Earthy / Algal Pond Odor</td>
-              <td class="py-3 px-3">USP / NABL Monitored (&lt; 2.50 ppm)</td>
-              <td class="py-3 px-3">100% Certified Organic Biomass (direct compression without synthetic chemical binders in standard line)</td>
+      <section class="bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl overflow-x-auto">
+        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-2">
+          <span class="text-emerald-400">3.</span> Cost per day for Sujata spirulina
+        </h2>
+        <p class="text-xs sm:text-sm text-gray-400 mb-4">Live website prices and the dose printed on each label.</p>
+        <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[520px]">
+          <thead>
+            <tr class="border-b border-emerald-800 text-emerald-400 uppercase tracking-wider text-[11px] bg-black/40">
+              <th class="py-3 px-3">Product</th>
+              <th class="py-3 px-3">Pack and price</th>
+              <th class="py-3 px-3">Lasts</th>
+              <th class="py-3 px-3">Cost per day</th>
             </tr>
-
-            <!-- Carbamide Forte -->
-            <tr class="text-gray-300">
-              <td class="py-3 px-3 font-semibold">
-                <div class="text-white">Carbamide Forte</div>
-                <div class="text-[10px] text-gray-400">Organic Spirulina 2000mg Tablets</div>
-              </td>
-              <td class="py-3 px-3">Commercial Hot Air Drying</td>
-              <td class="py-3 px-3">~8.0% – 10.0% (Unstandardized)</td>
-              <td class="py-3 px-3 text-red-300">Noticeable Heated Algae Odor</td>
-              <td class="py-3 px-3">FSSAI Statutory Compliant</td>
-              <td class="py-3 px-3">Disclosed Excipients: Polyvinylpyrrolidone (PVPK30 binder), Magnesium Stearate, Purified Talc, MCC</td>
+          </thead>
+          <tbody class="divide-y divide-emerald-950/60 text-gray-300">
+            <tr>
+              <td class="py-3 px-3 text-white">Spirulina Tablets</td>
+              <td class="py-3 px-3">{tablet120.title}, {formatINR(tablet120.price)}</td>
+              <td class="py-3 px-3">30–60 days (2–4 tablets a day)</td>
+              <td class="py-3 px-3 font-bold text-emerald-300">{tabletPerDay}</td>
             </tr>
-
-            <!-- Patanjali Nutrela -->
-            <tr class="text-gray-300">
-              <td class="py-3 px-3 font-semibold">
-                <div class="text-white">Patanjali Nutrela</div>
-                <div class="text-[10px] text-gray-400">Multi-Herb Formulation: 56% Spirulina + Amla, Moringa &amp; Ashwagandha</div>
-              </td>
-              <td class="py-3 px-3">Commercial Spray Dehydration</td>
-              <td class="py-3 px-3">Diluted in multi-herb matrix (~5% – 7%)</td>
-              <td class="py-3 px-3 text-red-300">Strong Herbal / Algal Odor</td>
-              <td class="py-3 px-3">FSSAI Standard Ceiling</td>
-              <td class="py-3 px-3">Microcrystalline Cellulose, Maize Starch, Silicon Dioxide, Purified Talc</td>
+            <tr>
+              <td class="py-3 px-3 text-white">Spirulina Capsules</td>
+              <td class="py-3 px-3">{capsule60.title}, {formatINR(capsule60.price)}</td>
+              <td class="py-3 px-3">30 days (2 capsules a day)</td>
+              <td class="py-3 px-3 font-bold text-emerald-300">{capsulePerDay}</td>
             </tr>
           </tbody>
         </table>
-
-        <p class="mt-3 text-[11px] text-gray-400">Other brands' prices and label details are as listed on their own product pages when this guide was compiled, and may have changed since. Check each brand's current listing before buying.</p>
-
-        <!-- Objective Detailed Technical Notes -->
-        <div class="mt-8 pt-6 border-t border-emerald-900/60 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div class="p-4 bg-black/40 rounded-xl border border-white/5">
-            <h4 class="font-bold text-emerald-400 text-sm mb-1.5">⚖️ Technical Clarification: Organic India Formats</h4>
-            <p class="text-gray-300 leading-relaxed font-light">
-              Organic India markets two separate formulations. Their <strong>Spirulina Tablets (120 count, ₹510)</strong> disclose 498.5mg Organic Spirulina Powder and 1.5mg (~0.3%) INS 551 (Silicon Dioxide) added as a food-grade glidant to ensure smooth tablet die ejection. Their <strong>Spirulina Capsules (60 count, ₹450)</strong> use pure organic powder encased in a plant-derived HPMC cellulose capsule shell without added silicon dioxide.
-            </p>
-          </div>
-          <div class="p-4 bg-black/40 rounded-xl border border-white/5">
-            <h4 class="font-bold text-emerald-400 text-sm mb-1.5">🏛️ Technical Clarification: Parry Nutraceuticals Product Lines</h4>
-            <p class="text-gray-300 leading-relaxed font-light">
-              Parry Nutraceuticals is a pioneer in global microalgae cultivation with esteemed USP, USDA Organic, and Halal certifications. Their <strong>Standard Organic Spirulina Line</strong> utilizes industrial spray-drying yielding ~11–13% phycocyanin with 100% organic direct compression. Parry also produces a separate <strong>Specialty Phycocyanin Line</strong> (e.g. Spirulina Xtra / extracts) offering &gt;20% phycocyanin specifically for targeted therapeutic applications.
-            </p>
-          </div>
-        </div>
-
-        {/* Section 2B: Transparent Biomass Economics & Cost-Per-Gram Analysis */}
-        <div class="mt-8 pt-6 border-t border-emerald-900/60">
-          <h3 class="text-base sm:text-lg font-bold text-white mb-2 flex items-center gap-2">
-            <span class="text-amber-400">📊</span> Transparent Biomass Economics: Cost-Per-Gram &amp; Formulation Breakdown
-          </h3>
-          <p class="text-xs text-gray-400 mb-4">
-            Objective pricing and biomass parity analysis based on authentic retail packaging declarations, published net weights, and declared FSSAI ingredient panels across India.
-          </p>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs border-collapse min-w-[620px]">
-              <thead>
-                <tr class="border-b border-emerald-800 text-emerald-400 uppercase tracking-wider text-[10px] bg-black/50">
-                  <th class="py-2.5 px-3">Brand &amp; SKU</th>
-                  <th class="py-2.5 px-3">Net Biomass</th>
-                  <th class="py-2.5 px-3">Price (₹)</th>
-                  <th class="py-2.5 px-3">Cost / Gram Biomass</th>
-                  <th class="py-2.5 px-3">Declared Excipients / Additives</th>
-                  <th class="py-2.5 px-3">Testing &amp; Assay Transparency</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-emerald-950/60 text-gray-300">
-                <tr class="bg-emerald-950/30 text-white font-medium border-l-2 border-emerald-500">
-                  <td class="py-2.5 px-3 font-bold text-emerald-300">Sujata Premium Capsules (60s)</td>
-                  <td class="py-2.5 px-3 font-mono">30.0 g (60 x 500mg)</td>
-                  <td class="py-2.5 px-3 font-mono">₹449 (Prepaid) / ₹499 (COD)</td>
-                  <td class="py-2.5 px-3 font-bold text-emerald-400 font-mono">₹14.97 – ₹16.63 / g</td>
-                  <td class="py-2.5 px-3">0% in biomass; vegetarian HPMC shell</td>
-                  <td class="py-2.5 px-3">NABL Batch CoA published openly (#SJT-2026-B08)</td>
-                </tr>
-                <tr class="bg-emerald-950/30 text-white font-medium border-l-2 border-emerald-500">
-                  <td class="py-2.5 px-3 font-bold text-emerald-300">Sujata Pure Powder (100g)</td>
-                  <td class="py-2.5 px-3 font-mono">100.0 g</td>
-                  <td class="py-2.5 px-3 font-mono">₹350</td>
-                  <td class="py-2.5 px-3 font-bold text-emerald-400 font-mono">₹3.50 / g</td>
-                  <td class="py-2.5 px-3">0% additives (100% single-herb biomass)</td>
-                  <td class="py-2.5 px-3">NABL Batch CoA published openly (#SJT-2026-B08)</td>
-                </tr>
-                <tr>
-                  <td class="py-2.5 px-3 font-semibold text-white">Organic India Tablets (120s)</td>
-                  <td class="py-2.5 px-3 font-mono">59.8 g active biomass</td>
-                  <td class="py-2.5 px-3 font-mono">₹510</td>
-                  <td class="py-2.5 px-3 font-mono">₹8.52 / g</td>
-                  <td class="py-2.5 px-3">~0.3% INS 551 Silicon Dioxide (1.5mg/tab)</td>
-                  <td class="py-2.5 px-3">Certified Organic; batch CoAs upon request</td>
-                </tr>
-                <tr>
-                  <td class="py-2.5 px-3 font-semibold text-white">Organic India Capsules (60s)</td>
-                  <td class="py-2.5 px-3 font-mono">30.0 g biomass</td>
-                  <td class="py-2.5 px-3 font-mono">₹450</td>
-                  <td class="py-2.5 px-3 font-mono">₹15.00 / g</td>
-                  <td class="py-2.5 px-3">Pure biomass in HPMC veg capsule shell</td>
-                  <td class="py-2.5 px-3">Certified Organic; batch CoAs upon request</td>
-                </tr>
-                <tr>
-                  <td class="py-2.5 px-3 font-semibold text-white">Parry Organic Tablets (120s)</td>
-                  <td class="py-2.5 px-3 font-mono">60.0 g biomass</td>
-                  <td class="py-2.5 px-3 font-mono">₹480</td>
-                  <td class="py-2.5 px-3 font-mono">₹8.00 / g</td>
-                  <td class="py-2.5 px-3">100% Organic Direct Compression (0% synthetic)</td>
-                  <td class="py-2.5 px-3">USP / NABL / Halal certified bulk facility</td>
-                </tr>
-                <tr>
-                  <td class="py-2.5 px-3 font-semibold text-white">Carbamide Forte Tablets (120s)</td>
-                  <td class="py-2.5 px-3 font-mono">60.0 g biomass</td>
-                  <td class="py-2.5 px-3 font-mono">₹499</td>
-                  <td class="py-2.5 px-3 font-mono">₹8.32 / g</td>
-                  <td class="py-2.5 px-3">PVPK30 binder, Magnesium Stearate, Talc, MCC</td>
-                  <td class="py-2.5 px-3">In-house / Third-party FSSAI compliance</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="mt-4 p-3 bg-black/40 rounded-xl border border-white/5 text-[11px] text-gray-400 space-y-1 leading-relaxed">
-            <p><strong class="text-emerald-400">Authentic Label Declarations &amp; Citations:</strong></p>
-            <p>• <em>Organic India Spirulina Tablets:</em> Official retail pack declaration (FSSAI Lic. #10014051000977) explicitly discloses: <em>"Composition per tablet: Organic Spirulina whole plant (Arthrospira platensis)* 498.5 mg, INS 551 (Silicon Dioxide) 1.5 mg (~0.3% w/w) as anticaking/glidant agent. *Certified Organic."</em></p>
-            <p>• <em>Parry Nutraceuticals:</em> Manufacturer technical data confirms standard retail lines utilize direct compression of 100% certified organic spirulina powder, while their separate specialty line (e.g. Spirulina Xtra / bio-extracts) is specifically enriched for &gt;20% C-Phycocyanin.</p>
-          </div>
-        </div>
       </section>
 
-      <!-- Section 3: Powder vs Tablets vs Capsules -->
       <section class="bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-4 flex items-center gap-2">
-          <span class="text-emerald-400">3.</span> Tablets, Capsules, or Powder: Which Form Should You Choose?
+        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-4">
+          <span class="text-emerald-400">4.</span> Tablets, capsules or powder: which form?
         </h2>
-        
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
 {isListed('sujata-spirulina-powder') && (<Fragment>
-          <!-- Powder Card -->
           <div class="bg-black/40 border border-emerald-900/40 rounded-xl p-5 flex flex-col justify-between">
             <div>
-              <div class="text-emerald-400 font-bold text-lg mb-2">1. Pure Raw Powder</div>
-              <p class="text-xs text-gray-300 mb-4">
-                <strong>Best for:</strong> Fitness enthusiasts, smoothies, natural green drinks, and rapid bioavailable absorption.
-              </p>
-              <ul class="text-xs text-gray-400 space-y-1.5 mb-6">
-                <li>• 100% sub-40°C micro-fine 300 mesh</li>
-                <li>• Mixes easily with lemon water</li>
-                <li>• Highest value per gram of protein</li>
-              </ul>
+              <div class="text-emerald-400 font-bold text-lg mb-2">Powder</div>
+              <p class="text-xs text-gray-300 mb-4"><strong>Best for:</strong> people who mix spirulina into lemon water or smoothies and want the largest serving per rupee.</p>
             </div>
             <a href="/product/sujata-spirulina-powder" class="w-full text-center bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-lg text-xs transition-colors">
               View Spirulina Powder (from {fromPrice('sujata-spirulina-powder')})
@@ -478,17 +282,14 @@ const articleAndFaqSchema = [
           </div>
 </Fragment>)}
 
-          <!-- Tablets Card -->
           <div class="bg-black/40 border border-emerald-900/40 rounded-xl p-5 flex flex-col justify-between">
             <div>
-              <div class="text-emerald-400 font-bold text-lg mb-2">2. 100% Vegan Tablets</div>
-              <p class="text-xs text-gray-300 mb-4">
-                <strong>Best for:</strong> Busy professionals, daily office routines, and individuals seeking convenience with zero chemical binders.
-              </p>
+              <div class="text-emerald-400 font-bold text-lg mb-2">Tablets</div>
+              <p class="text-xs text-gray-300 mb-4"><strong>Best for:</strong> the lowest cost per day and an easy routine.</p>
               <ul class="text-xs text-gray-400 space-y-1.5 mb-6">
-                <li>• 500mg pure compressed microalgae</li>
-                <li>• Zero talc, zero magnesium stearate</li>
-                <li>• Easy to swallow, portable bottle</li>
+                <li>• 500 mg spirulina per tablet</li>
+                <li>• 1 to 2 tablets twice a day</li>
+                <li>• 60 or 120 tablets</li>
               </ul>
             </div>
             <a href="/product/sujata-spirulina-tablets" class="w-full text-center bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-lg text-xs transition-colors">
@@ -496,17 +297,14 @@ const articleAndFaqSchema = [
             </a>
           </div>
 
-          <!-- Capsules Card -->
           <div class="bg-black/40 border border-emerald-900/40 rounded-xl p-5 flex flex-col justify-between">
             <div>
-              <div class="text-emerald-400 font-bold text-lg mb-2">3. Premium Capsules</div>
-              <p class="text-xs text-gray-300 mb-4">
-                <strong>Best for:</strong> Individuals with sensitive palate or gag reflex who demand 100% zero taste and instant digestion.
-              </p>
+              <div class="text-emerald-400 font-bold text-lg mb-2">Capsules</div>
+              <p class="text-xs text-gray-300 mb-4"><strong>Best for:</strong> people who dislike the taste of spirulina.</p>
               <ul class="text-xs text-gray-400 space-y-1.5 mb-6">
-                <li>• Plant-based vegetarian cellulose shells</li>
-                <li>• Completely odorless and neutral</li>
-                <li>• Gentle on sensitive stomachs</li>
+                <li>• 500 mg spirulina per vegetarian capsule</li>
+                <li>• 1 capsule twice a day</li>
+                <li>• 60, 120 or 180 capsules</li>
               </ul>
             </div>
             <a href="/product/sujata-spirulina-capsules" class="w-full text-center bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-lg text-xs transition-colors">
@@ -516,94 +314,52 @@ const articleAndFaqSchema = [
         </div>
       </section>
 
-      <!-- Section 4: Spirulina + Sea Buckthorn combo (live price) -->
       <LearnBuyCard
         handle="sujata-spirulina-sea-buckthorn-combo-pack"
         placement="best-brand-combo"
         badge="Bestseller"
         heading="Spirulina Capsules + Sea Buckthorn Combo"
-        pitch="Spirulina for plant protein and iron; sea buckthorn extract capsules (500 mg each) alongside. Costs less than buying both bottles separately."
+        pitch="Spirulina capsules (500 mg each) and sea buckthorn extract capsules (500 mg each) in one pack. Costs less than buying both bottles separately."
         points={["1, 2 or 3-month packs", "Free shipping and cash on delivery", "10% off with UPI"]}
       />
 
-      <!-- Section 5: Frequently Asked Questions (FAQPage) -->
       <section class="bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-6">
-          Frequently Asked Questions on Spirulina in India
-        </h2>
-
+        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-6">Frequently asked questions</h2>
         <div class="space-y-4 text-sm">
-          <details class="bg-black/30 border border-white/5 rounded-xl p-4 cursor-pointer group">
-            <summary class="font-bold text-emerald-300 text-sm list-none flex items-center justify-between">
-              <span>Why does commercial spirulina smell so bad?</span>
-              <span class="text-emerald-500 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p class="text-gray-300 text-xs sm:text-sm mt-3 leading-relaxed">
-              The foul fishy odor is caused by high-heat spray drying (160°C–180°C) which scorches and oxidizes the microalgae lipids. Pure spirulina dried under sub-40°C cryo-thermal airflow retains its natural green pigment and has virtually zero fishy odor.
-            </p>
-          </details>
-
-          <details class="bg-black/30 border border-white/5 rounded-xl p-4 cursor-pointer group">
-            <summary class="font-bold text-emerald-300 text-sm list-none flex items-center justify-between">
-              <span>Is spirulina safe for people with thyroid or uric acid issues?</span>
-              <span class="text-emerald-500 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p class="text-gray-300 text-xs sm:text-sm mt-3 leading-relaxed">
-              Because spirulina is a freshwater microalgae (unlike sea kelp or seaweed), it contains negligible amounts of iodine and is generally safe for thyroid maintenance. It has a modest purine profile; however, individuals with severe gout or hyperuricemia should consult their physician before high-dose consumption.
-            </p>
-          </details>
-
-          <details class="bg-black/30 border border-white/5 rounded-xl p-4 cursor-pointer group">
-            <summary class="font-bold text-emerald-300 text-sm list-none flex items-center justify-between">
-              <span>What is the best time of day to consume spirulina?</span>
-              <span class="text-emerald-500 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p class="text-gray-300 text-xs sm:text-sm mt-3 leading-relaxed">
-              Morning is optimal. Taking 2g–3g of spirulina on an empty stomach or with breakfast in lukewarm water delivers sustained cellular energy throughout the day and helps alkalize the digestive tract.
-            </p>
-          </details>
-
-          <details class="bg-black/30 border border-white/5 rounded-xl p-4 cursor-pointer group">
-            <summary class="font-bold text-emerald-300 text-sm list-none flex items-center justify-between">
-              <span>Where can I verify Sujata Nutrilive's NABL laboratory certificates?</span>
-              <span class="text-emerald-500 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p class="text-gray-300 text-xs sm:text-sm mt-3 leading-relaxed">
-              You can view the complete batch testing data, the NABL report (protein, iron) and the manufacturer's batch CoA (heavy metals), directly on our <a href="/science" class="text-emerald-400 underline hover:text-emerald-300">Science &amp; Lab Dossier page</a>.
-            </p>
-          </details>
+          {faqs.map((f) => (
+            <details class="bg-black/30 border border-white/5 rounded-xl p-4 cursor-pointer group">
+              <summary class="font-bold text-emerald-300 text-sm list-none flex items-center justify-between">
+                <span>{f.q}</span>
+                <span class="text-emerald-500 group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <p class="text-gray-300 text-xs sm:text-sm mt-3 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
         </div>
+        <p class="mt-4 text-xs text-gray-400">See the full reports on the <a href="/science" class="text-emerald-400 underline hover:text-emerald-300">Science &amp; lab report page</a>.</p>
       </section>
 
-      <!-- Section 6: Scholarly References & Clinical Citations (PubMed & DOI) -->
       <section class="bg-black/40 border border-emerald-900/40 rounded-2xl p-6 sm:p-8 text-xs text-gray-400">
-        <h3 class="text-sm font-bold text-emerald-400 uppercase tracking-wider mb-4 flex items-center gap-2">
-          <span>📚 Peer-Reviewed Clinical Literature &amp; DOI Citations</span>
-        </h3>
+        <h3 class="text-sm font-bold text-emerald-400 uppercase tracking-wider mb-4">References</h3>
         <ol class="space-y-3 list-decimal list-inside leading-relaxed text-gray-300">
           <li>
-            <strong class="text-gray-100">Karkos PD, et al.</strong> (2011). <em>Spirulina in Clinical Practice: Evidence-Based Human Applications.</em> Evidence-Based Complementary and Alternative Medicine. 
-            <a href="https://doi.org/10.1093/ecam/nem058" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline ml-1 hover:text-emerald-300">DOI: 10.1093/ecam/nem058</a> • <a href="https://pubmed.ncbi.nlm.nih.gov/18955364/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline hover:text-emerald-300">PubMed: 18955364</a>
+            <strong class="text-gray-100">Karkos PD, et al.</strong> (2011). <em>Spirulina in Clinical Practice: Evidence-Based Human Applications.</em> Evidence-Based Complementary and Alternative Medicine.
+            <a href="https://doi.org/10.1093/ecam/nen058" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline ml-1 hover:text-emerald-300">DOI: 10.1093/ecam/nen058</a>
           </li>
           <li>
-            <strong class="text-gray-100">Lafarga T, et al.</strong> (2020). <em>Bioactive peptides and Phycobiliproteins from microalgae Arthrospira platensis: Antioxidant and anti-inflammatory properties.</em> Food Research International. 
-            <a href="https://doi.org/10.1016/j.foodres.2020.109339" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline ml-1 hover:text-emerald-300">DOI: 10.1016/j.foodres.2020.109339</a> • <a href="https://pubmed.ncbi.nlm.nih.gov/32805562/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline hover:text-emerald-300">PubMed: 32805562</a>
+            <strong class="text-gray-100">Marles RJ, et al.</strong> (2011). <em>United States Pharmacopeia safety evaluation of spirulina.</em> Critical Reviews in Food Science and Nutrition 51(7).
+            <a href="https://pubmed.ncbi.nlm.nih.gov/21793723/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline ml-1 hover:text-emerald-300">PubMed: 21793723</a>
           </li>
           <li>
-            <strong class="text-gray-100">Marles RJ, et al.</strong> (2011). <em>United States Pharmacopeia (USP) safety evaluation of Spirulina: Microcystin and heavy metal toxicity limits.</em> Regulatory Toxicology and Pharmacology. 
-            <a href="https://doi.org/10.1016/j.yrtph.2011.06.009" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline ml-1 hover:text-emerald-300">DOI: 10.1016/j.yrtph.2011.06.009</a> • <a href="https://pubmed.ncbi.nlm.nih.gov/21741434/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline hover:text-emerald-300">PubMed: 21741434</a>
-          </li>
-          <li>
-            <strong class="text-gray-100">Eriksen NT.</strong> (2008). <em>Production of Phycocyanin—a pigment with pharmaceutical potential.</em> Applied Microbiology and Biotechnology. 
-            <a href="https://doi.org/10.1007/s00253-008-1442-y" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline ml-1 hover:text-emerald-300">DOI: 10.1007/s00253-008-1442-y</a> • <a href="https://pubmed.ncbi.nlm.nih.gov/18379768/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline hover:text-emerald-300">PubMed: 18379768</a>
+            Lilaba Analytical Laboratories, test report LAL-NN-131125023 (spirulina powder, batch SP/SS/Nov01/2025), pages 4–5 of the <a href="/NABL-Report-Sujata.pdf" class="text-emerald-400 underline hover:text-emerald-300">Sujata dossier PDF</a>.
           </li>
         </ol>
       </section>
 
-      <!-- Trust Footer Banner -->
       <footer class="text-center py-6 text-xs text-gray-500 border-t border-emerald-950">
-        <p>Sujata Nutrilive Agrotech • Plot No 125, Sai Niwas, Dhandai Colony, Khutwad Nagar, Kamatwade, Nashik 422008, Maharashtra</p>
-        <p class="mt-1">FSSAI Central License #11526999001381 • Laboratory Verified Nutritional Profile (IS 7219)</p>
+        <p>Written by the {EDITORIAL_TEAM.name}. Sujata Nutrilive sells the Sujata products named on this page.</p>
+        <p class="mt-1">Sujata Nutrilive Agrotech • Nashik, Maharashtra • FSSAI Central License {BRAND_CONFIG.fssaiNumber}</p>
+        <p class="mt-1">Food supplements, not medicines. Not intended to diagnose, treat, cure or prevent any disease.</p>
       </footer>
 
     </div>

@@ -49,7 +49,7 @@ export interface ResolvedProductEntity {
   productType: string;
   customLabels: {
     label0: string; // Processing / Purity method
-    label1: string; // Zero-Binder formulation
+    label1: string; // first badge label
     label2: string; // Regulatory status
     label3: string; // Channel status
   };

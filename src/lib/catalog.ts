@@ -31,7 +31,7 @@ const FALLBACK: Record<string, CatalogProduct> = {
     variants: [v('52738357854340', '100g Pouch', 350, 499)]
   },
   'sujata-spirulina-tablets': {
-    handle: 'sujata-spirulina-tablets', title: 'Sujata 100% Vegan Spirulina Tablets (500mg, No Binders)', shortTitle: 'Spirulina Tablets',
+    handle: 'sujata-spirulina-tablets', title: 'Sujata 100% Vegan Spirulina Tablets (500mg)', shortTitle: 'Spirulina Tablets',
     image: '/products/sujata-spirulina-tablets-bottle.jpg', url: '/product/sujata-spirulina-tablets',
     variants: [v('52738357952644', '120 Tablets (500mg)', 550, 699)]
   },

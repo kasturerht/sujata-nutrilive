@@ -135,8 +135,8 @@ const slideLabels = ['Flagship routine', 'Lab-tested proof', 'Daily value', 'Rea
                 <span class="block text-[10.5px] sm:text-xs text-emerald-100/80 mt-1 leading-tight">Plant protein, lab tested</span>
               </li>
               <li class="rounded-xl bg-white/[0.06] border border-white/10 px-3 py-2">
-                <span class="block text-base sm:text-lg font-black text-emerald-300 leading-none">0%</span>
-                <span class="block text-[10.5px] sm:text-xs text-emerald-100/80 mt-1 leading-tight">Binders, talc or fillers</span>
+                <span class="block text-base sm:text-lg font-black text-emerald-300 leading-none">500 mg</span>
+                <span class="block text-[10.5px] sm:text-xs text-emerald-100/80 mt-1 leading-tight">Spirulina per tablet or capsule</span>
               </li>
               <li class="rounded-xl bg-white/[0.06] border border-white/10 px-3 py-2">
                 <span class="block text-[11px] sm:text-xs font-black text-white leading-tight">FSSAI Lic. No.</span>
@@ -209,7 +209,7 @@ const slideLabels = ['Flagship routine', 'Lab-tested proof', 'Daily value', 'Rea
             </h2>
             <p class="text-[13px] sm:text-base text-emerald-50/85 leading-relaxed max-w-xl mb-4">
               Independently tested by {lab.lab} (batch {lab.batch}, issued {lab.issueDate}).
-              Zero binders, talc or fillers. FSSAI Central License No. {BRAND_CONFIG.fssaiNumber}.
+              FSSAI Central License No. {BRAND_CONFIG.fssaiNumber}.
             </p>
             <ul class="grid grid-cols-2 gap-2 w-full max-w-xl mb-5" aria-label="Lab report values">
               <li class="rounded-xl bg-white/[0.06] border border-white/10 px-3 py-2">
@@ -225,8 +225,8 @@ const slideLabels = ['Flagship routine', 'Lab-tested proof', 'Daily value', 'Rea
                 <span class="block text-[10.5px] sm:text-xs text-emerald-100/80 mt-1 leading-tight">Calcium, mg/kg</span>
               </li>
               <li class="rounded-xl bg-white/[0.06] border border-white/10 px-3 py-2">
-                <span class="block text-base sm:text-lg font-black text-emerald-300 leading-none">0%</span>
-                <span class="block text-[10.5px] sm:text-xs text-emerald-100/80 mt-1 leading-tight">Binders or fillers</span>
+                <span class="block text-base sm:text-lg font-black text-emerald-300 leading-none">{lab.moisturePct}%</span>
+                <span class="block text-[10.5px] sm:text-xs text-emerald-100/80 mt-1 leading-tight">Moisture</span>
               </li>
             </ul>
             <div class="flex flex-col sm:flex-row gap-2.5 w-full sm:w-auto">

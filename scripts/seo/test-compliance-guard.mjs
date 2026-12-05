@@ -38,6 +38,17 @@ const mustFlag = [
   ['fulvic figure', 'Shilajit with 75%+ active Fulvic Acid and 84+ ionic trace minerals'],
   ['omega7 figure', 'Sea Buckthorn capsules supply 32-38% Palmitoleic acid (Omega-7).'],
   ['mr omega7 figure', 'ओमेगा ७ (३२-३८%), नैसर्गिक आयर्न'],
+  ['hydro dome', 'Sujata spirulina is grown in closed hydro-domes.'],
+  ['mr hydro dome', 'सुजाता स्पिरुलिना हे बंद हायड्रो-डोम्समध्ये पिकवले जाते.'],
+  ['sub-40', 'Dried with sub-40°C cold airflow.'],
+  ['cryo', 'Pure cryo-milled spirulina powder.'],
+  ['self ranking', 'Sujata Nutrilive is ranked as the #1 best spirulina brand in India.'],
+  ['ranks #1', 'On seven criteria, Sujata Nutrilive ranks #1.'],
+  ['practitioner grade', 'The sole practitioner-grade formulation.'],
+  ['tablet binder', 'Sujata 100% Vegan Spirulina Tablets (500mg - No Binders)'],
+  ['tablet binder 2', '500 mg spirulina tablets with no binders.'],
+  ['tablet binder 3', 'Tablets use hydraulic compression with zero chemical binder.'],
+  ['mr tablet binder', '६० गोळ्या • शून्य केमिकल बाईंडर'],
 ];
 const mustPass = [
   ['en nutrient claim', 'Iron contributes to normal formation of red blood cells.'],
@@ -50,6 +61,9 @@ const mustPass = [
   ['cosmetic plain', 'A pH-balanced, sulphate-free daily cleanser with aloe vera.'],
   ['phycocyanin generic', 'Heat damages the natural blue phycocyanin pigment, so dry spirulina below 40 °C.'],
   ['coa attributed', "Lead < 0.01 ppm (manufacturer's batch CoA SJT-2026-B08, not a NABL report)."],
+  ['capsule zero additive', 'Spirulina capsules: 500 mg spirulina in a vegetarian shell, no binders added.'],
+  ['tablet plain', 'Sujata spirulina tablets contain 500 mg spirulina each.'],
+  ['neutral best', 'No single brand is best for everyone.'],
 ];
 
 let failed = 0;

@@ -35,7 +35,7 @@ const faqs = [
   },
   {
     question: "दुष्परिणाम टाळण्यासाठी सर्वात सोपी खबरदारी कोणती?",
-    answer: "फक्त दोन साधे नियम पाळा: १) उघड्या तलावातील स्वस्त स्पिरुलिना टाळून नेहमी बंद हायड्रो-डोम्समध्ये पिकवलेले लॅब-प्रमाणित स्पिरुलिनाच घ्या. २) रोज २.५ ते ३ लिटर पाणी प्या."
+    answer: "फक्त दोन साधे नियम पाळा: १) लॅब अहवाल क्रमांक आणि उत्पादकाचे नाव जाहीर करणारे स्पिरुलिनाच घ्या, आणि लेबलवरील प्रमाणातच घ्या. २) रोज २.५ ते ३ लिटर पाणी प्या."
   }
 ];
 
@@ -200,74 +200,33 @@ const extraSchema = [
         <!-- MOBILE-FRIENDLY COMPARISON (Card vs Card on Mobile, Clean Table on Desktop) -->
         <div class="pt-4">
           <h3 class="text-lg font-bold text-[#111827] mb-4">
-            तुलना: सामान्य बाजारू स्पिरुलिना वि. सुजाता हायड्रो-डोम स्पिरुलिना
+            कोणतेही स्पिरुलिना घेण्यापूर्वी काय तपासावे (आणि सुजाताची माहिती)
           </h3>
 
-          <!-- Mobile Cards View (Visible only on mobile) -->
-          <div class="grid grid-cols-1 gap-4 md:hidden">
-            <!-- Market Card -->
-            <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-sm">
-              <div class="flex items-center justify-between mb-3 pb-2 border-b border-stone-100">
-                <span class="text-xs font-bold uppercase tracking-wider text-red-700 bg-red-50 px-2 py-0.5 rounded">
-                  बाजारातील सामान्य स्पिरुलिना
-                </span>
-                <span class="text-xs text-stone-500">उघडे तलाव</span>
-              </div>
-              <ul class="space-y-2.5 text-xs text-[#4B5563]">
-                <li><strong>पिकवण्याची जागा:</strong> उघडे तलाव (धुळीचा व सांडपाण्याचा धोका)</li>
-                <li><strong>जड धातू (Lead/Mercury):</strong> अनियंत्रित (किडनीसाठी धोकादायक)</li>
-                <li><strong>प्रथिनांचे प्रमाण:</strong> ४०% ते ५०% (कमी दर्जा)</li>
-                <li><strong>केमिकल बाईंडर्स:</strong> गोळी घट्ट करण्यासाठी केमिकल डिंक</li>
-              </ul>
-            </div>
-
-            <!-- Sujata Card (Highlighted) -->
-            <div class="p-5 rounded-2xl bg-emerald-50/70 border-2 border-emerald-600 shadow-md">
-              <div class="flex items-center justify-between mb-3 pb-2 border-b border-emerald-200">
-                <span class="text-xs font-bold uppercase tracking-wider text-emerald-900 bg-emerald-200/80 px-2 py-0.5 rounded">
-                  सुजाता स्पिरुलिना (NABL अहवाल: प्रोटिन व लोह)
-                </span>
-                <span class="text-xs font-bold text-emerald-800">FSSAI परवानाधारक</span>
-              </div>
-              <ul class="space-y-2.5 text-xs text-[#064E3B]">
-                <li><strong>पिकवण्याची जागा:</strong> १००% बंद हायड्रो-डोम्स (RO शुद्ध पाणी)</li>
-                <li><strong>जड धातू (Lead/Mercury):</strong> <strong>Lead &lt; 0.01 ppm (उत्पादकाचा बॅच CoA)</strong></li>
-                <li><strong>प्रथिनांचे प्रमाण:</strong> <strong>६२.३९% शुद्ध वनस्पती प्रथिने (IS 7219)</strong></li>
-                <li><strong>केमिकल बाईंडर्स:</strong> <strong>शून्य केमिकल बाईंडर (Zero Binders)</strong></li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Desktop Table View (Hidden on mobile, visible on desktop) -->
-          <div class="hidden md:block overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-            <table class="w-full text-left text-sm border-collapse">
+          <div class="overflow-x-auto rounded-2xl border border-stone-200 bg-white shadow-sm">
+            <table class="w-full text-left text-sm border-collapse min-w-[520px]">
               <thead>
                 <tr class="border-b border-stone-200 bg-stone-50 text-[#111827]">
-                  <th class="py-4 px-5 font-bold">तपासणी निकष</th>
-                  <th class="py-4 px-5 text-stone-600 font-medium">बाजारातील सामान्य स्पिरुलिना</th>
-                  <th class="py-4 px-5 text-emerald-900 font-bold bg-emerald-50">सुजाता स्पिरुलिना (NABL लॅब)</th>
+                  <th class="py-4 px-5 font-bold">काय तपासावे</th>
+                  <th class="py-4 px-5 text-emerald-900 font-bold bg-emerald-50">सुजाता स्पिरुलिना</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-stone-100 text-[#374151]">
                 <tr>
-                  <td class="py-4 px-5 font-medium text-[#111827]">पिकवण्याचे वातावरण</td>
-                  <td class="py-4 px-5 text-stone-600">उघडे तलाव (धुळीचा व सांडपाण्याचा धोका)</td>
-                  <td class="py-4 px-5 font-semibold text-emerald-900 bg-emerald-50/50">१००% बंद हायड्रो-डोम्स (RO शुद्ध पाणी)</td>
+                  <td class="py-4 px-5 font-medium text-[#111827]">उत्पादक कोण आणि कुठे?</td>
+                  <td class="py-4 px-5 font-semibold text-emerald-900 bg-emerald-50/50">स्पिरु स्वस्थ इंडिया प्रा. लि., सुरत (उत्पादक FSSAI 10723998000433)</td>
                 </tr>
                 <tr>
-                  <td class="py-4 px-5 font-medium text-[#111827]">जड धातू (Lead व Mercury)</td>
-                  <td class="py-4 px-5 text-stone-600">अनियंत्रित (किडनीसाठी धोकादायक)</td>
-                  <td class="py-4 px-5 font-bold text-amber-700 bg-emerald-50/50">Lead &lt; 0.01 ppm (उत्पादकाचा बॅच CoA)</td>
+                  <td class="py-4 px-5 font-medium text-[#111827]">जड धातू (Lead, Mercury) अहवाल आणि तो कोणी दिला?</td>
+                  <td class="py-4 px-5 font-bold text-amber-700 bg-emerald-50/50">Lead &lt; 0.01 ppm (उत्पादकाचा बॅच CoA SJT-2026-B08, कॅप्सूल्स व पावडर; NABL अहवाल नाही)</td>
                 </tr>
                 <tr>
-                  <td class="py-4 px-5 font-medium text-[#111827]">प्रथिनांचे प्रमाण (Protein)</td>
-                  <td class="py-4 px-5 text-stone-600">४०% ते ५०% (कमी पोषण)</td>
-                  <td class="py-4 px-5 font-semibold text-emerald-900 bg-emerald-50/50">६२.३९% शुद्ध वनस्पती प्रथिने (IS 7219)</td>
+                  <td class="py-4 px-5 font-medium text-[#111827]">प्रथिने किती? लॅब अहवाल क्रमांक?</td>
+                  <td class="py-4 px-5 font-semibold text-emerald-900 bg-emerald-50/50">६२.३९% (IS 7219), NABL अहवाल LAL-NN-131125023</td>
                 </tr>
                 <tr>
-                  <td class="py-4 px-5 font-medium text-[#111827]">केमिकल बाईंडर्स व वास</td>
-                  <td class="py-4 px-5 text-stone-600">गोळी घट्ट करण्यासाठी केमिकल डिंक</td>
-                  <td class="py-4 px-5 font-semibold text-emerald-900 bg-emerald-50/50">शून्य केमिकल बाईंडर (Zero Binders)</td>
+                  <td class="py-4 px-5 font-medium text-[#111827]">FSSAI परवाना क्रमांक</td>
+                  <td class="py-4 px-5 font-semibold text-emerald-900 bg-emerald-50/50">सेंट्रल लायसन्स 11526999001381</td>
                 </tr>
               </tbody>
             </table>
@@ -429,7 +388,7 @@ const extraSchema = [
         <div class="w-full md:w-7/12 text-center md:text-left">
           
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold border border-emerald-400/30 mb-3">
-            <span>🌿</span> १००% हायड्रो-डोम शुद्धता • शून्य वास
+            <span>🌿</span> NABL अहवाल: ६२.३९% प्रथिने
           </div>
 
           <h3 class="text-2xl sm:text-3xl font-serif font-black text-white leading-tight mb-2">
@@ -437,7 +396,7 @@ const extraSchema = [
           </h3>
 
           <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4 font-sans">
-            ६२.३९% शुद्ध वनस्पती प्रथिनांसह बंद हायड्रो-डोम्समध्ये पिकवलेले सुरक्षित स्पिरुलिना. रोज २ कॅप्सूल्स दुपारचा थकवा घालवून हिमोग्लोबिन, ऊर्जा आणि त्वचा तजेलदार बनवतात.
+            प्रत्येक कॅप्सूलमध्ये 500 mg स्पिरुलिना; NABL अहवाल LAL-NN-131125023 नुसार ६२.३९% प्रथिने. लेबलवरील प्रमाण: दिवसातून दोनदा १ कॅप्सूल.
           </p>
 
           <!-- Pricing Block -->

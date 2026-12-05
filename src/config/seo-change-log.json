@@ -37,7 +37,7 @@
         "impressions": 379,
         "clicks": 39,
         "ctr": 0.103,
-        "position": 4.0
+        "position": 4
       },
       "reason": "Home ranks for brand searches (\"sujata nutrilive\", \"sujata spirulina\"): brand first, 54 chars (was 70). Description 133 chars (was 169), guarantee wording removed."
     },
@@ -139,6 +139,39 @@
         "window": "56 days to 2026-12-01"
       },
       "reason": "Compliance rewrite of the whole body (disease claims removed). Title unchanged. Watch position weekly; a drop is possible because the page lost its claim-heavy 'benefits' section."
+    },
+    {
+      "date": "2026-12-05",
+      "url": "/product/sujata-spirulina-tablets",
+      "before": {
+        "title": "Spirulina Tablets 500mg, [binder claim removed] – ₹550 | Sujata"
+      },
+      "after": {
+        "title": "Spirulina Tablets 500mg, NABL Tested – ₹550 | Sujata"
+      },
+      "reason": "Owner decision 2026-12-05: no signed tablet spec sheet, so the tablet binder claim was removed from title, meta, H1 (Shopify title) and copy. Phase 2 freeze for this URL broken; measure on 2027-01-02."
+    },
+    {
+      "date": "2026-12-05",
+      "url": "/learn/best-spirulina-brand-in-india",
+      "before": {
+        "title": "unchanged"
+      },
+      "after": {
+        "title": "unchanged (body rewritten as neutral comparison; title/meta frozen until 2026-12-23)"
+      },
+      "reason": "P0 compliance: removed self-ranking and unverified process claims."
+    },
+    {
+      "date": "2026-12-05",
+      "url": "/science",
+      "before": {
+        "title": "The Science of Purity: NABL Lab Reports | Sujata Nutrilive"
+      },
+      "after": {
+        "title": "NABL Lab Report LAL-NN-131125023: Sujata Spirulina"
+      },
+      "reason": "Rebuilt as the canonical lab-evidence page (P1). Measure on 2027-01-02."
     }
   ]
 }

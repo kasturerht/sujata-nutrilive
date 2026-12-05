@@ -1,735 +1,179 @@
 ---
 // src/pages/learn/spirulina-tablets-vs-capsules-vs-powder.astro
+// Rewritten 2026-12-05: label facts and live prices only. No tablet composition claims beyond
+// "500 mg spirulina per tablet" until a signed tablet spec sheet is on file.
 import StoreLayout from '../../layouts/StoreLayout.astro';
 import StoreHeader from '../../components/StoreHeader.astro';
 import StoreFooter from '../../components/StoreFooter.astro';
 import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
-import { BRAND_CONFIG } from '../../config/brand';
 import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import { BRAND_CONFIG } from '../../config/brand';
+import { editorialAuthorSchema, EDITORIAL_TEAM } from '../../config/editorial.mjs';
+import { getCatalogProducts, formatINR, isListed } from '../../lib/catalog';
+
+const cat = await getCatalogProducts(['sujata-spirulina-tablets', 'sujata-spirulina-capsules', 'sujata-spirulina-powder']);
+const tabs = cat['sujata-spirulina-tablets'].variants;
+const tab120 = tabs.find((v) => /120/.test(v.title)) || tabs[tabs.length - 1];
+const caps = cat['sujata-spirulina-capsules'].variants;
+const cap60 = caps.find((v) => /^60/.test(v.title)) || caps[0];
+const powder = cat['sujata-spirulina-powder'].variants[0];
+const powderListed = isListed('sujata-spirulina-powder');
+const perDay = (price: number, days: number) => formatINR(Math.round((price / days) * 10) / 10);
 
 const pageTitle = "Spirulina Tablets vs Capsules vs Powder: The Honest Indian Buyer's Guide (2026)";
-const pageDescription = "Spirulina tablets vs capsules vs powder: Which is best for the Indian body? Discover the 5-minute kitchen water test for talc, NABL lab comparisons, and price per day.";
+const pageDescription = "Spirulina tablets vs capsules vs powder: dose, spirulina per day, cost per day and who each form suits, with live Indian prices and the NABL lab report.";
 const pageUrl = "https://www.sujatanutrilive.com/learn/spirulina-tablets-vs-capsules-vs-powder";
 
-// 🌟 Silicon Valley GEO & AEO Structured Schemas (Article + FAQPage + HowTo + BreadcrumbList)
+const faqs = [
+  { q: 'Are spirulina tablets better than capsules or powder?', a: 'They hold the same ingredient in different forms. Tablets usually cost the least per day, capsules have no taste, and powder gives the largest serving per rupee if you mix it into drinks. Pick the form you will take every day.' },
+  { q: 'How do I compare spirulina tablets from different brands?', a: 'Read the composition line for mg of spirulina per tablet and any declared excipients, multiply by the label dose to get spirulina per day, and divide the price by the days a bottle lasts. Then ask the brand for a lab report with a report number.' },
+  { q: 'Are spirulina capsules vegetarian?', a: 'Only if the label says the shell is vegetarian (HPMC or pullulan). Some capsules use gelatin, which is an animal product. Sujata spirulina capsules use a vegetarian shell.' },
+  { q: 'How many Sujata spirulina tablets or capsules should I take?', a: 'Follow the label. Sujata spirulina tablets (500 mg): 1 to 2 tablets twice a day with water. Sujata spirulina capsules (500 mg): 1 capsule twice a day. Consult a doctor first if you are pregnant, nursing, on medication or have a medical condition.' },
+  { q: 'What does the Sujata lab report cover?', a: 'NABL-accredited Lilaba Analytical Laboratories report LAL-NN-131125023 tested Sujata spirulina powder (batch SP/SS/Nov01/2025): 62.39% protein (IS 7219), 290.89 mg/kg iron. A separate manufacturer\'s batch CoA (SJT-2026-B08) covers heavy metals in the capsules and powder; it does not cover tablets.' },
+];
+
 const structuredSchemas = [
   {
     "@type": "Article",
     "@id": `${pageUrl}/#article`,
-    "headline": "Spirulina Tablets vs Capsules vs Powder: The Honest Indian Buyer's Guide & Purity Blueprint",
+    "headline": "Spirulina Tablets vs Capsules vs Powder: The Honest Indian Buyer's Guide (2026)",
     "description": pageDescription,
     "image": "https://www.sujatanutrilive.com/products/sujata-spirulina-tablets-main-3d.jpg",
     "inLanguage": "en-IN",
     "mainEntityOfPage": pageUrl,
     "datePublished": "2026-11-18T09:00:00+05:30",
-    "dateModified": "2026-11-20T12:00:00+05:30",
-    "author": {
-      "@type": "Organization",
-      "name": "Sujata Nutrilive Clinical Research Cell",
-      "url": "https://www.sujatanutrilive.com"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": BRAND_CONFIG.brandName,
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.sujatanutrilive.com/sujata-logo-transparent.png"
-      }
-    },
-    "about": [
-      {
-        "@type": "Thing",
-        "name": "Spirulina",
-        "sameAs": "https://www.wikidata.org/wiki/Q141656957"
-      }
-    ],
-    "citation": [
-      {
-        "@type": "ScholarlyArticle",
-        "name": "Indian Standard IS 7219: Method for determination of protein in foods and feeds",
-        "url": "https://standardsbis.bsbedge.com/"
-      },
-      {
-        "@type": "ScholarlyArticle",
-        "name": "Quantification of C-Phycocyanin and heavy metals in commercial Arthrospira platensis formulations",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/29323483/"
-      }
-    ]
-  },
-  {
-    "@type": "HowTo",
-    "@id": `${pageUrl}/#howto-water-test`,
-    "name": "The 5-Minute Kitchen Water Dissolution Test to Detect Synthetic Fillers in Spirulina",
-    "description": "A simple home test using warm water to determine whether your spirulina tablets contain pharmaceutical talc and synthetic plastic binders (PVP K30) or 100% pure cold-compressed algae.",
-    "step": [
-      {
-        "@type": "HowToStep",
-        "position": 1,
-        "name": "Prepare Warm Water",
-        "text": "Fill a transparent glass with 150 ml of lukewarm drinking water at approximately 37°C to 40°C to simulate natural stomach temperature."
-      },
-      {
-        "@type": "HowToStep",
-        "position": 2,
-        "name": "Submerge One Tablet",
-        "text": "Drop exactly one tablet into the glass without stirring or shaking."
-      },
-      {
-        "@type": "HowToStep",
-        "position": 3,
-        "name": "Observe Dispersal",
-        "text": "Check at 3, 8, and 15 minutes. Pure binder-free spirulina blooms emerald green and completely dissolves into an even dispersion in 12-15 minutes with zero white chalky sediment at the bottom."
-      }
-    ]
+    "dateModified": "2026-12-05T12:00:00+05:30",
+    "author": editorialAuthorSchema(),
+    "publisher": { "@type": "Organization", "@id": "https://www.sujatanutrilive.com/#organization", "name": BRAND_CONFIG.brandName }
   },
   {
     "@type": "FAQPage",
     "@id": `${pageUrl}/#faq`,
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Are Spirulina tablets better than capsules or powder?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "For 80% of Indian consumers, 100% cold-compressed tablets are the superior choice because they deliver maximum active biomass without chemical capsule shells at the lowest daily routine cost (₹9.16 to ₹11.66 per day). Vegetarian capsules are recommended if you have a strong gag reflex or dislike the natural algae scent, while powder is best restricted to daily fruit smoothie or buttermilk blends."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I know if my Spirulina tablets contain harmful chemical binders or talc?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Perform the 5-Minute Kitchen Water Test: Drop one tablet in lukewarm water (37°C). A 100% pure cold-compressed tablet (like Sujata) softens and completely disperses into a uniform green liquid within 12 to 15 minutes with zero white sediment. Tablets loaded with industrial talcum powder (INS 553b) or plastic binders (PVP K30) stay rock-hard for 30+ minutes and leave a gritty white chalk deposit at the bottom of the glass."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can pure vegetarians and Jains safely consume Spirulina capsules in India?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Only if the label explicitly certifies '100% Vegetarian HPMC or Pullulan Plant Capsules'. Many pharmacy capsules are made from gelatin, which is an animal product, so check the label. Sujata Nutrilive capsules use a plant-based shell."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why does cheap commercial Spirulina smell burnt or like rotten fish?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Commercial industrial processors flash-dry harvested algae in spray-drying towers at 160°C to 200°C to save time. This extreme heat scorches delicate C-Phycocyanin antioxidants and oxidizes fragile plant lipids, producing a burnt, foul, or fishy stench. Farm-fresh, sub-40°C cryo-dehydrated spirulina smells mild, grassy, and clean like dried green tea leaves."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the best time and way to take Spirulina with an Indian diet?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Take 2 tablets or 1 capsule in the morning with a full glass of lukewarm water 20 to 30 minutes after a nutritious breakfast. Crucially, maintain a strict 45 to 60-minute gap from morning milk tea (chai) or coffee, as tannins in tea block iron absorption by up to 60%. Vitamin C helps the body absorb plant iron, so a squeeze of fresh lemon in your breakfast helps."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Will Spirulina cause constipation or black stool like allopathic iron tablets?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. Allopathic iron supplements contain synthetic ferrous sulfate, which irritates the intestinal lining, causing nausea, black stools, and severe constipation. In contrast, pure Spirulina delivers 290.89 mg/kg of bio-available non-heme natural iron chelated to natural phytobiliproteins, absorbing gently in the duodenum without gastric distress or constipation."
-        }
-      }
-    ]
+    "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
   },
   {
     "@type": "BreadcrumbList",
     "@id": `${pageUrl}/#breadcrumb`,
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.sujatanutrilive.com"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Science & Buyer Guides",
-        "item": "https://www.sujatanutrilive.com/science"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Spirulina Tablets vs Capsules vs Powder",
-        "item": pageUrl
-      }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.sujatanutrilive.com" },
+      { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.sujatanutrilive.com/learn" },
+      { "@type": "ListItem", "position": 3, "name": "Spirulina Tablets vs Capsules vs Powder", "item": pageUrl }
     ]
   }
 ];
+
+const card = "bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl";
+const h2 = "text-xl sm:text-2xl font-serif font-bold text-white mb-4";
 ---
 
-<StoreLayout 
-  title={pageTitle}
-  description={pageDescription}
-  image="/products/sujata-spirulina-tablets-main-3d.jpg"
-  extraSchema={structuredSchemas}
->
+<StoreLayout title={pageTitle} description={pageDescription} image="/products/sujata-spirulina-tablets-main-3d.jpg" extraSchema={structuredSchemas}>
   <StoreHeader />
 
-  <!-- Breadcrumbs & Hero Header (Classic Sujata Editorial Standard) -->
   <header class="relative pt-32 sm:pt-36 pb-12 bg-gradient-to-b from-[#022C22] via-[#011F18] to-[#050B08] text-white border-b border-emerald-900/50 font-sans">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      
-      <!-- Breadcrumb -->
       <nav class="flex items-center gap-2 text-xs text-emerald-300/80 mb-6 font-medium">
-        <a href="/" class="hover:text-emerald-400 transition-colors">Home</a>
-        <span>/</span>
-        <a href="/science" class="hover:text-emerald-400 transition-colors">Science &amp; Lab Dossier</a>
-        <span>/</span>
-        <span class="text-white">Form Factor Purity Guide</span>
+        <a href="/" class="hover:text-emerald-400 transition-colors">Home</a><span>/</span>
+        <a href="/learn" class="hover:text-emerald-400 transition-colors">Guides</a><span>/</span>
+        <span class="text-white">Tablets vs Capsules vs Powder</span>
       </nav>
-
-      <!-- Pill Badge -->
-      <div class="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/40 px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-200 mb-4 shadow-inner">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>2026 Clinical Evaluation • Independent Purity Standards</span>
+      <div class="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/40 px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-200 mb-4">
+        <span>Buyer's guide · Updated 5 December 2026</span>
       </div>
-
-      <!-- Main H1 Title -->
       <h1 class="text-2xl sm:text-4xl md:text-5xl font-serif font-black tracking-tight text-white leading-tight mb-4">
         Spirulina Tablets vs Capsules vs Powder: <br class="hidden sm:block"/>
-        <span class="text-emerald-400 italic font-serif">Which One Actually Works for the Indian Body?</span>
+        <span class="text-emerald-400 italic font-serif">Which Form Should You Buy?</span>
       </h1>
-
-      <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed max-w-3xl font-sans mb-6">
-        Not all Spirulina formulations are created equal. Discover the mechanical, biological, and practical realities behind tablets, vegetarian capsules, and raw powder—including how to perform a 5-minute kitchen water test to expose synthetic talcum powder and chemical plastic binders.
+      <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed max-w-3xl">
+        The ingredient is the same; the dose, the taste and the cost per day are not. Tablets cost the least per day, capsules have no taste, and powder suits people who blend drinks every day.
       </p>
-
-      <!-- Byline & Trust Metadata -->
-      <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10 text-xs text-gray-300">
-        <div class="flex items-center gap-3">
-          <img src="/favicon.svg" alt="Sujata Clinical Research Cell" class="w-7 h-7 rounded-full bg-emerald-900/50 p-1 border border-emerald-500/40" />
-          <div>
-            <span class="text-white font-bold">Sujata Nutrilive Clinical Research Cell</span>
-            <span class="text-gray-400 ml-2">Reviewed by Yash Suryavanshi (Founder)</span>
-          </div>
-        </div>
-        <div class="flex items-center gap-3 text-emerald-400 font-semibold">
-          <span>✓ NABL Tested IS 7219</span>
-          <span>•</span>
-          <span>✓ 0% Chemical Binders</span>
-          <span>•</span>
-          <span>✓ Lead &lt; 0.01 ppm (capsules &amp; powder, manufacturer CoA)</span>
-        </div>
-      </div>
-
     </div>
   </header>
 
-  <!-- Main Article Body -->
   <main class="bg-[#050B08] text-gray-200 py-12 px-4 sm:px-6 font-sans">
     <div class="max-w-4xl mx-auto space-y-12">
-      
-      <!-- ========================================================================= -->
-      <!-- SECTION 1: THE 10-SECOND EXECUTIVE VERDICT -->
-      <!-- ========================================================================= -->
-      <article class="bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <div class="flex items-center gap-2 mb-3 text-xs font-black tracking-widest text-emerald-400 uppercase">
-          <span>⏱️</span>
-          <span>The 10-Second Executive Verdict (Quick Decision Rule)</span>
-        </div>
-        
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-4">
-          Which Form Factor Should You Choose?
-        </h2>
 
-        <p class="text-sm sm:text-base leading-relaxed text-gray-300 mb-6">
-          If you do not have time to read clinical trials, here is the direct, unbiased physiological rule based on how the Indian digestive system breaks down <em>Arthrospira platensis</em> microalgae:
-        </p>
-
-        <div class="space-y-4 text-sm">
-          <div class="bg-gradient-to-r from-emerald-950/40 via-black/40 to-black/30 border border-emerald-500/30 rounded-xl p-5 shadow-lg">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <h3 class="font-bold text-emerald-400 text-base flex items-center gap-2">
-                <span>💊</span> 1. Choose 100% Cold-Compressed Tablets
-              </h3>
-              <span class="bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full">
-                🌟 80% of Indians • Best Value &amp; Bio-Iron
-              </span>
-            </div>
-            <p class="text-gray-300 text-xs sm:text-sm leading-relaxed">
-              If you want the <strong>maximum nutritional density at the lowest daily routine cost (₹9.16 to ₹11.66 per day)</strong> with zero chemical additives. Pure tablets provide natural non-heme iron (290.89 mg/kg) and 62.39% bio-protein directly into the stomach without requiring capsule shell digestion. A good everyday option: iron contributes to normal haemoglobin formation and to the reduction of tiredness.
-            </p>
-          </div>
-
-          <div class="bg-gradient-to-r from-amber-950/30 via-black/40 to-black/30 border border-amber-500/30 rounded-xl p-5 shadow-lg">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <h3 class="font-bold text-amber-400 text-base flex items-center gap-2">
-                <span>🌿</span> 2. Choose 100% Vegetarian Plant Capsules
-              </h3>
-              <span class="bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full">
-                🌿 Zero Taste • Sensitive Palate &amp; Acid Reflux
-              </span>
-            </div>
-            <p class="text-gray-300 text-xs sm:text-sm leading-relaxed">
-              If you have a <strong>sensitive gag reflex or dislike the earthy smell of algae</strong>. The plant capsule shell hides the taste and smell completely.
-            </p>
-          </div>
-
-          <div class="bg-gradient-to-r from-sky-950/30 via-black/40 to-black/30 border border-sky-500/30 rounded-xl p-5 shadow-lg">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <h3 class="font-bold text-sky-400 text-base flex items-center gap-2">
-                <span>🥤</span> 3. Choose Raw Dehydrated Powder
-              </h3>
-              <span class="bg-sky-500/20 border border-sky-400/30 text-sky-300 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full">
-                🥤 Blender Only • Athletes &amp; Smoothies
-              </span>
-            </div>
-            <p class="text-gray-300 text-xs sm:text-sm leading-relaxed">
-              Only if you are a gym athlete or fitness enthusiast making <strong>daily green fruit smoothies, whey protein shakes, or cold spiced buttermilk (chaas)</strong>. <em>Never buy powder if you plan to stir it into a glass of plain water with a spoon—its natural hydrophobic properties cause it to clump into dry balls that stick to your teeth and throat.</em>
-            </p>
-          </div>
-        </div>
-
-        <!-- 4-Metric Scientific Proof Grid -->
-        <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-          <div class="bg-black/40 border border-emerald-500/20 rounded-xl p-3.5">
-            <div class="text-xl sm:text-2xl font-black text-emerald-400 font-sans">62.39%</div>
-            <div class="text-[11px] text-gray-300 mt-1 font-medium">Bio-Protein (IS 7219)</div>
-          </div>
-          <div class="bg-black/40 border border-emerald-500/20 rounded-xl p-3.5">
-            <div class="text-xl sm:text-2xl font-black text-amber-400 font-sans">290.89 mg</div>
-            <div class="text-[11px] text-gray-300 mt-1 font-medium">Plant Iron (per kg)</div>
-          </div>
-          <div class="bg-black/40 border border-emerald-500/20 rounded-xl p-3.5">
-            <div class="text-xl sm:text-2xl font-black text-sky-400 font-sans">0.00%</div>
-            <div class="text-[11px] text-gray-300 mt-1 font-medium">Chemical Binders &amp; Talc</div>
-          </div>
-          <div class="bg-black/40 border border-emerald-500/20 rounded-xl p-3.5">
-            <div class="text-xl sm:text-2xl font-black text-purple-400 font-sans">&lt; 0.01 ppm</div>
-            <div class="text-[11px] text-gray-300 mt-1 font-medium">Lead (manufacturer CoA)</div>
-          </div>
-        </div>
+      <article class={`${card} border-2 border-emerald-500/40`}>
+        <h2 class={h2}>Quick answer</h2>
+        <ul class="space-y-2 text-sm sm:text-base text-emerald-100">
+          <li><strong class="text-white">Tablets</strong> if you want the lowest cost per day and an easy routine.</li>
+          <li><strong class="text-white">Capsules</strong> if you dislike the taste or smell of spirulina.</li>
+          {powderListed && <li><strong class="text-white">Powder</strong> if you blend smoothies, chaas or juice daily and want the largest serving per rupee.</li>}
+        </ul>
       </article>
 
-      <!-- Choose your format: direct comparison cards with 1-click order -->
-      <section id="choose-your-format" aria-labelledby="choose-format-heading" class="rounded-2xl border border-emerald-900/50 bg-[#0A1A12] p-5 sm:p-8 shadow-xl">
-        <h2 id="choose-format-heading" class="text-xl sm:text-2xl font-serif font-bold text-white mb-1">Choose your format and order</h2>
-        <p class="text-sm text-gray-300 mb-2">Same NABL-tested spirulina (62.39% protein, 290.89 mg/kg iron) in all three. Pick by how you will take it; prices are live from our store.</p>
-        <LearnBuyCard handle="sujata-spirulina-tablets" variantIndex={1} placement="tvc-format-tablets" badge="Best value · most people" heading="Spirulina Tablets (500mg, no binders)" pitch="Lowest cost per day. Swallow 2 tablets after breakfast; easy to scale up on heavy days." />
-        <LearnBuyCard handle="sujata-spirulina-capsules" placement="tvc-format-capsules" badge="Zero taste · sensitive stomach" heading="Spirulina Veg Capsules (500mg)" pitch="Plant (HPMC/pullulan) shell hides the algae taste and smell completely. Best if tablets make you gag." />
-        <LearnBuyCard handle="sujata-spirulina-powder" placement="tvc-format-powder" badge="Smoothies · shakes · chaas" heading="Spirulina Powder (100g)" pitch="For people who blend daily. Mix 1 scoop (3g) into a smoothie or protein shake, not plain water." />
-      </section>
-
-      <!-- ========================================================================= -->
-      <!-- SECTION 2: THE PHYSICAL & CHEMICAL REALITY MATRIX -->
-      <!-- ========================================================================= -->
-      <article class="bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl overflow-x-auto">
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-2 flex items-center gap-2">
-          <span class="text-emerald-400">1.</span> The Physical &amp; Chemical Reality Matrix (Laboratory Benchmark)
-        </h2>
-        <p class="text-xs sm:text-sm text-gray-400 mb-6">
-          Comparing the actual physical and mechanical specifications of clean cold-compressed formulations against commercial mass-market pills:
-        </p>
-
-        <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[650px]">
+      <section class={`${card} overflow-x-auto`}>
+        <h2 class={h2}>Side by side: dose, spirulina per day and cost per day</h2>
+        <p class="text-xs text-gray-400 mb-4">Sujata products, live website prices and the dose printed on each label.</p>
+        <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[620px]">
           <thead>
             <tr class="border-b border-emerald-800 text-emerald-400 uppercase tracking-wider text-[11px] bg-black/40">
-              <th class="py-3 px-3">Comparison Metric</th>
-              <th class="py-3 px-3 text-white bg-emerald-950/40">Cold-Compressed Tablets (Sujata)</th>
-              <th class="py-3 px-3">Vegetarian Capsules (HPMC)</th>
-              <th class="py-3 px-3">Raw Biomass Powder</th>
-              <th class="py-3 px-3 text-red-400">Commercial Amazon Tablets</th>
+              <th class="py-3 px-3">Form</th><th class="py-3 px-3">Per unit</th><th class="py-3 px-3">Label dose</th><th class="py-3 px-3">Spirulina per day</th><th class="py-3 px-3">Pack and price</th><th class="py-3 px-3">Cost per day</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-emerald-950/60 text-gray-300">
-            <tr class="bg-emerald-950/20">
-              <td class="py-3 px-3 font-semibold text-white">Active Biomass Purity</td>
-              <td class="py-3 px-3 font-bold text-emerald-300 bg-emerald-900/20">100% Pure Microalgae</td>
-              <td class="py-3 px-3">100% Pure in Plant Shell</td>
-              <td class="py-3 px-3">100% Biomass (Exposed)</td>
-              <td class="py-3 px-3 text-red-300">60%–70% Algae + 35% Binders</td>
+            <tr>
+              <td class="py-3 px-3 text-white font-semibold">Tablets</td><td class="py-3 px-3">500 mg</td><td class="py-3 px-3">1–2 tablets twice a day</td><td class="py-3 px-3">1–2 g</td>
+              <td class="py-3 px-3">{tab120.title}, {formatINR(tab120.price)}</td><td class="py-3 px-3 font-bold text-emerald-300">{perDay(tab120.price, 60)}–{perDay(tab120.price, 30)}</td>
             </tr>
             <tr>
-              <td class="py-3 px-3 font-semibold text-white">Added Excipients &amp; Binders</td>
-              <td class="py-3 px-3 font-bold text-emerald-300 bg-emerald-900/20">0.00% (Zero Talc, Zero PVPK30)</td>
-              <td class="py-3 px-3">0.00% (Vegetarian Cellulose)</td>
-              <td class="py-3 px-3">0.00%</td>
-              <td class="py-3 px-3 text-red-300">PVP K30, Talc, Magnesium Stearate</td>
+              <td class="py-3 px-3 text-white font-semibold">Capsules</td><td class="py-3 px-3">500 mg, vegetarian shell</td><td class="py-3 px-3">1 capsule twice a day</td><td class="py-3 px-3">1 g</td>
+              <td class="py-3 px-3">{cap60.title}, {formatINR(cap60.price)}</td><td class="py-3 px-3 font-bold text-emerald-300">{perDay(cap60.price, 30)}</td>
             </tr>
-            <tr class="bg-emerald-950/20">
-              <td class="py-3 px-3 font-semibold text-white">Gastric Dissolution Time</td>
-              <td class="py-3 px-3 font-bold text-emerald-300 bg-emerald-900/20">12 to 15 minutes (in 37°C water)</td>
-              <td class="py-3 px-3">5 to 8 minutes (Shell ruptures)</td>
-              <td class="py-3 px-3">&lt; 2 minutes (Instant)</td>
-              <td class="py-3 px-3 text-red-300">90 to 180 minutes (Heavy glaze)</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-3 font-semibold text-white">Taste &amp; Odor Profile</td>
-              <td class="py-3 px-3 font-bold text-emerald-300 bg-emerald-900/20">Mild earthy (Swallowed fast)</td>
-              <td class="py-3 px-3">100% Odorless &amp; Tasteless</td>
-              <td class="py-3 px-3">Strong seaweed / marine note</td>
-              <td class="py-3 px-3 text-red-300">Chalky, chemical aftertaste</td>
-            </tr>
-            <tr class="bg-emerald-950/20">
-              <td class="py-3 px-3 font-semibold text-white">Dehydration Temperature</td>
-              <td class="py-3 px-3 font-bold text-emerald-300 bg-emerald-900/20">Sub-40°C Cryo Solar Drying</td>
-              <td class="py-3 px-3">Sub-40°C Cryo Solar Drying</td>
-              <td class="py-3 px-3">Variable (Often oxidized)</td>
-              <td class="py-3 px-3 text-red-300">160°C–200°C Industrial Spray Drying</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-3 font-semibold text-white">Phycocyanin Integrity</td>
-              <td class="py-3 px-3 font-bold text-emerald-300 bg-emerald-900/20">Preserved Active Antioxidant</td>
-              <td class="py-3 px-3">Preserved Active Antioxidant</td>
-              <td class="py-3 px-3">Moderately degraded by light</td>
-              <td class="py-3 px-3 text-red-300">Denatured (Burnt brownish tone)</td>
-            </tr>
-            <tr class="bg-emerald-950/20">
-              <td class="py-3 px-3 font-semibold text-white">Daily Protocol Cost (India)</td>
-              <td class="py-3 px-3 font-bold text-emerald-300 bg-emerald-900/20">₹9.16 – ₹11.66 / day</td>
-              <td class="py-3 px-3">₹14.97 – ₹17.50 / day</td>
-              <td class="py-3 px-3">₹10.50 / day</td>
-              <td class="py-3 px-3 text-red-300">₹15.00 – ₹25.00 / day</td>
-            </tr>
+            {powderListed && (
+              <tr>
+                <td class="py-3 px-3 text-white font-semibold">Powder</td><td class="py-3 px-3">100 g pouch</td><td class="py-3 px-3">As on label</td><td class="py-3 px-3">As on label</td>
+                <td class="py-3 px-3">{powder.title}, {formatINR(powder.price)}</td><td class="py-3 px-3">—</td>
+              </tr>
+            )}
           </tbody>
         </table>
-
-        <!-- Deep Industry Note -->
-        <div class="mt-6 p-4 bg-black/40 border border-white/5 rounded-xl text-xs sm:text-sm text-gray-300 leading-relaxed">
-          <strong class="text-amber-400">Why do 80% of commercial tablets in India smell burnt and cause constipation?</strong><br/>
-          Commercial manufacturers face a major manufacturing hurdle: pure spirulina powder contains 60%+ natural proteins and intracellular lipids. When fed into high-speed rotary tablet machines running at 50,000 tablets per hour, pure spirulina sticks to the steel dies and jams the punches. To prevent this, commercial brands add <strong>PVP K30 (a synthetic plastic glue)</strong>, <strong>Magnesium Stearate</strong>, and <strong>industrial talcum powder (INS 553b)</strong> as lubricants. Furthermore, they dry their crop in industrial spray-dry towers at 160°C to 200°C, which scorches the heat-sensitive C-Phycocyanin and oxidizes fatty acids, producing a foul, burnt, rotten-egg stench.
-        </div>
-      </article>
-
-      <!-- ========================================================================= -->
-      <!-- SECTION 3: THE 5-MINUTE KITCHEN WATER TEST (DIY HOME EXPERIMENT) -->
-      <!-- ========================================================================= -->
-      <article class="bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-2 flex items-center gap-2">
-          <span class="text-emerald-400">2.</span> The 5-Minute Kitchen Water Test: Detect Synthetic Talc at Home
-        </h2>
-        <p class="text-xs sm:text-sm text-gray-400 mb-6">
-          You do not need a laboratory spectrometer to verify whether your spirulina tablet is 100% pure botanical biomass or loaded with chemical fillers. You only need a clean transparent glass and warm drinking water:
-        </p>
-
-        <div class="space-y-4 text-sm mb-6">
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4 flex items-start gap-4">
-            <span class="w-7 h-7 shrink-0 rounded-full bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center text-xs border border-emerald-500/40">1</span>
-            <div>
-              <h3 class="font-bold text-emerald-400 text-base mb-1">Step 1: Prepare Warm Drinking Water (37°C–40°C)</h3>
-              <p class="text-gray-300 text-xs sm:text-sm leading-relaxed">
-                Fill a transparent glass with approximately 150 ml of lukewarm water. This replicates the natural internal temperature of your human stomach.
-              </p>
-            </div>
-          </div>
-
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4 flex items-start gap-4">
-            <span class="w-7 h-7 shrink-0 rounded-full bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center text-xs border border-emerald-500/40">2</span>
-            <div>
-              <h3 class="font-bold text-emerald-400 text-base mb-1">Step 2: Submerge One Tablet Without Stirring</h3>
-              <p class="text-gray-300 text-xs sm:text-sm leading-relaxed">
-                Drop exactly one tablet into the center of the water. Do NOT shake, stir with a spoon, or crush the pill. Allow natural surface physics and water tension to operate.
-              </p>
-            </div>
-          </div>
-
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4 flex items-start gap-4">
-            <span class="w-7 h-7 shrink-0 rounded-full bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center text-xs border border-emerald-500/40">3</span>
-            <div>
-              <h3 class="font-bold text-emerald-400 text-base mb-1">Step 3: Observe Dispersal at Minute 3 and Minute 15</h3>
-              <p class="text-gray-300 text-xs sm:text-sm leading-relaxed">
-                Look closely at the water clarity, the disintegration speed, and specifically inspect the very bottom of the glass for foreign sediment.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Result Interpretation Comparison -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-          <div class="bg-emerald-950/30 border border-emerald-500/40 rounded-xl p-4">
-            <h4 class="font-bold text-emerald-300 text-base mb-2">✓ Grade A: Authentic Cold-Compressed (Sujata)</h4>
-            <ul class="text-gray-300 space-y-2 leading-relaxed">
-              <li>• <strong>At 3 Mins:</strong> Surface blooms like an emerald-green cloud in slow motion.</li>
-              <li>• <strong>At 12–15 Mins:</strong> The tablet softens completely into a uniform, natural microalgae suspension.</li>
-              <li>• <strong>Bottom of Glass:</strong> <strong class="text-emerald-400">100% Clean!</strong> Zero white chalk, zero gritty sand, and zero chemical oily film on top.</li>
-            </ul>
-          </div>
-
-          <div class="bg-red-950/20 border border-red-500/40 rounded-xl p-4">
-            <h4 class="font-bold text-red-300 text-base mb-2">✗ Grade D: Adulterated Commercial Pills (Market)</h4>
-            <ul class="text-gray-300 space-y-2 leading-relaxed">
-              <li>• <strong>At 30+ Mins:</strong> Remains a rock-hard stone pebble; water cannot penetrate the synthetic binder.</li>
-              <li>• <strong>Crushing:</strong> Breaks into sharp gritty chunks under a spoon.</li>
-              <li>• <strong>Bottom of Glass:</strong> <strong class="text-red-400">Thick White Chalk Layer!</strong> That white sludge is insoluble pharmaceutical talc (INS 553b) and magnesium stearate that causes gastric bloating.</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
-      <!-- ========================================================================= -->
-      <!-- SECTION 3: DEEP DIVE FORM BY FORM -->
-      <!-- ========================================================================= -->
-      <article class="bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-2 flex items-center gap-2">
-          <span class="text-amber-400">3.</span> Form-by-Form Deep Dive: Biological &amp; Lifestyle Breakdown
-        </h2>
-        <p class="text-xs sm:text-sm text-gray-400 mb-6">
-          Understanding the specific physiological advantages of each format:
-        </p>
-
-        <div class="space-y-6 text-sm">
-          
-          <!-- Deep Dive: Tablets -->
-          <div class="bg-black/30 border border-white/5 rounded-xl p-5">
-            <h3 class="font-bold text-emerald-400 text-base mb-2">A. Cold-Compressed Tablets: Best Value for Daily Protein and Iron</h3>
-            <div class="text-gray-300 text-xs sm:text-sm leading-relaxed space-y-3">
-              <p>
-                Anaemia is common in India: the National Family Health Survey (NFHS-5, 2019–21) found 57% of women aged 15–49 to be anaemic. If you have been diagnosed, follow your doctor's treatment plan. Spirulina is a food that adds natural iron and protein to your diet; it is not a replacement for prescribed iron.
-              </p>
-              <p>
-                Pure <a href="/product/sujata-spirulina-tablets" class="text-emerald-300 underline underline-offset-2 hover:text-amber-300">cold-compressed spirulina tablets</a> deliver <strong>290.89 mg/kg of natural non-heme iron</strong> (Lilaba NABL Report #LAL-NN-131125023) as part of a whole food that also provides 62.39% plant protein.
-              </p>
-              <p>
-                Moreover, tablets allow <strong>flexible micro-dosing</strong>: take 2 tablets (1,000 mg) on normal desk-work days, or scale to 4 tablets during intensive travel, physical workouts, or seasonal recovery.
-              </p>
-            </div>
-          </div>
-
-          <!-- Deep Dive: Capsules & Vegetarian Alert -->
-          <div class="bg-black/30 border border-white/5 rounded-xl p-5">
-            <h3 class="font-bold text-amber-400 text-base mb-2">B. Vegetarian Capsules: The Odorless Algae Bypass &amp; Animal Gelatin Alert</h3>
-            <div class="text-gray-300 text-xs sm:text-sm leading-relaxed space-y-3">
-              <div class="bg-amber-950/40 border-l-4 border-amber-400 p-3 rounded-r-lg mb-3">
-                <strong class="text-amber-300">Crucial Alert for Pure Vegetarians, Jains &amp; Sanatanis:</strong><br/>
-                Many capsules sold in Indian pharmacies are made of <strong>gelatin</strong>, which comes from animal bones and skin. If you are vegetarian, check that the label says HPMC or pullulan.
-              </div>
-              <p>
-                Always verify that your capsules are certified <strong>100% Vegetarian HPMC (Hydroxypropyl Methylcellulose) or Pullulan Plant Capsules</strong>. <a href="/product/sujata-spirulina-capsules" class="text-emerald-300 underline underline-offset-2 hover:text-amber-300">Sujata Nutrilive spirulina capsules</a> use plant cellulose derived from pine tree bark and fermented tapioca, certified 100% free of animal DNA, preservatives, and phthalates.
-              </p>
-              <p>
-                Capsules suit people with a sensitive gag reflex or who dislike the taste of algae. If you are pregnant, breastfeeding or have a digestive condition, check with your doctor before starting any supplement.
-              </p>
-            </div>
-          </div>
-
-          <!-- Deep Dive: Powder -->
-          <div class="bg-black/30 border border-white/5 rounded-xl p-5">
-            <h3 class="font-bold text-blue-400 text-base mb-2">C. Raw Biomass Powder: Why 90% of Indian Buyers Abandon It</h3>
-            <div class="text-gray-300 text-xs sm:text-sm leading-relaxed space-y-3">
-              <p>
-                Raw powder represents the purest physical form of spirulina, but it has the highest consumer drop-off rate in India. Spirulina powder is hydrophobic—it resists dissolving in plain water, clumping into unpalatable dark green spheres that float on top. Drinking it plain also stains your teeth and tongue a vivid dark blue-green for hours due to its concentrated natural phycocyanin pigment.
-              </p>
-              <p>
-                <em>The Golden Rule:</em> Only purchase powder if you own an electric blender and regularly blend it into fruit smoothies, protein shakes, or homemade spiced mint buttermilk (chaas). Our own powder is out of stock right now; if you do not blend, <a href="/product/sujata-spirulina-tablets" class="text-emerald-300 underline underline-offset-2 hover:text-amber-300">spirulina tablets</a> are the lowest-cost option per day.
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </article>
-
-      <p class="text-sm text-gray-400 text-center">
-        Decided? <a href="#choose-your-format" class="text-emerald-300 underline underline-offset-2">Compare the three formats with live prices</a>, or read
-        <a href="/learn/best-spirulina-brand-in-india" class="text-emerald-300 underline underline-offset-2">how Sujata compares with other Indian spirulina brands</a>.
-      </p>
-
-      <!-- ========================================================================= -->
-      <!-- SECTION 4: MASTER BRAND BENCHMARKING (OBJECTIVE AUDIT) -->
-      <!-- ========================================================================= -->
-      <article class="bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl overflow-x-auto">
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-2 flex items-center gap-2">
-          <span class="text-emerald-400">4.</span> Objective Indian Brand Audit: Benchmarking the Market
-        </h2>
-        <p class="text-xs sm:text-sm text-gray-400 mb-6">
-          Evaluating the actual manufacturing standards, excipients, and lab transparency of major spirulina players in India:
-        </p>
-
-        <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[650px]">
-          <thead>
-            <tr class="border-b border-emerald-800 text-emerald-400 uppercase tracking-wider text-[11px] bg-black/40">
-              <th class="py-3 px-3">Brand &amp; Cultivation Origin</th>
-              <th class="py-3 px-3">Drying Technology</th>
-              <th class="py-3 px-3">Chemical Binders Disclosed</th>
-              <th class="py-3 px-3">Heavy Metals (source)</th>
-              <th class="py-3 px-3 text-right">Daily Cost</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-emerald-950/60 text-gray-300">
-            <!-- Sujata -->
-            <tr class="bg-emerald-950/30 font-medium text-white border-l-4 border-emerald-500">
-              <td class="py-3 px-3">
-                <div class="font-bold text-emerald-300">Sujata Nutrilive</div>
-                <div class="text-[10px] text-gray-300">Contract-grown in closed hydro-domes, Surat</div>
-              </td>
-              <td class="py-3 px-3 text-emerald-300 font-bold">Sub-40°C Cryo-Dehydration</td>
-              <td class="py-3 px-3 text-emerald-300 font-bold">0% Binders (Zero Talc / Stearate)</td>
-              <td class="py-3 px-3 text-emerald-300 font-bold">Lead &lt; 0.01 ppm (manufacturer CoA; capsules &amp; powder)</td>
-              <td class="py-3 px-3 text-right font-black text-emerald-300">₹9.16 – ₹11.66</td>
-            </tr>
-
-            <!-- Parry -->
-            <tr>
-              <td class="py-3 px-3 font-semibold">
-                <div class="text-white">Parry Nutraceuticals</div>
-                <div class="text-[10px] text-gray-400">Export Standard Farm</div>
-              </td>
-              <td class="py-3 px-3">Industrial Spray-Drying</td>
-              <td class="py-3 px-3">Direct Organic Compression</td>
-              <td class="py-3 px-3">FSSAI Certified (&lt; 2.5 ppm)</td>
-              <td class="py-3 px-3 text-right font-bold text-gray-300">₹14.00 – ₹18.00</td>
-            </tr>
-
-            <!-- Organic India -->
-            <tr>
-              <td class="py-3 px-3 font-semibold">
-                <div class="text-white">Organic India</div>
-                <div class="text-[10px] text-gray-400">Herbal Brand</div>
-              </td>
-              <td class="py-3 px-3">Spray Dehydration</td>
-              <td class="py-3 px-3">~0.3% Silicon Dioxide (INS 551) in Tabs</td>
-              <td class="py-3 px-3">Certified Organic Safe</td>
-              <td class="py-3 px-3 text-right font-bold text-gray-300">₹15.00 – ₹17.00</td>
-            </tr>
-
-            <!-- Carbamide Forte -->
-            <tr>
-              <td class="py-3 px-3 font-semibold">
-                <div class="text-red-300">Carbamide Forte</div>
-                <div class="text-[10px] text-gray-400">Mass-Market White Label</div>
-              </td>
-              <td class="py-3 px-3">High-Speed Industrial</td>
-              <td class="py-3 px-3 text-red-300">PVP K30, Talc, Magnesium Stearate</td>
-              <td class="py-3 px-3">Standard FSSAI Compliant</td>
-              <td class="py-3 px-3 text-right font-bold text-gray-400">₹7.00 – ₹10.00</td>
-            </tr>
-          </tbody>
-        </table>
-      </article>
-
-      <!-- ========================================================================= -->
-      <!-- SECTION 5: THE DAILY INDIAN PROTOCOL (CHAI, BREAKFAST & MEDICINES) -->
-      <!-- ========================================================================= -->
-      <article class="bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-2 flex items-center gap-2">
-          <span class="text-amber-400">5.</span> The Daily Indian Protocol: Timing, Morning Chai &amp; Medicines
-        </h2>
-        <p class="text-xs sm:text-sm text-gray-400 mb-6">
-          Even the purest spirulina is best consumed thoughtfully alongside Indian meals. Follow these evidence-based rules:
-        </p>
-
-        <div class="space-y-4 text-sm">
-          
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-amber-400 text-base mb-1 flex items-center gap-2">
-              <span>☕</span> 1. The 60-Minute Indian Chai Separation Rule
-            </h3>
-            <p class="text-gray-300 text-xs sm:text-sm leading-relaxed">
-              Never swallow spirulina with your morning milk tea (chai) or filter coffee. The <strong>tannins and chlorogenic acid</strong> in tea bind tightly to non-heme plant iron, forming an insoluble chelate that blocks iron absorption in your gut by up to <strong>60% to 75%</strong>. Always maintain a strict 45-to-60-minute gap between morning tea and your spirulina intake.
-            </p>
-          </div>
-
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-emerald-400 text-base mb-1 flex items-center gap-2">
-              <span>🍋</span> 2. The Vitamin C Bio-Absorption Multiplier
-            </h3>
-            <p class="text-gray-300 text-xs sm:text-sm leading-relaxed">
-              Take your spirulina with lukewarm water containing a few drops of freshly squeezed lemon juice, or eat a vitamin C source such as amla or citrus with that meal: vitamin C increases iron absorption from plant foods.
-            </p>
-          </div>
-
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <h3 class="font-bold text-sky-400 text-base mb-1 flex items-center gap-2">
-              <span>💊</span> 3. Managing Daily Prescription Medicines
-            </h3>
-            <ul class="text-gray-300 text-xs sm:text-sm space-y-2 leading-relaxed">
-              <li>• <strong>Thyroid Medication (Thyronorm / Eltroxin):</strong> Take your thyroid medicine first thing in the morning on an empty stomach with plain water. Wait a full 60 minutes before having breakfast and taking spirulina.</li>
-              <li>• <strong>Diabetes Medication (Metformin):</strong> Safe to take 20–30 minutes after your post-breakfast medicine. Helps stabilize post-meal glucose spikes naturally.</li>
-              <li>• <strong>High Blood Pressure:</strong> 100% safe alongside standard antihypertensives; phycocyanin naturally supports endothelial arterial relaxation.</li>
-            </ul>
-          </div>
-
-        </div>
-      </article>
-
-      <!-- Spirulina + Sea Buckthorn combos (live prices) -->
-      <section aria-labelledby="combo-heading" class="rounded-2xl border border-amber-500/30 bg-[#0A1A12] p-5 sm:p-8 shadow-xl">
-        <h2 id="combo-heading" class="text-xl sm:text-2xl font-serif font-bold text-white mb-1">Pair it with Sea Buckthorn</h2>
-        <p class="text-sm text-gray-300">Spirulina covers protein and iron; <a href="/product/sujata-sea-buckthorn-capsules" class="text-emerald-300 underline underline-offset-2">sea buckthorn capsules</a> (500 mg extract each) can join the same routine. Both combos cost less than buying the two separately.</p>
-        <LearnBuyCard handle="sujata-spirulina-sea-buckthorn-combo-pack" placement="tvc-combo-capsules" badge="Bestseller · capsule combo" heading="Spirulina Capsules + Sea Buckthorn Combo" />
-        <LearnBuyCard handle="sujata-spirulina-sea-buckthorn-combo" placement="tvc-combo-tablets" compact={true} heading="Spirulina Tablets + Sea Buckthorn Combo" />
       </section>
 
-      <!-- ========================================================================= -->
-      <!-- SECTION 7: FREQUENTLY ASKED QUESTIONS (FAQPAGE SCHEMA BACKED) -->
-      <!-- ========================================================================= -->
-      <section class="bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <div class="flex items-center gap-2 mb-2 text-xs font-black tracking-widest text-emerald-400 uppercase">
-          <span>💬</span>
-          <span>Frequently Asked Questions</span>
-        </div>
-        <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-6">
-          Everything You Need to Know Before Deciding
-        </h2>
+      <section class={card}>
+        <h2 class={h2}>How to compare any brand's tablets or capsules</h2>
+        <ol class="space-y-3 text-sm text-gray-300 list-decimal pl-5">
+          <li><strong class="text-white">Read the composition line.</strong> It should state mg of spirulina per tablet or capsule and any declared excipients (for example silicon dioxide or magnesium stearate). Excipients are permitted in food supplements; you just want to know what you are paying for.</li>
+          <li><strong class="text-white">Work out spirulina per day.</strong> mg per unit × units per day at the label dose. A 2,000 mg "per serving" claim may mean 4 tablets.</li>
+          <li><strong class="text-white">Work out cost per day.</strong> Price ÷ days the bottle lasts at the label dose.</li>
+          <li><strong class="text-white">Check the capsule shell.</strong> Vegetarian (HPMC or pullulan) or gelatin.</li>
+          <li><strong class="text-white">Ask for the lab report.</strong> A report number from a NABL-accredited lab, and for heavy metals, who issued the result.</li>
+        </ol>
+      </section>
 
-        <div class="space-y-4 text-sm">
-          <details class="bg-black/30 border border-white/5 rounded-xl p-4 cursor-pointer group">
-            <summary class="font-bold text-emerald-300 text-sm sm:text-base list-none flex items-center justify-between">
-              <span>Are Spirulina tablets better than capsules or powder?</span>
-              <span class="text-emerald-500 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm mt-3 pt-3 border-t border-white/5">
-              For 80% of Indian consumers, 100% cold-compressed tablets are the superior choice because they deliver maximum active biomass without chemical capsule shells at the lowest daily routine cost (₹9.16 to ₹11.66 per day). Vegetarian capsules are recommended if you have a strong gag reflex or dislike the natural algae scent, while powder is best restricted to daily fruit smoothie or buttermilk blends.
-            </p>
-          </details>
-
-          <details class="bg-black/30 border border-white/5 rounded-xl p-4 cursor-pointer group">
-            <summary class="font-bold text-emerald-300 text-sm sm:text-base list-none flex items-center justify-between">
-              <span>How do I know if my Spirulina tablets contain harmful chemical binders or talc?</span>
-              <span class="text-emerald-500 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm mt-3 pt-3 border-t border-white/5">
-              Perform the 5-Minute Kitchen Water Test: Drop one tablet in lukewarm water (37°C). A 100% pure cold-compressed tablet (like Sujata) softens and completely disperses into a uniform green liquid within 12 to 15 minutes with zero white sediment. Tablets loaded with industrial talcum powder (INS 553b) or plastic binders (PVP K30) stay rock-hard for 30+ minutes and leave a gritty white chalk deposit at the bottom of the glass.
-            </p>
-          </details>
-
-          <details class="bg-black/30 border border-white/5 rounded-xl p-4 cursor-pointer group">
-            <summary class="font-bold text-emerald-300 text-sm sm:text-base list-none flex items-center justify-between">
-              <span>Can pure vegetarians and Jains safely consume Spirulina capsules in India?</span>
-              <span class="text-emerald-500 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm mt-3 pt-3 border-t border-white/5">
-              Only if the label explicitly certifies '100% Vegetarian HPMC or Pullulan Plant Capsules'. Many pharmacy capsules are made from gelatin, which is an animal product, so check the label. Sujata Nutrilive capsules use a plant-based shell.
-            </p>
-          </details>
-
-          <details class="bg-black/30 border border-white/5 rounded-xl p-4 cursor-pointer group">
-            <summary class="font-bold text-emerald-300 text-sm sm:text-base list-none flex items-center justify-between">
-              <span>Why does cheap commercial Spirulina smell burnt or like rotten fish?</span>
-              <span class="text-emerald-500 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm mt-3 pt-3 border-t border-white/5">
-              Commercial industrial processors flash-dry harvested algae in spray-drying towers at 160°C to 200°C to save time. This extreme heat scorches delicate C-Phycocyanin antioxidants and oxidizes fragile plant lipids, producing a burnt, foul, or fishy stench. Farm-fresh, sub-40°C cryo-dehydrated spirulina smells mild, grassy, and clean like dried green tea leaves.
-            </p>
-          </details>
-
-          <details class="bg-black/30 border border-white/5 rounded-xl p-4 cursor-pointer group">
-            <summary class="font-bold text-emerald-300 text-sm sm:text-base list-none flex items-center justify-between">
-              <span>What is the best time and way to take Spirulina with an Indian diet?</span>
-              <span class="text-emerald-500 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm mt-3 pt-3 border-t border-white/5">
-              Take 2 tablets or 1 capsule in the morning with a full glass of lukewarm water 20 to 30 minutes after a nutritious breakfast. Crucially, maintain a strict 45 to 60-minute gap from morning milk tea (chai) or coffee, as tannins in tea block iron absorption by up to 60%. Vitamin C helps the body absorb plant iron, so a squeeze of fresh lemon in your breakfast helps.
-            </p>
-          </details>
-
-          <details class="bg-black/30 border border-white/5 rounded-xl p-4 cursor-pointer group">
-            <summary class="font-bold text-emerald-300 text-sm sm:text-base list-none flex items-center justify-between">
-              <span>Will Spirulina cause constipation or black stool like allopathic iron tablets?</span>
-              <span class="text-emerald-500 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm mt-3 pt-3 border-t border-white/5">
-              No. Allopathic iron supplements contain synthetic ferrous sulfate, which irritates the intestinal lining, causing nausea, black stools, and severe constipation. In contrast, pure Spirulina delivers 290.89 mg/kg of bio-available non-heme natural iron chelated to natural phytobiliproteins, absorbing gently in the duodenum without gastric distress or constipation.
-            </p>
-          </details>
+      <section id="choose-your-format" class={card}>
+        <h2 class={h2}>Choose your format and order</h2>
+        <div class="space-y-6">
+          <LearnBuyCard handle="sujata-spirulina-tablets" variantIndex={1} placement="tvc-format-tablets" badge="Lowest cost per day" heading="Spirulina Tablets (500mg)" pitch="1 to 2 tablets twice a day with water. 60 or 120 tablets." />
+          <LearnBuyCard handle="sujata-spirulina-capsules" placement="tvc-format-capsules" badge="No taste" heading="Spirulina Veg Capsules (500mg)" pitch="Vegetarian capsule shell. 1 capsule twice a day." />
+          {powderListed && <LearnBuyCard handle="sujata-spirulina-powder" placement="tvc-format-powder" badge="For daily blenders" heading="Spirulina Powder (100g)" pitch="Mix into smoothies, chaas or juice." />}
         </div>
       </section>
 
+      <section class={card}>
+        <h2 class={h2}>Pair it with sea buckthorn</h2>
+        <div class="space-y-6">
+          <LearnBuyCard handle="sujata-spirulina-sea-buckthorn-combo-pack" placement="tvc-combo-capsules" badge="Capsule combo" heading="Spirulina Capsules + Sea Buckthorn Combo" />
+          <LearnBuyCard handle="sujata-spirulina-sea-buckthorn-combo" placement="tvc-combo-tablets" compact={true} heading="Spirulina Tablets + Sea Buckthorn Combo" />
+        </div>
+      </section>
+
+      <section class={card}>
+        <h2 class={h2}>Frequently asked questions</h2>
+        <div class="space-y-4 text-sm">
+          {faqs.map((f) => (
+            <details class="bg-black/30 border border-white/5 rounded-xl p-4 cursor-pointer group">
+              <summary class="font-bold text-emerald-300 text-sm list-none flex items-center justify-between"><span>{f.q}</span><span class="text-emerald-500 group-open:rotate-180 transition-transform">▼</span></summary>
+              <p class="text-gray-300 text-xs sm:text-sm mt-3 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+        <p class="mt-4 text-xs text-gray-400">Full reports: <a href="/science" class="text-emerald-400 underline">Science &amp; lab report page</a>.</p>
+      </section>
+
+      <footer class="text-center py-6 text-xs text-gray-500 border-t border-emerald-950">
+        <p>Written by the {EDITORIAL_TEAM.name}. Sujata Nutrilive sells the products named on this page.</p>
+        <p class="mt-1">FSSAI Central License {BRAND_CONFIG.fssaiNumber}. Food supplements, not medicines. Not intended to diagnose, treat, cure or prevent any disease.</p>
+      </footer>
     </div>
   </main>
 
