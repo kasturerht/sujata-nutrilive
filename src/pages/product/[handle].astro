@@ -155,12 +155,12 @@ const {
 const productLocalGalleryMap: Record<string, Array<{ url: string; altText: string }>> = {
   'sujata-spirulina-powder': [
     { url: '/products/sujata-spirulina-powder-pouch.jpg', altText: 'Sujata Pure Spirulina Powder Pouch' },
-    { url: '/products/sujata-spirulina-powder-energy-vitality.jpg', altText: 'Energy Stamina Mental Clarity' },
+    { url: '/products/sujata-spirulina-powder-energy-vitality.jpg', altText: 'Sujata Spirulina Powder' },
     { url: '/products/sujata-spirulina-powder-how-to-use.jpg', altText: 'How to Use Spirulina Powder' }
   ],
   'spirulin-powder': [
     { url: '/products/sujata-spirulina-powder-pouch.jpg', altText: 'Sujata Pure Spirulina Powder Pouch' },
-    { url: '/products/sujata-spirulina-powder-energy-vitality.jpg', altText: 'Energy Stamina Mental Clarity' },
+    { url: '/products/sujata-spirulina-powder-energy-vitality.jpg', altText: 'Sujata Spirulina Powder' },
     { url: '/products/sujata-spirulina-powder-how-to-use.jpg', altText: 'How to Use Spirulina Powder' }
   ],
   'sujata-spirulina-tablets': [
@@ -200,16 +200,10 @@ const productLocalGalleryMap: Record<string, Array<{ url: string; altText: strin
   ],
   'sujata-spirulina-facewash': [
     { url: '/products/sujata-spirulina-facewash-bottle.jpg', altText: 'Sujata Spirulina Face Wash 100ml' },
-    { url: '/products/sujata-spirulina-facewash-antioxidant.jpg', altText: 'Antioxidant & Deep Pore Cleansing' },
-    { url: '/products/sujata-spirulina-facewash-exfoliation.jpg', altText: 'Deep Cleansing & Oil Control' },
     { url: '/products/sujata-spirulina-facewash-how-to-use.jpg', altText: 'How to Use Face Wash 3 Steps' },
-    { url: '/products/sujata-spirulina-facewash-lifestyle.jpg', altText: 'Refresh Your Skin' },
-    { url: '/products/sujata-spirulina-facewash-benefits.jpg', altText: 'Top Benefits of Spirulina Face Wash' }
   ],
   'sujata-spirulina-facepack-powder': [
     { url: '/products/sujata-spirulina-facepack-pouch.jpg', altText: 'Sujata Spirulina Face Pack Powder 50g' },
-    { url: '/products/sujata-spirulina-facepack-glow.jpg', altText: 'Glow Naturally with Spirulina' },
-    { url: '/products/sujata-spirulina-facepack-acne.jpg', altText: 'Fights Acne and Pimples' },
     { url: '/products/sujata-spirulina-facepack-how-to-use.jpg', altText: 'How to Use Spirulina Face Pack' }
   ],
   'sujata-spiruglow-bath-soap': [
@@ -218,7 +212,6 @@ const productLocalGalleryMap: Record<string, Array<{ url: string; altText: strin
   ],
   'sujata-spirulina-korean-cream': [
     { url: '/products/sujata-spirulina-korean-cream-jar.jpg', altText: 'Sujata Spirulina Korean Cream 50g' },
-    { url: '/products/sujata-spirulina-korean-cream-spots-tan.jpg', altText: 'Sujata Spirulina Korean Cream' }
   ],
   'sujata-bridal-whitening-cream': [
     { url: '/products/sujata-bridal-whitening-cream-jar.jpg', altText: 'Sujata Bridal Radiance Cream 50g jar' },
@@ -226,14 +219,9 @@ const productLocalGalleryMap: Record<string, Array<{ url: string; altText: strin
   ],
   'sujata-spirulina-coconut-hair-oil': [
     { url: '/products/sujata-spirulina-hair-oil-bottle.png', altText: 'Sujata Spirulina & Coconut Hair Oil 50ml' },
-    { url: '/products/sujata-spirulina-hair-oil-scalp.jpg', altText: 'Scalp Nourishment & Hair Fall' },
-    { url: '/products/sujata-spirulina-hair-oil-frizz.jpg', altText: 'Frizz & Heat Damage Solution' },
-    { url: '/products/sujata-spirulina-hair-oil-ingredients.jpg', altText: 'Pure Ingredients Biotin Vitamin E' }
   ],
   'sujata-spirushine-shampoo-conditioner': [
     { url: '/products/sujata-spirushine-shampoo-bottle.jpg', altText: 'Sujata SpiruShine 2-in-1 Shampoo 100ml' },
-    { url: '/products/sujata-spirushine-shampoo-formula.jpg', altText: 'Shampoo with Conditioner Formula' },
-    { url: '/products/sujata-spirushine-shampoo-benefits.jpg', altText: 'Strengthens Hair Deep Hydration' },
     { url: '/products/sujata-spirushine-shampoo-how-to-use.jpg', altText: 'How to Use SpiruShine Shampoo' }
   ],
   'sujata-spirulina-sea-buckthorn-combo': [
@@ -242,7 +230,7 @@ const productLocalGalleryMap: Record<string, Array<{ url: string; altText: strin
     { url: '/products/sujata-sea-buckthorn-capsules-bottle.jpg', altText: 'Sujata Sea Buckthorn Capsules 60 Count' },
   ],
   'sujata-spirulina-sea-buckthorn-combo-pack': [
-    { url: '/products/sujata-combo-spirulina-sea-buckthorn-transparent.webp', altText: 'Sujata Spirulina Capsules + Sea Buckthorn Capsules Vitality Protocol' },
+    { url: '/products/sujata-combo-spirulina-sea-buckthorn-transparent.webp', altText: 'Sujata Spirulina Capsules + Sea Buckthorn Capsules Combo' },
     { url: '/products/sujata-spirulina-capsules-bottle.jpg', altText: 'Sujata Spirulina 100% Veg Capsules' },
     { url: '/products/sujata-sea-buckthorn-capsules-bottle.jpg', altText: 'Sujata Sea Buckthorn Capsules' },
   ]
@@ -267,7 +255,10 @@ if (images.length === 0) {
   }
 }
 // Shopify still holds the rustic sea buckthorn poster (AI watermark + health-claim overlay); never render it.
-images = images.filter((img: any) => !/sea-buckthorn-capsules-rustic/i.test(img?.url || ''));
+// Claim-bearing infographics (checked by eye 05-12-2026: acne, detox, organic, tan/spot, hair-growth,
+// dandruff and repair overlays). The files stay in Shopify; the site never renders them.
+const BLOCKED_IMAGE_RE = /sea-buckthorn-capsules-rustic|facepack-(?:acne|glow)|facewash-(?:antioxidant|benefits|exfoliation|lifestyle)|korean-cream-spots-tan|hair-oil-(?:ingredients|scalp|frizz)|spirushine-shampoo-(?:benefits|formula)/i;
+images = images.filter((img: any) => !BLOCKED_IMAGE_RE.test(img?.url || ''));
 const isSeaBuckthornPdp = /^(sujata-)?sea-buckthorn-capsules$/.test((handle || '').toLowerCase());
 const primaryImage = images[0];
 // Shopify CDN serves resized images via ?width=; originals are up to 2000px / 600 KB.
