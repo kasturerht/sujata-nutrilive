@@ -188,7 +188,7 @@ const RULES = [
   // "dry spirulina below 40 °C" stays allowed.
   {
     id: 'unverified-process-claim',
-    pattern: /hydro[\s-]*domes?|हायड्रो[\s-]*डोम|\bcryo|क्रायो|sub[\s-]*40\b|सब[\s-]*४०/i,
+    pattern: /hydro[\s-]*domes?|हा[यइ]ड्रो[\s-]*डोम|\bcryo|क्रायो|sub[\s-]*40\b|सब[\s-]*४०/i,
     why: 'Cultivation-structure or drying-temperature claim with no supporting document (owner decision 05-12-2026).',
     scanRaw: true
   },

@@ -40,6 +40,7 @@ const mustFlag = [
   ['mr omega7 figure', 'ओमेगा ७ (३२-३८%), नैसर्गिक आयर्न'],
   ['hydro dome', 'Sujata spirulina is grown in closed hydro-domes.'],
   ['mr hydro dome', 'सुजाता स्पिरुलिना हे बंद हायड्रो-डोम्समध्ये पिकवले जाते.'],
+  ['hi hydro dome', 'सुजाता स्पिरुलिना बंद हाइड्रो-डोम में उगाया जाता है।'],
   ['sub-40', 'Dried with sub-40°C cold airflow.'],
   ['cryo', 'Pure cryo-milled spirulina powder.'],
   ['self ranking', 'Sujata Nutrilive is ranked as the #1 best spirulina brand in India.'],

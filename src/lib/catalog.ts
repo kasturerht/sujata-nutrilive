@@ -56,7 +56,7 @@ const FALLBACK: Record<string, CatalogProduct> = {
     variants: [v('52738358083716', '60 Capsules (30 Days)', 649, 699)]
   },
   'sujata-moringa-powder': {
-    handle: 'sujata-moringa-powder', title: 'Sujata Natural Moringa Leaf Powder (100g Pouch - Detox & Cleanse)', shortTitle: 'Moringa Leaf Powder',
+    handle: 'sujata-moringa-powder', title: 'Sujata Natural Moringa Leaf Powder (100g Pouch)', shortTitle: 'Moringa Leaf Powder',
     image: 'https://cdn.shopify.com/s/files/1/1025/6151/3604/files/Gemini_Generated_Image_u22nm9u22nm9u22n.png', url: '/product/sujata-moringa-powder',
     variants: [v('52738358116484', '100g Pouch', 249, 299)]
   },
@@ -66,7 +66,7 @@ const FALLBACK: Record<string, CatalogProduct> = {
     variants: [v('52738358149252', '100ml', 199, 249)]
   },
   'sujata-spirulina-facepack-powder': {
-    handle: 'sujata-spirulina-facepack-powder', title: 'Sujata Spirulina Face Pack Powder (50g Pouch - Detox & Glow)', shortTitle: 'Spirulina Face Pack',
+    handle: 'sujata-spirulina-facepack-powder', title: 'Sujata Spirulina Face Pack Powder (50g Pouch)', shortTitle: 'Spirulina Face Pack',
     image: 'https://cdn.shopify.com/s/files/1/1025/6151/3604/files/sujata-spirulina-facepack-pouch.jpg', url: '/product/sujata-spirulina-facepack-powder',
     variants: [v('52738358182020', '50g Pouch', 199, 249)]
   },
