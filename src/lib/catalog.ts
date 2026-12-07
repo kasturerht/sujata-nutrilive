@@ -136,11 +136,16 @@ async function fetchLive(handles: string[]): Promise<Record<string, CatalogProdu
       price: Math.round(parseFloat(n.price?.amount || '0')),
       compareAt: n.compareAtPrice?.amount ? Math.round(parseFloat(n.compareAtPrice.amount)) : null,
       available: n.availableForSale !== false
-    })).filter((x: CatalogVariant) => x.price > 0);
+    })).filter((x: CatalogVariant) => x.price > 0 && !isHiddenVariant(node.handle, x.title));
     if (variants.length) out[node.handle] = { ...base, image: node.featuredImage?.url || base.image, variants };
   }
   return out;
 }
+
+// Variants turned off on the website (commit 50333c4, 2026-11-23: spirulina 60 tablets). One switch for the
+// PDP, the guides' buy cards, the homepage and the Merchant feed. Remove the entry to re-list the variant.
+export const HIDDEN_VARIANTS: Record<string, RegExp> = { 'sujata-spirulina-tablets': /^\s*60\s*tablets/i };
+export const isHiddenVariant = (handle: string, variantTitle: string): boolean => Boolean(HIDDEN_VARIANTS[handle]?.test(variantTitle || ''));
 
 /** Returns live catalog data for the given handles (falls back per product to verified static data). */
 export async function getCatalogProducts(handles: CatalogHandle[]): Promise<Record<string, CatalogProduct>> {

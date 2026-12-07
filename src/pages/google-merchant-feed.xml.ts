@@ -8,9 +8,27 @@ import { resolveDynamicProductEntity } from '../lib/product-entity-resolver';
 import { SEA_BUCKTHORN_LABEL } from '../config/lab-reports.mjs';
 
 const SB = SEA_BUCKTHORN_LABEL;
-const FEED_OVERRIDES: Record<string, { title: string; description: string; highlights: string[] }> = {
+const NABL = 'NABL-accredited Lilaba Analytical Laboratories report LAL-NN-131125023: 62.39% protein, 290.89 mg/kg iron';
+const MAKER = 'Manufactured by Spiru Swastha India Pvt Ltd, Surat (Manufacturer FSSAI 10723998000433). Marketed by Sujata Nutrilive Agrotech, Nashik (FSSAI Central License 11526999001381). Free delivery and cash on delivery across India.';
+type FeedOverride = { title: string | ((variantTitle: string) => string); description: string; highlights: string[]; image?: string };
+const count = (v: string) => (v.match(/\d+/) || [''])[0];
+// Label-fact titles and descriptions for the money SKUs (Shopify bodies carry old copy). Title formula:
+// head term, strength, pack size, brand.
+const FEED_OVERRIDES: Record<string, FeedOverride> = {
+  'sujata-spirulina-tablets': {
+    title: (v) => `Spirulina Tablets 500 mg, ${count(v)} Tablets, Sujata Nutrilive`,
+    description: `Sujata spirulina tablets: 500 mg spirulina in each tablet. ${NABL}. Label dose: 1 to 2 tablets twice a day with water. ${MAKER}`,
+    highlights: ['500 mg spirulina per tablet', '62.39% protein, NABL report LAL-NN-131125023', 'Label dose: 1 to 2 tablets twice a day', 'FSSAI Central License 11526999001381'],
+    // White-background pack shot in place of the AI-generated bottle image Shopify holds as featured image.
+    image: '/products/sujata-spirulina-tablets-main-3d.jpg',
+  },
+  'sujata-spirulina-capsules': {
+    title: (v) => `Spirulina Capsules 500 mg, ${count(v)} Veg Capsules, Sujata Nutrilive`,
+    description: `Sujata spirulina capsules: 500 mg spirulina in each vegetarian capsule. ${NABL}. The manufacturer's batch CoA SJT-2026-B08 reports lead below 0.01 ppm (manufacturer document, not NABL). Label dose: 1 capsule twice a day. ${MAKER}`,
+    highlights: ['500 mg spirulina per vegetarian capsule', '62.39% protein, NABL report LAL-NN-131125023', 'Label dose: 1 capsule twice a day', 'FSSAI Central License 11526999001381'],
+  },
   'sujata-sea-buckthorn-capsules': {
-    title: 'Sujata Sea Buckthorn Capsules – 500mg Extract, 60 Veg Capsules',
+    title: 'Sea Buckthorn Capsules 500 mg Extract, 60 Veg Capsules, Sujata Nutrilive',
     description: `Sujata Sea Buckthorn Capsules: 60 vegetarian capsules. ${SB.perCapsule}. Suggested use (label): ${SB.dose}. Serving size ${SB.servingSize}, ${SB.servingsPerContainer} servings per bottle. Per capsule (label): energy 4.3 kcal, total fat 0.47 g, omega-3 fatty acid 0.0701 g, omega-6 fatty acid 0.137 g, omega-9 fatty acid 0.0963 g, vitamin C 4.5 mg, vitamin E 0.35 mg, vitamin A 3.55 mcg, sugar 0 g. Best before ${SB.bestBefore}. Manufactured by ${SB.manufacturer} (Manufacturer FSSAI Lic. ${SB.manufacturerFssai}). Marketed by Sujata Nutrilive Agrotech, Nashik (FSSAI Central License ${SB.brandFssai}). Free delivery and cash on delivery across India.`,
     highlights: [
       '500 mg sea buckthorn extract per 0.5 g capsule',
@@ -20,8 +38,29 @@ const FEED_OVERRIDES: Record<string, { title: string; description: string; highl
       `FSSAI Central License ${SB.brandFssai}`,
     ],
   },
+  'sujata-spirulina-sea-buckthorn-combo': {
+    title: (v) => `Spirulina Tablets + Sea Buckthorn Capsules Combo (${v}), Sujata Nutrilive`,
+    description: `One bottle of Sujata spirulina tablets (500 mg each; ${NABL}) and one bottle of 60 Sujata sea buckthorn veg capsules (500 mg extract each). Label doses: spirulina 1 to 2 tablets twice a day; sea buckthorn 1 capsule twice a day after meals. ${MAKER}`,
+    highlights: ['Spirulina tablets 500 mg + sea buckthorn capsules 500 mg extract', 'Spirulina: 62.39% protein, NABL report LAL-NN-131125023', 'FSSAI Central License 11526999001381'],
+  },
+  'sujata-spirulina-sea-buckthorn-combo-pack': {
+    title: (v) => `Spirulina Capsules + Sea Buckthorn Capsules Combo, ${v.replace(/\s*\(.*\)\s*/, '')}, Sujata Nutrilive`,
+    description: `Each month's supply: 60 Sujata spirulina veg capsules (500 mg each; ${NABL}) and 60 Sujata sea buckthorn veg capsules (500 mg extract each). Label doses: spirulina 1 capsule twice a day; sea buckthorn 1 capsule twice a day after meals. ${MAKER}`,
+    highlights: ['Spirulina capsules 500 mg + sea buckthorn capsules 500 mg extract', 'Spirulina: 62.39% protein, NABL report LAL-NN-131125023', 'FSSAI Central License 11526999001381'],
+  },
 };
+// Google product taxonomy by product line (cosmetics were filed under Vitamins & Supplements).
+const TAXONOMY: Array<[RegExp, string]> = [
+  [/soap|bath/i, 'Health & Beauty > Personal Care > Cosmetics > Bath & Body > Bar Soap'],
+  [/shampoo/i, 'Health & Beauty > Personal Care > Hair Care > Shampoo & Conditioner'],
+  [/hair-oil|hair oil/i, 'Health & Beauty > Personal Care > Hair Care'],
+  [/facewash|face-wash/i, 'Health & Beauty > Personal Care > Cosmetics > Skin Care > Facial Cleansers'],
+  [/facepack|face-pack/i, 'Health & Beauty > Personal Care > Cosmetics > Skin Care > Skin Care Masks & Peels'],
+  [/cream/i, 'Health & Beauty > Personal Care > Cosmetics > Skin Care > Lotion & Moisturizer'],
+];
+const SUPPLEMENT_CATEGORY = 'Health & Beauty > Health Care > Fitness & Nutrition > Vitamins & Supplements';
 import { scrubClaims } from '../lib/claims-guard';
+import { isHiddenVariant } from '../lib/catalog';
 
 export const prerender = false;
 
@@ -152,13 +191,7 @@ export const GET: APIRoute = async () => {
     const variantEdges = p.variants?.edges || [];
     if (variantEdges.length === 0) continue;
 
-    // Determine specific Google Category based on product type
-    let googleCategory = 'Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements';
-    if (/soap|bath/i.test(p.handle)) {
-      googleCategory = 'Health &amp; Beauty &gt; Personal Care &gt; Cosmetics &gt; Bath &amp; Body &gt; Bar Soap';
-    } else if (/hair|oil/i.test(p.handle)) {
-      googleCategory = 'Health &amp; Beauty &gt; Personal Care &gt; Hair Care &gt; Hair Oil';
-    }
+    const googleCategory = escapeXml((TAXONOMY.find(([re]) => re.test(p.handle)) || [null, SUPPLEMENT_CATEGORY])[1]);
 
     // High-resolution featured image fallback
     const rawDefaultImg = p.featuredImage?.url || `${siteUrl}/products/sujata-spirulina-powder-pouch.jpg`;
@@ -180,7 +213,8 @@ export const GET: APIRoute = async () => {
     for (const vEdge of variantEdges) {
       const variant = vEdge.node;
       if (!variant) continue;
-      if (variant.sku === 'SJT-SP-TAB-60' || /60\s*tablets/i.test(variant.title || '')) continue;
+      // Turned-off variants stay out of the feed so the landing page always sells the advertised price.
+      if (variant.sku === 'SJT-SP-TAB-60' || isHiddenVariant(p.handle, variant.title || '')) continue;
 
       const rawPrice = variant.price?.amount || p.priceRange?.minVariantPrice?.amount || '499.00';
       const formattedPrice = `${parseFloat(rawPrice).toFixed(2)} INR`;
@@ -188,12 +222,13 @@ export const GET: APIRoute = async () => {
       const variantId = variant.id?.replace('gid://shopify/ProductVariant/', '') || p.handle;
       const productUrl = `${siteUrl}/product/${p.handle}?variant=${variantId}`;
       
-      const variantImg = variant.image?.url || defaultImageUrl;
+      const variantImg = override?.image || variant.image?.url || defaultImageUrl;
       const imageUrl = variantImg.startsWith('http') ? variantImg : `${siteUrl}${variantImg}`;
 
       // Variant title formatting (if not default title)
       const isDefaultTitle = !variant.title || variant.title.toLowerCase() === 'default title';
-      const itemTitle = override?.title || (isDefaultTitle ? compliantTitle : `${compliantTitle} (${variant.title})`);
+      const overrideTitle = typeof override?.title === 'function' ? override.title(variant.title || '') : override?.title;
+      const itemTitle = overrideTitle || (isDefaultTitle ? compliantTitle : `${compliantTitle} (${variant.title})`);
       const itemDesc = override?.description || compliantDesc;
 
       const isAvailable = variant.availableForSale ?? p.availableForSale;
@@ -235,7 +270,7 @@ export const GET: APIRoute = async () => {
   <channel>
     <title>Sujata Nutrilive Official Product Feed</title>
     <link>${siteUrl}</link>
-    <description>Official Google Shopping product catalog for Sujata Nutrilive (Cold-Pressed Spirulina &amp; Cellular Nutrition).</description>
+    <description>Official Google Shopping product catalog for Sujata Nutrilive (spirulina and sea buckthorn food supplements).</description>
     ${itemsXml}
   </channel>
 </rss>`;

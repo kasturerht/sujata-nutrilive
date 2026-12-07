@@ -48,7 +48,7 @@ export interface ResolvedProductEntity {
   sameAs: string[];
   productType: string;
   customLabels: {
-    label0: string; // Processing / Purity method
+    label0: string; // product line
     label1: string; // first badge label
     label2: string; // Regulatory status
     label3: string; // Channel status
@@ -214,16 +214,16 @@ export function resolveDynamicProductEntity(
 
   if (handle.includes('soap') || handle.includes('facewash') || handle.includes('facepack') || handle.includes('cream')) {
     productType = 'Beauty & Personal Care > Skin Care > Superfood Facial Care';
-    label0 = 'Natural Superfood Skincare';
+    label0 = 'Skincare';
   } else if (handle.includes('oil') || handle.includes('shampoo')) {
     productType = 'Beauty & Personal Care > Hair Care > Herbal Hair Wellness';
-    label0 = 'Herbal Phycocyanin Hair Care';
+    label0 = 'Hair Care';
   } else if (handle.includes('shilajit')) {
     productType = 'Health & Wellness > Ayurvedic & Herbal Supplements > Himalayan Shilajit';
-    label0 = 'Purified Himalayan Gold Grade';
+    label0 = 'Shilajit';
   } else if (handle.includes('b12')) {
     productType = 'Health & Wellness > Vitamins & Minerals > Plant-Based Vitamin B12';
-    label0 = 'Fermented Plant-Origin B12';
+    label0 = 'Vitamin B12';
   } else if (handle.includes('combo')) {
     label0 = 'Combo';
   } else if (handle.includes('buckthorn')) {

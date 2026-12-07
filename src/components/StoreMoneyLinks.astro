@@ -1,0 +1,39 @@
+---
+// src/components/StoreMoneyLinks.astro — homepage "shop by product" strip (2026-12-07).
+// Head-term anchors to the four money PDPs, live prices and per-day cost at the lowest label dose.
+// Facts only: mg per unit, label dose, NABL report number for spirulina, bottle label for sea buckthorn.
+import { getCatalogProducts, formatINR } from '../lib/catalog';
+
+const cat = await getCatalogProducts(['sujata-spirulina-tablets', 'sujata-spirulina-capsules', 'sujata-sea-buckthorn-capsules', 'sujata-spirulina-sea-buckthorn-combo-pack']);
+const minPrice = (h: string) => Math.min(...cat[h].variants.map((v) => v.price));
+const perDay = (price: number, days: number) => formatINR(Math.round(price / days));
+const tabs = cat['sujata-spirulina-tablets'].variants;
+const tab120 = tabs.find((v) => /120/.test(v.title)) || tabs[tabs.length - 1];
+
+const cards = [
+  { href: '/product/sujata-spirulina-tablets', anchor: 'Spirulina Tablets', fact: '500 mg per tablet · 62.39% protein (NABL report)', price: `from ${formatINR(minPrice('sujata-spirulina-tablets'))}`, day: `${perDay(tab120.price, 60)}/day (120 tablets)` },
+  { href: '/product/sujata-spirulina-capsules', anchor: 'Spirulina Capsules', fact: '500 mg per veg capsule · 62.39% protein (NABL report)', price: `from ${formatINR(minPrice('sujata-spirulina-capsules'))}`, day: `${perDay(minPrice('sujata-spirulina-capsules'), 30)}/day (60 capsules)` },
+  { href: '/product/sujata-sea-buckthorn-capsules', anchor: 'Sea Buckthorn Capsules', fact: '500 mg extract per veg capsule · 60 capsules', price: formatINR(minPrice('sujata-sea-buckthorn-capsules')), day: `${perDay(minPrice('sujata-sea-buckthorn-capsules'), 30)}/day` },
+  { href: '/product/sujata-spirulina-sea-buckthorn-combo-pack', anchor: 'Spirulina + Sea Buckthorn Combo', fact: '60 spirulina + 60 sea buckthorn capsules per month', price: `from ${formatINR(minPrice('sujata-spirulina-sea-buckthorn-combo-pack'))}`, day: `${perDay(minPrice('sujata-spirulina-sea-buckthorn-combo-pack'), 30)}/day (1 month)` },
+];
+---
+
+<section id="shop-by-product" aria-labelledby="shop-by-product-heading" class="w-full bg-white border-b border-gray-200/70 py-6 sm:py-8 font-sans">
+  <div class="max-w-[94rem] mx-auto px-3 sm:px-6 lg:px-12">
+    <h2 id="shop-by-product-heading" class="text-lg sm:text-xl font-['Playfair_Display'] font-black text-[#111827] mb-3 sm:mb-4">Shop spirulina and sea buckthorn</h2>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+      {cards.map((c) => (
+        <li>
+          <a href={c.href} class="block h-full rounded-2xl border border-gray-200 hover:border-emerald-600 bg-[#FAF9F6] p-4 transition-colors">
+            <span class="block text-base font-bold text-[#111827] underline decoration-emerald-600/40 underline-offset-4">{c.anchor}</span>
+            <span class="block text-xs text-gray-600 mt-1.5">{c.fact}</span>
+            <span class="flex items-baseline justify-between mt-3">
+              <span class="text-sm font-black text-[#111827]">{c.price}</span>
+              <span class="text-[11px] font-semibold text-emerald-800">{c.day}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

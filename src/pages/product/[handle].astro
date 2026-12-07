@@ -7,7 +7,7 @@ import StoreRelatedFormulations from '../../components/StoreRelatedFormulations.
 import { BRAND_CONFIG, getWhatsAppLink } from '../../config/brand';
 import { getJudgeMeSsrData, parseJudgeMeRating } from '../../lib/judgeme-ssr';
 import { resolveDynamicProductEntity } from '../../lib/product-entity-resolver';
-import { getCatalogProducts, formatINR as formatCatalogINR } from '../../lib/catalog';
+import { getCatalogProducts, formatINR as formatCatalogINR, isHiddenVariant } from '../../lib/catalog';
 import { scrubClaims, hasClaim } from '../../lib/claims-guard';
 import { SEA_BUCKTHORN_LABEL } from '../../config/lab-reports.mjs';
 import SeaBuckthornLabelFacts from '../../components/SeaBuckthornLabelFacts.astro';
@@ -267,8 +267,8 @@ const sizedImg = (url: string | undefined, w: number) => {
   try { const u = new URL(url); u.searchParams.set('width', String(w)); return u.toString(); } catch { return url; }
 };
 const rawVariants = product?.variants?.edges ? product.variants.edges.map((e: any) => e.node) : [];
-// Temporarily hide Spirulina 60 Tablets variant
-const variants = rawVariants.filter((v: any) => v.sku !== 'SJT-SP-TAB-60' && !/60\s*tablets/i.test(v.title || ''));
+// Variants turned off on the website (shared switch in src/lib/catalog.ts).
+const variants = rawVariants.filter((v: any) => v.sku !== 'SJT-SP-TAB-60' && !isHiddenVariant(product?.handle || handle || '', v.title || ''));
 
 function formatINR(val: string | number) {
   const num = typeof val === 'string' ? parseFloat(val) : val;
@@ -322,7 +322,7 @@ const productClinicalDossierMap: Record<string, { ingredients: any[]; timeline: 
       { symbol: "62.39%", name: "Protein (NABL report)", desc: "Lilaba Analytical Laboratories report LAL-NN-131125023 (IS 7219), spirulina powder batch SP/SS/Nov01/2025.", color: "text-amber-400", border: "border-amber-500/30" },
       { symbol: "Fe", name: "Iron (NABL report)", desc: "290.89 mg/kg iron (as Fe) in the same report.", color: "text-orange-400", border: "border-orange-500/30" },
       { symbol: "Ph", name: "Phycocyanin", desc: "The natural blue pigment of spirulina. Not measured by an accredited lab, so no figure is given.", color: "text-blue-400", border: "border-blue-500/30" },
-      { symbol: "500mg", name: "Spirulina per Tablet", desc: "Each tablet contains 500 mg spirulina. 60 or 120 tablets per bottle.", color: "text-emerald-400", border: "border-emerald-500/30" }
+      { symbol: "500mg", name: "Spirulina per Tablet", desc: "Each tablet contains 500 mg spirulina. 120 tablets per bottle.", color: "text-emerald-400", border: "border-emerald-500/30" }
     ],
     timeline: [
       { time: "Day 1", title: "Start at the label dose", desc: "1 to 2 tablets twice a day with water, as printed on the label." },
@@ -1328,7 +1328,7 @@ const productSeoConfigMap: Record<string, {
   // Spirulina tablets (rewritten 05-12-2026): label facts and live prices only. No binder, drying,
   // dissolution or health-condition claims; no tablet spec sheet is on file.
   'sujata-spirulina-tablets': {
-    seoTitle: 'Spirulina Tablets 500mg — 60/120 Tablets | Sujata',
+    seoTitle: 'Spirulina Tablets 500mg — 120 Tablets | Sujata',
     metaDescription: `Sujata spirulina tablets, 500 mg spirulina each. NABL report LAL-NN-131125023: 62.39% protein, 290.89 mg/kg iron. ${tabletPrices}. Free COD.`,
     badgeHeading: '500 mg Spirulina per Tablet • NABL Report LAL-NN-131125023',
     faqs: [
@@ -1380,7 +1380,7 @@ const productSeoConfigMap: Record<string, {
   // Spirulina tablets (rewritten 05-12-2026): label facts and live prices only. No binder, drying,
   // dissolution or health-condition claims; no tablet spec sheet is on file.
   'spirulina-tablets': {
-    seoTitle: 'Spirulina Tablets 500mg — 60/120 Tablets | Sujata',
+    seoTitle: 'Spirulina Tablets 500mg — 120 Tablets | Sujata',
     metaDescription: `Sujata spirulina tablets, 500 mg spirulina each. NABL report LAL-NN-131125023: 62.39% protein, 290.89 mg/kg iron. ${tabletPrices}. Free COD.`,
     badgeHeading: '500 mg Spirulina per Tablet • NABL Report LAL-NN-131125023',
     faqs: [
@@ -1536,7 +1536,7 @@ const ATF_FACTS: Record<string, string[]> = {
 const SNIPPET_META: Record<string, { title: string; description: string }> = {
   'sujata-spirulina-tablets': {
     title: `Spirulina Tablets 500mg, NABL Tested – ${priceLabel} | Sujata`,
-    description: `Spirulina tablets, 500 mg each. NABL-tested spirulina: 62.39% protein, 290.89 mg/kg iron. 60 or 120 tablets. ${PriceLabel}, free COD.`,
+    description: `Spirulina tablets, 500 mg each. NABL-tested spirulina: 62.39% protein, 290.89 mg/kg iron. 120 tablets (30–60 days). ${PriceLabel}, free COD.`,
   },
   'sujata-spirulina-capsules': {
     title: `Spirulina Veg Capsules, ${priceLabel} | Sujata Nutrilive`,
@@ -1807,6 +1807,9 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
     const isTabletOrCap = /tablet|capsule/i.test(title) || /tablet|capsule/i.test(productTitleStr);
     const dailyServing = isTabletOrCap ? 2 : 1;
     daysSupply = (count > 0 && isTabletOrCap) ? Math.round(count / dailyServing) : 0;
+    // Combos ("90 Spirulina Tablets + 60 Sea Buckthorn Capsules"): the pack lasts as long as its shortest bottle.
+    const comboCounts = [...(title || '').matchAll(/(\d+)\s*[A-Za-z ]*?(?:Tablets?|Capsules?)/gi)].map((m) => parseInt(m[1]));
+    if (/\+/.test(title || '') && comboCounts.length > 1) daysSupply = Math.round(Math.min(...comboCounts) / dailyServing);
     
     if (count > 0) {
       const unit = isTabletOrCap ? (countMatch?.[2] || 'Caps') : (countMatch?.[2] || 'Units');
@@ -2010,10 +2013,15 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
                           <span class="absolute -top-2.5 right-1 sm:right-2 text-[7px] sm:text-[7.5px] font-black bg-emerald-700 text-white px-1.5 py-px rounded-full uppercase tracking-wider shadow-xs border border-white">Best</span>
                         )}
                         <span class="text-[11px] sm:text-xs tracking-tight leading-tight block truncate w-full">{shortLabel}</span>
+                        {perDayCost && (
+                          <span class="text-[9.5px] sm:text-[10px] font-semibold text-emerald-800/90 leading-tight block">₹{perDayCost}/day</span>
+                        )}
                       </button>
                     );
                   })}
                 </div>
+
+                <p class="mt-1 text-[10px] text-gray-500 font-sans">Per-day cost at the lowest label dose (2 tablets or capsules a day); bigger packs cost less per day.</p>
 
                 {/* 🌟 Tier 2: Dynamic Perk & Savings Banner (High Contrast Reassurance) */}
                 {(() => {

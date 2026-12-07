@@ -15,6 +15,7 @@ import StoreHero from '../components/StoreHero.astro';
 import StoreTrustBadges from '../components/StoreTrustBadges.astro';
 import StoreShopHub from '../components/StoreShopHub.astro';
 import StoreNutrientMatrix from '../components/StoreNutrientMatrix.astro';
+import StoreMoneyLinks from '../components/StoreMoneyLinks.astro';
 import StoreConviction from '../components/StoreConviction.astro';
 import StoreProtocol from '../components/StoreProtocol.astro';
 import StoreSocialProof from '../components/StoreSocialProof.astro';
@@ -135,6 +136,8 @@ if (catalogUnavailable) {
   
   {/* 🌟 1. SINGLE STATIC HERO (the page's only H1) */}
   <StoreHero products={products} />
+
+  <StoreMoneyLinks />
 
   {/* 🛡️ 2. SMART INDIAN TRUST STRIP (FSSAI Lic. No., Lab Report PDF, 100% Veg, Free COD) */}
   <StoreTrustBadges />
