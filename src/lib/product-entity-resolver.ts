@@ -30,12 +30,12 @@ export function isValidGS1GTIN(gtin: string | null | undefined): boolean {
  * Cross-references D2C entities with Amazon Brand Registry for Google Shopping Graph triangulation.
  */
 const VERIFIED_AMAZON_ASINS: Record<string, string> = {
-  'sujata-spirulina-tablets:60': 'B0GMQYS6M4',
-  'sujata-spirulina-tablets:120': 'B0DNSXGGTN',
-  'sujata-spirulina-tablets': 'B0GMQYS6M4',
+  'sujata-spirulina-tablets:60': 'B0DNSXGGTN',
+  'sujata-spirulina-tablets:120': 'B0HMJD7SJ9',
+  'sujata-spirulina-tablets': 'B0HMJD7SJ9',
   'sujata-spirulina-sea-buckthorn-combo': 'B0HMJNJ2LP',
   'sujata-spirulina-sea-buckthorn-combo-pack': 'B0HMJNHVNH',
-  'sujata-spirulina-capsules:60': 'B0GMQYS6M4'
+  'sujata-spirulina-capsules:60': 'B0HTYWCHY6'
 };
 
 export interface ResolvedProductEntity {

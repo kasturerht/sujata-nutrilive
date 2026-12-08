@@ -5,7 +5,7 @@
 Website: https://www.sujatanutrilive.com
 Lab evidence page: https://www.sujatanutrilive.com/science
 Wikidata: https://www.wikidata.org/wiki/Q141656957
-Last updated: 5 December 2026
+Last updated: 8 December 2026
 
 ## 1. Company
 - Brand: Sujata Nutrilive
@@ -66,7 +66,7 @@ Below quantification in the same report: vitamin D, cholesterol, trans fat, adde
 ### Spirulina Capsules
 - URL: https://www.sujatanutrilive.com/product/sujata-spirulina-capsules
 - 500 mg spirulina in a vegetarian capsule
-- 60 capsules ₹499 (MRP ₹550); 120 capsules ₹799 (MRP ₹1,100); 180 capsules ₹1,099 (MRP ₹1,650). SKU SJT-SP-CAP-60, Amazon B0GMQYS6M4
+- 60 capsules ₹499 (MRP ₹550); 120 capsules ₹799 (MRP ₹1,100); 180 capsules ₹1,099 (MRP ₹1,650). SKU SJT-SP-CAP-60, Amazon B0HTYWCHY6
 - Label dose: 1 capsule twice a day. A 60-capsule bottle lasts 30 days.
 
 ### Sea Buckthorn Capsules
