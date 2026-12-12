@@ -689,7 +689,14 @@ const unifiedSchemaGraph = {
           campaign: utmsVal.utm_campaign || ''
         };
         if (storedEmail) userData.email = storedEmail;
-        if (storedPhone) userData.phone = storedPhone;
+        if (storedPhone) {
+          userData.phone = storedPhone;
+          var digits = storedPhone.replace(/\D/g, '');
+          if (digits.length === 11 && digits.indexOf('0') === 0) digits = digits.slice(1);
+          if (digits.length === 10) userData.phone_number = '+91' + digits;
+          else if (digits.length === 12 && digits.indexOf('91') === 0) userData.phone_number = '+' + digits;
+          else if (digits.length > 7) userData.phone_number = '+' + digits;
+        }
 
         function cleanShopifyId(rawId) {
           if (!rawId) return '';
@@ -922,6 +929,8 @@ const unifiedSchemaGraph = {
                 currency: currency,
                 coupon: order.coupon || '',
                 payment_mode: order.payment_mode || '',
+                email: order.email || '',
+                phone: order.phone || '',
                 items: rawItems
               });
             }

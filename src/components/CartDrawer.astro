@@ -954,6 +954,8 @@ try {
                       currency: 'INR',
                       coupon: discountCodeToSend || '',
                       payment_mode: selectedMode,
+                      email: (response && response.email) || localStorage.getItem('sujata_user_email') || '',
+                      phone: (response && response.contact) || localStorage.getItem('sujata_user_phone') || '',
                       items: orderSnapshot.items
                     }, { skipGa4: true }).then(go, go); // GA4 purchase is sent from /thank-you (survives no redirect)
                   } else {
