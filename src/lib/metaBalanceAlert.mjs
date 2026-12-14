@@ -173,15 +173,38 @@ async function sendOfficeEmailAlert({ gmailUser, gmailPass, status, thresholdInr
   const balWhole = Math.round(status.balanceInr).toLocaleString('en-IN');
   const balExact = status.balanceInr.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const dailyFmt = status.activeDailyBudgetInr.toLocaleString('en-IN');
+  const estHours = status.activeDailyBudgetInr > 0
+    ? Math.max(0, Math.round((status.balanceInr / status.activeDailyBudgetInr) * 24))
+    : null;
+  const checkedAtIst = new Date().toLocaleString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  });
   const billingUrl = `https://adsmanager.facebook.com/adsmanager/manage/billing?act=${status.actId.replace(/^act_/, '')}`;
 
   const subject = isTest
-    ? `✅ [TEST] META ADS ALERT ACTIVE | Balance ₹${balExact} (Will Alert < ₹${thresholdInr} to Add ₹3,000)`
-    : `🚨 META ADS LOW BALANCE: Only ₹${balWhole} Left (< ₹${thresholdInr}) — Add ₹3,000 Now | Ads May Stop!`;
+    ? `[TEST] Meta Ads Balance Monitor Active | Balance ₹${balExact} (Alerts < ₹${thresholdInr})`
+    : `ACTION REQUIRED: Meta Ads Balance ₹${balWhole} (< ₹${thresholdInr}) — Add ₹3,000 Now | Ads May Stop`;
 
   const preheader = isTest
-    ? `Test alert: You will get this urgent alert whenever Meta Ads balance drops below ₹${thresholdInr}.`
-    : `Sujata Nutrilive Meta Ads (${status.actId}) has only ₹${balExact} left against ₹${dailyFmt}/day spend. Add ₹3,000 immediately to avoid ad pause.`;
+    ? `Monitor test: Available balance is ₹${balExact} across ${status.activeAdsetCount} active adsets (₹${dailyFmt}/day).`
+    : `Only ₹${balExact} remaining in ${status.accountName} at ₹${dailyFmt}/day spend. Top up ₹3,000 now to keep leads running.`;
+
+  const accentHex = isTest ? '#047857' : '#b91c1c';
+  const pillBg = isTest ? '#ecfdf5' : '#fef2f2';
+  const pillBorder = isTest ? '#a7f3d0' : '#fecaca';
+  const pillText = isTest ? 'MONITOR ACTIVE · TEST' : 'LOW BALANCE ALERT';
+  const headline = isTest
+    ? 'Meta Ads Balance Monitor is Live'
+    : `Low Balance Alert: Only ₹${balExact} Left`;
+  const subline = isTest
+    ? `Automated hourly monitoring is active. You will receive an urgent alert here whenever prepaid balance drops below ₹${thresholdInr}.`
+    : `Your Meta Ads prepaid balance has dropped below the ₹${thresholdInr} threshold. Active campaigns may pause${estHours !== null ? ` within ~${estHours} hours` : ' shortly'} without a top-up.`;
 
   const transporter = nodemailer.createTransport({
     service: 'gmail',
@@ -189,42 +212,140 @@ async function sendOfficeEmailAlert({ gmailUser, gmailPass, status, thresholdInr
   });
 
   const info = await transporter.sendMail({
-    from: `"Sujata Meta Ads Alert" <${gmailUser}>`,
-    to: gmailUser, // Strictly Office Gmail only
+    from: `"Sujata Nutrilive Alerts" <${gmailUser}>`,
+    to: gmailUser,
     subject,
-    text: `${subject}\n\n${preheader}\n\nAvailable Balance: ₹${balExact}\nActive Daily Budget: ₹${dailyFmt}/day (${status.activeAdsetCount} adsets)\nBilling Link: ${billingUrl}`,
+    text: `${subject}\n\n${preheader}\n\nAvailable Balance: ₹${balExact}\nActive Daily Spend: ₹${dailyFmt}/day (${status.activeAdsetCount} active adsets)\nRecommended Top-Up: ₹3,000\nChecked At: ${checkedAtIst} IST\nMeta Billing: ${billingUrl}`,
     html: `
-      <span style="display:none!important;visibility:hidden;mso-hide:all;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">
-        ${preheader}
-      </span>
-      <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: auto; border: 2px solid ${isTest ? '#16a34a' : '#dc2626'}; border-radius: 10px; overflow: hidden;">
-        <div style="background: ${isTest ? '#166534' : '#b91c1c'}; color: #ffffff; padding: 16px 20px;">
-          <h2 style="margin: 0; font-size: 18px;">
-            ${isTest ? '✅ TEST ALERT: Meta Ads Balance Monitor Active' : `🚨 URGENT: Meta Ads Balance Below ₹${thresholdInr}!`}
-          </h2>
-        </div>
-        <div style="padding: 20px; background: #ffffff; color: #111827;">
-          <p style="font-size: 15px; margin-top: 0;">
-            <b>Ad Account:</b> ${status.accountName} (<code>${status.actId}</code>)
-          </p>
-          <div style="background: ${isTest ? '#f0fdf4' : '#fef2f2'}; border-left: 4px solid ${isTest ? '#16a34a' : '#dc2626'}; padding: 12px 16px; margin: 14px 0;">
-            <p style="margin: 4px 0; font-size: 18px;">💰 <b>Available Balance:</b> ₹${balExact}</p>
-            <p style="margin: 4px 0;">⚠️ <b>Alert Threshold:</b> &lt; ₹${thresholdInr}</p>
-            <p style="margin: 4px 0;">📊 <b>Active Spend Rate (${status.activeAdsetCount} Active Adsets):</b> ₹${dailyFmt}/day</p>
-          </div>
-          <p style="font-size: 15px; font-weight: 600; color: #b91c1c;">
-            👉 Action Required: Add ₹3,000 immediately so campaigns and leads do not stop.
-          </p>
-          <p style="margin: 20px 0;">
-            <a href="${billingUrl}" style="display: inline-block; background: #166534; color: #ffffff; text-decoration: none; padding: 12px 20px; border-radius: 6px; font-weight: 600;">
-              💳 Open Meta Billing &amp; Add ₹3,000
-            </a>
-          </p>
-          <p style="font-size: 12px; color: #6b7280; margin-bottom: 0;">
-            Automated 24/7 Meta Ads Monitor — Sujata Nutrilive Office Alert
-          </p>
-        </div>
-      </div>
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background-color:#f3f4f6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111827;">
+  <span style="display:none!important;visibility:hidden;mso-hide:all;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">
+    ${preheader}
+  </span>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f3f4f6;padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background-color:#ffffff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+          <!-- Top Accent Bar -->
+          <tr>
+            <td style="height:4px;background-color:${accentHex};font-size:0;line-height:0;">&nbsp;</td>
+          </tr>
+
+          <!-- Header -->
+          <tr>
+            <td style="padding:24px 28px 18px 28px;border-bottom:1px solid #f3f4f6;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td align="left" style="vertical-align:middle;">
+                    <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#6b7280;">SUJATA NUTRILIVE</div>
+                    <div style="font-size:15px;font-weight:700;color:#111827;margin-top:2px;">Meta Ads Billing Monitor</div>
+                  </td>
+                  <td align="right" style="vertical-align:middle;">
+                    <span style="display:inline-block;padding:5px 10px;border-radius:999px;background-color:${pillBg};border:1px solid ${pillBorder};color:${accentHex};font-size:11px;font-weight:700;letter-spacing:0.05em;">
+                      ${pillText}
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Hero Copy -->
+          <tr>
+            <td style="padding:24px 28px 8px 28px;">
+              <h1 style="margin:0 0 8px 0;font-size:21px;line-height:1.3;font-weight:700;color:#111827;">
+                ${headline}
+              </h1>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:#4b5563;">
+                ${subline}
+              </p>
+            </td>
+          </tr>
+
+          <!-- 3-Column KPI Grid -->
+          <tr>
+            <td style="padding:18px 28px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:8px 0;margin:0 -8px;">
+                <tr>
+                  <td width="34%" style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:14px 12px;vertical-align:top;">
+                    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:#6b7280;">Available Balance</div>
+                    <div style="font-size:20px;font-weight:700;color:${accentHex};margin-top:4px;">₹${balExact}</div>
+                  </td>
+                  <td width="33%" style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:14px 12px;vertical-align:top;">
+                    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:#6b7280;">Daily Spend Rate</div>
+                    <div style="font-size:20px;font-weight:700;color:#111827;margin-top:4px;">₹${dailyFmt}</div>
+                    <div style="font-size:11px;color:#6b7280;margin-top:2px;">${status.activeAdsetCount} Active Adsets</div>
+                  </td>
+                  <td width="33%" style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:14px 12px;vertical-align:top;">
+                    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:#6b7280;">Est. Runway</div>
+                    <div style="font-size:20px;font-weight:700;color:#111827;margin-top:4px;">${estHours !== null ? `~${estHours} hrs` : 'N/A'}</div>
+                    <div style="font-size:11px;color:#6b7280;margin-top:2px;">Threshold &lt; ₹${thresholdInr}</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Action Callout -->
+          <tr>
+            <td style="padding:0 28px 20px 28px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:${pillBg};border-left:3px solid ${accentHex};border-radius:6px;">
+                <tr>
+                  <td style="padding:12px 14px;font-size:13px;line-height:1.5;color:#1f2937;">
+                    <strong>Recommended Action:</strong> Add <strong>₹3,000</strong> via UPI / Card in Meta Ads Billing so active lead-gen campaigns stay uninterrupted.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- CTA Button -->
+          <tr>
+            <td style="padding:0 28px 24px 28px;">
+              <a href="${billingUrl}" style="display:inline-block;background-color:#111827;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:12px 22px;border-radius:8px;">
+                Open Meta Ads Billing &rarr;
+              </a>
+            </td>
+          </tr>
+
+          <!-- Account Details Table -->
+          <tr>
+            <td style="padding:16px 28px;background-color:#f9fafb;border-top:1px solid #e5e7eb;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:12px;color:#4b5563;line-height:1.8;">
+                <tr>
+                  <td style="color:#6b7280;">Account Name</td>
+                  <td align="right" style="font-weight:600;color:#111827;">${status.accountName}</td>
+                </tr>
+                <tr>
+                  <td style="color:#6b7280;">Account ID</td>
+                  <td align="right" style="font-family:monospace;color:#111827;">${status.actId}</td>
+                </tr>
+                <tr>
+                  <td style="color:#6b7280;">Billing Mode</td>
+                  <td align="right" style="color:#111827;">Prepaid Funds (INR)</td>
+                </tr>
+                <tr>
+                  <td style="color:#6b7280;">Checked At</td>
+                  <td align="right" style="color:#111827;">${checkedAtIst} IST</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:14px 28px;background-color:#ffffff;border-top:1px solid #e5e7eb;font-size:11px;color:#9ca3af;text-align:center;">
+              Automated 24/7 Meta Ads Monitor &middot; Sujata Nutrilive &middot; Office Alerts Only
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
     `,
   });
 
