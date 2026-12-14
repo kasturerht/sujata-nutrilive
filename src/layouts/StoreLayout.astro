@@ -493,7 +493,10 @@ const unifiedSchemaGraph = {
           return '';
         }
         function writeCookie(name, value, days) {
-          try { document.cookie = name + '=' + value + ';path=/;max-age=' + (days * 86400) + ';SameSite=Lax' + (location.protocol === 'https:' ? ';Secure' : ''); } catch (e) {}
+          try {
+            var domainAttr = /(^|\.)sujatanutrilive\.com$/i.test(location.hostname) ? ';domain=.sujatanutrilive.com' : '';
+            document.cookie = name + '=' + value + ';path=/' + domainAttr + ';max-age=' + (days * 86400) + ';SameSite=Lax' + (location.protocol === 'https:' ? ';Secure' : '');
+          } catch (e) {}
         }
         function clip(v, n) { return v == null ? '' : String(v).slice(0, n || 200); }
         function readJson(key) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
@@ -599,8 +602,17 @@ const unifiedSchemaGraph = {
 
           var hasCampaignParams = /[?&](utm_[a-z]+|gclid|gbraid|wbraid|fbclid)=/i.test(location.search);
           var isNewSession = !sessionStorage.getItem('sujata_attr_sess');
-          if (isNewSession || hasCampaignParams) {
+          if (isNewSession || hasCampaignParams || !ft || !lt) {
             var touch = currentTouch(params);
+            if (!touch && (!ft || !lt)) {
+              touch = {
+                source: '(direct)', medium: '(none)', campaign: '', content: '', term: '', id: '',
+                gclid: '', fbclid: '',
+                landing: clip(location.pathname + location.search, 250),
+                referrer: '',
+                at: new Date().toISOString()
+              };
+            }
             if (touch) {
               if (!ft) ft = touch;
               var isDirect = touch.source === '(direct)';
@@ -614,14 +626,35 @@ const unifiedSchemaGraph = {
 
         function gaClientId() {
           var m = readCookie('_ga').match(/^GA\d\.\d\.(.+)$/);
-          return m ? m[1] : '';
+          var cid = m ? m[1] : '';
+          if (cid) { try { localStorage.setItem('sujata_ga_cid', cid); } catch (e) {} return cid; }
+          try { return localStorage.getItem('sujata_ga_cid') || ''; } catch (e) { return ''; }
         }
         function gaSessionId() {
           var v = readCookie('_ga_' + String(googleTagId || '').replace(/^G-/, ''));
-          if (!v) return '';
-          var gs2 = v.match(/^GS2\.\d\.s(\d+)/); if (gs2) return gs2[1];
-          var gs1 = v.match(/^GS1\.\d\.(\d+)\./); return gs1 ? gs1[1] : '';
+          var sid = '';
+          if (v) {
+            var gs2 = v.match(/^GS2\.\d\.s(\d+)/);
+            var gs1 = v.match(/^GS1\.\d\.(\d+)\./);
+            sid = gs2 ? gs2[1] : (gs1 ? gs1[1] : '');
+          }
+          if (sid) { try { localStorage.setItem('sujata_ga_sid', sid); } catch (e) {} return sid; }
+          try { return localStorage.getItem('sujata_ga_sid') || ''; } catch (e) { return ''; }
         }
+        // Cache GA4 client_id / session_id from gtag once GTM initializes, for fast checkouts (<15s) or cookie-restricted webviews
+        function syncGaIdsFromGtag() {
+          if (typeof window.gtag !== 'function' || !googleTagId) return;
+          try {
+            window.gtag('get', googleTagId, 'client_id', function (cid) {
+              if (cid) try { localStorage.setItem('sujata_ga_cid', String(cid)); } catch (e) {}
+            });
+            window.gtag('get', googleTagId, 'session_id', function (sid) {
+              if (sid) try { localStorage.setItem('sujata_ga_sid', String(sid)); } catch (e) {}
+            });
+          } catch (e) {}
+        }
+        setTimeout(syncGaIdsFromGtag, 1800);
+        setTimeout(syncGaIdsFromGtag, 4500);
 
         // Flat attribute map written into Shopify order attributes (Magic Checkout + Storefront cart).
         window.sujataGetAttribution = function () {

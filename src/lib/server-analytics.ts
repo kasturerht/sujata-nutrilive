@@ -88,11 +88,27 @@ export async function sendGa4Purchase(order: AnyOrder): Promise<{ sent: boolean;
     };
   });
 
+  const landingPath = attrs['_landing_page'] && attrs['_landing_page'].startsWith('/') ? attrs['_landing_page'] : '/checkout';
+  const locUrl = new URL(`https://www.sujatanutrilive.com${landingPath}`);
+  const src = attrs['utm_source'] || '';
+  if (src && src !== '(direct)' && src !== '(not set)') {
+    if (!locUrl.searchParams.has('utm_source')) locUrl.searchParams.set('utm_source', src);
+    if (attrs['utm_medium'] && attrs['utm_medium'] !== '(none)' && !locUrl.searchParams.has('utm_medium')) {
+      locUrl.searchParams.set('utm_medium', attrs['utm_medium']);
+    }
+    if (attrs['utm_campaign'] && !locUrl.searchParams.has('utm_campaign')) locUrl.searchParams.set('utm_campaign', attrs['utm_campaign']);
+    if (attrs['utm_content'] && !locUrl.searchParams.has('utm_content')) locUrl.searchParams.set('utm_content', attrs['utm_content']);
+    if (attrs['utm_term'] && !locUrl.searchParams.has('utm_term')) locUrl.searchParams.set('utm_term', attrs['utm_term']);
+  }
+  if (attrs['_gclid'] && !locUrl.searchParams.has('gclid')) locUrl.searchParams.set('gclid', attrs['_gclid']);
+
   const createdMs = new Date(order.created_at || Date.now()).getTime();
+  const ageMs = Date.now() - createdMs;
   const payload = {
     client_id: clientId,
-    // MP accepts events up to 72h old; older webhook retries are sent "now".
-    timestamp_micros: Date.now() - createdMs < 71 * 3600 * 1000 ? createdMs * 1000 : undefined,
+    // Omit timestamp_micros for fresh webhooks (<5m) so GA4 ingests alongside the live session without clock skew;
+    // backdate retries (5m..71h) within MP's 72h window.
+    ...(ageMs > 5 * 60 * 1000 && ageMs < 71 * 3600 * 1000 ? { timestamp_micros: createdMs * 1000 } : {}),
     non_personalized_ads: false,
     events: [
       {
@@ -106,7 +122,10 @@ export async function sendGa4Purchase(order: AnyOrder): Promise<{ sent: boolean;
           coupon: coupon || undefined,
           payment_type: paymentType,
           shopify_order: String(order.name || ''),
-          ...(sessionId ? { session_id: sessionId, engagement_time_msec: 1 } : {}),
+          page_location: locUrl.toString(),
+          ...(attrs['_referrer'] ? { page_referrer: attrs['_referrer'] } : {}),
+          engagement_time_msec: 100,
+          ...(sessionId ? { session_id: sessionId } : {}),
           items
         }
       }
