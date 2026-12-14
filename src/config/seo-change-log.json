@@ -172,6 +172,101 @@
         "title": "NABL Lab Report LAL-NN-131125023: Sujata Spirulina"
       },
       "reason": "Rebuilt as the canonical lab-evidence page (P1). Measure on 2027-01-02."
+    },
+    {
+      "date": "2026-12-14",
+      "url": "/learn/spirulina-in-marathi",
+      "before": {
+        "title": "Spirulina in Marathi: स्पिरुलिना म्हणजे काय, फायदे व किंमत"
+      },
+      "after": {
+        "title": "Spirulina in Marathi Name, फायदे, डोस व किंमत ₹499 | Sujata",
+        "description": "Spirulina in Marathi: मराठीत 'निळसर-हिरवे शेवाळ'. NABL प्रमाणित 62.39% प्रथिने व 290.89 mg/kg लोह. फायदे, योग्य डोस, तोटे व किंमत ₹499 (Free COD)."
+      },
+      "baseline": {
+        "impressions": 5814,
+        "clicks": 48,
+        "ctr": 0.0083,
+        "position": 6.9,
+        "window": "2026-11-15..2026-12-13"
+      },
+      "reason": "Phase 3 CTR upgrade: added exact 'Marathi Name', instant Marathi answer ('निळसर-हिरवे शेवाळ'), NABL 62.39% proof & ₹499 price hook; measureOn 2027-01-11."
+    },
+    {
+      "date": "2026-12-14",
+      "url": "/learn/spirulina-in-hindi",
+      "before": {
+        "title": "Spirulina in Hindi: स्पिरुलिना क्या है? फायदे, खुराक और कीमत (2026)"
+      },
+      "after": {
+        "title": "Spirulina in Hindi Name, फायदे, खुराक और कीमत ₹499 | Sujata",
+        "description": "Spirulina in Hindi Name: हिंदी में 'नीली-हरी काई' (शैवाल) कहते हैं। 62.39% NABL प्रोटीन व 290.89 mg/kg आयरन के फायदे, खुराक, नुकसान और कीमत ₹499 जानें।"
+      },
+      "baseline": {
+        "impressions": 1793,
+        "clicks": 7,
+        "ctr": 0.0039,
+        "position": 8.0,
+        "window": "2026-11-15..2026-12-13"
+      },
+      "reason": "Phase 3 CTR upgrade: 747+ impressions came from 'spirulina in hindi name' / 'spirulina hindi name' without 'Hindi Name' in title; added instant Hindi answer & removed unverified drying-temp badge; measureOn 2027-01-11."
+    },
+    {
+      "date": "2026-12-14",
+      "url": "/learn/which-company-sea-buckthorn-is-best",
+      "before": {
+        "title": "Which Company Sea Buckthorn is Best in India? (2026)"
+      },
+      "after": {
+        "title": "Which Company Sea Buckthorn is Best in India? 500mg (₹649)",
+        "description": "Compare the best sea buckthorn brand in India on 6 label checks: 500mg extract vs juice, 0g sugar, Omega 3-6-9, daily cost ₹22 & FSSAI #11526999001381."
+      },
+      "baseline": {
+        "impressions": 255,
+        "clicks": 3,
+        "ctr": 0.0118,
+        "position": 7.1,
+        "window": "2026-11-15..2026-12-13"
+      },
+      "reason": "Phase 3 CTR upgrade: surfaced 500mg extract, 0g sugar, ₹22/day and FSSAI license in snippet; measureOn 2027-01-11."
+    },
+    {
+      "date": "2026-12-14",
+      "url": "/learn/how-to-take-spirulina",
+      "before": {
+        "title": "How to Take Spirulina: Dosage, Timing, With Water or Milk? (2026)"
+      },
+      "after": {
+        "title": "How to Take Spirulina: Dosage, Timing & Water vs Milk",
+        "description": "How to take spirulina tablets & capsules: 500mg–2,000mg daily dose, morning timing with warm water (avoid milk), & 5 absorption mistakes to avoid."
+      },
+      "baseline": {
+        "impressions": 138,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 34.3,
+        "window": "2026-11-15..2026-12-13"
+      },
+      "reason": "Phase 3 CTR upgrade: trimmed title from 69 to 54 chars and meta from 180 to 150 chars to prevent SERP truncation; measureOn 2027-01-11."
+    },
+    {
+      "date": "2026-12-14",
+      "url": "/learn/spirulina-tablets-vs-capsules-vs-powder",
+      "before": {
+        "title": "Spirulina Tablets vs Capsules vs Powder: The Honest Indian Buyer's Guide (2026)"
+      },
+      "after": {
+        "title": "Spirulina Tablets vs Capsules vs Powder: Cost & Dose (2026)",
+        "description": "Spirulina tablets vs capsules vs powder in India: 500mg dose, cost per day (₹9–₹18), veg shell check & NABL lab report (62.39% protein) comparison."
+      },
+      "baseline": {
+        "impressions": 66,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 16.9,
+        "window": "2026-11-15..2026-12-13"
+      },
+      "reason": "Phase 3 CTR upgrade: trimmed title from 81 to 59 chars and added ₹9–₹18/day cost hook; measureOn 2027-01-11."
     }
   ]
 }
