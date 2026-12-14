@@ -176,12 +176,12 @@ async function sendOfficeEmailAlert({ gmailUser, gmailPass, status, thresholdInr
   const billingUrl = `https://adsmanager.facebook.com/adsmanager/manage/billing?act=${status.actId.replace(/^act_/, '')}`;
 
   const subject = isTest
-    ? `✅ [TEST] META ADS ALERT सिस्टीम चालू | Live Balance ₹${balExact} (< ₹${thresholdInr} वर तात्काळ ₹3,000 भरा अलर्ट येईल)`
-    : `🚨 META ADS BALANCE LOW: फक्त ₹${balWhole} शिल्लक (< ₹${thresholdInr}) — आत्ताच ₹3,000 Add करा | Ads बंद होऊ शकतात!`;
+    ? `✅ [TEST] META ADS ALERT ACTIVE | Balance ₹${balExact} (Will Alert < ₹${thresholdInr} to Add ₹3,000)`
+    : `🚨 META ADS LOW BALANCE: Only ₹${balWhole} Left (< ₹${thresholdInr}) — Add ₹3,000 Now | Ads May Stop!`;
 
   const preheader = isTest
-    ? `टेस्ट अलर्ट: Meta Ads शिल्लक ₹${thresholdInr} खाली आल्यास असाच अलर्ट Telegram आणि ऑफिस Gmail वर येईल.`
-    : `Sujata Nutrilive Meta Ads (${status.actId}) मध्ये फक्त ₹${balExact} शिल्लक आहे. रोजचा खर्च ₹${dailyFmt}/day आहे — Ads थांबू नयेत म्हणून ताबडतोब ₹3,000 भरा.`;
+    ? `Test alert: You will get this urgent alert whenever Meta Ads balance drops below ₹${thresholdInr}.`
+    : `Sujata Nutrilive Meta Ads (${status.actId}) has only ₹${balExact} left against ₹${dailyFmt}/day spend. Add ₹3,000 immediately to avoid ad pause.`;
 
   const transporter = nodemailer.createTransport({
     service: 'gmail',
@@ -192,7 +192,7 @@ async function sendOfficeEmailAlert({ gmailUser, gmailPass, status, thresholdInr
     from: `"Sujata Meta Ads Alert" <${gmailUser}>`,
     to: gmailUser, // Strictly Office Gmail only
     subject,
-    text: `${subject}\n\n${preheader}\n\nLive Balance: ₹${balExact}\nActive Daily Budget: ₹${dailyFmt}/day (${status.activeAdsetCount} adsets)\nBilling Link: ${billingUrl}`,
+    text: `${subject}\n\n${preheader}\n\nAvailable Balance: ₹${balExact}\nActive Daily Budget: ₹${dailyFmt}/day (${status.activeAdsetCount} adsets)\nBilling Link: ${billingUrl}`,
     html: `
       <span style="display:none!important;visibility:hidden;mso-hide:all;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">
         ${preheader}
@@ -200,24 +200,24 @@ async function sendOfficeEmailAlert({ gmailUser, gmailPass, status, thresholdInr
       <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: auto; border: 2px solid ${isTest ? '#16a34a' : '#dc2626'}; border-radius: 10px; overflow: hidden;">
         <div style="background: ${isTest ? '#166534' : '#b91c1c'}; color: #ffffff; padding: 16px 20px;">
           <h2 style="margin: 0; font-size: 18px;">
-            ${isTest ? '✅ TEST ALERT: Meta Ads Balance Monitor Active' : '🚨 URGENT: Meta Ads Balance ₹500 खाली आले आहे!'}
+            ${isTest ? '✅ TEST ALERT: Meta Ads Balance Monitor Active' : `🚨 URGENT: Meta Ads Balance Below ₹${thresholdInr}!`}
           </h2>
         </div>
         <div style="padding: 20px; background: #ffffff; color: #111827;">
-          <p style="font-size: 16px; margin-top: 0;">
-            <b>खाते:</b> ${status.accountName} (<code>${status.actId}</code>)
+          <p style="font-size: 15px; margin-top: 0;">
+            <b>Ad Account:</b> ${status.accountName} (<code>${status.actId}</code>)
           </p>
           <div style="background: ${isTest ? '#f0fdf4' : '#fef2f2'}; border-left: 4px solid ${isTest ? '#16a34a' : '#dc2626'}; padding: 12px 16px; margin: 14px 0;">
-            <p style="margin: 4px 0; font-size: 18px;">💰 <b>सध्याची शिल्लक:</b> ₹${balExact}</p>
-            <p style="margin: 4px 0;">⚠️ <b>अलर्ट मर्यादा:</b> &lt; ₹${thresholdInr}</p>
-            <p style="margin: 4px 0;">📊 <b>चालू खर्च (${status.activeAdsetCount} Active Adsets):</b> ₹${dailyFmt}/day</p>
+            <p style="margin: 4px 0; font-size: 18px;">💰 <b>Available Balance:</b> ₹${balExact}</p>
+            <p style="margin: 4px 0;">⚠️ <b>Alert Threshold:</b> &lt; ₹${thresholdInr}</p>
+            <p style="margin: 4px 0;">📊 <b>Active Spend Rate (${status.activeAdsetCount} Active Adsets):</b> ₹${dailyFmt}/day</p>
           </div>
           <p style="font-size: 15px; font-weight: 600; color: #b91c1c;">
-            👉 अॅड्स आणि लीड्स थांबू नयेत म्हणून ताबडतोब ₹3,000 Add करा.
+            👉 Action Required: Add ₹3,000 immediately so campaigns and leads do not stop.
           </p>
           <p style="margin: 20px 0;">
             <a href="${billingUrl}" style="display: inline-block; background: #166534; color: #ffffff; text-decoration: none; padding: 12px 20px; border-radius: 6px; font-weight: 600;">
-              💳 Meta Billing उघडून ₹3,000 भरा
+              💳 Open Meta Billing &amp; Add ₹3,000
             </a>
           </p>
           <p style="font-size: 12px; color: #6b7280; margin-bottom: 0;">
