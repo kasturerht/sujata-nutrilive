@@ -9,41 +9,40 @@ import { BRAND_CONFIG } from '../../config/brand';
 import LearnBuyCard from '../../components/LearnBuyCard.astro';
 
 const pageTitle = "How to Take Spirulina: Dosage, Timing & Water vs Milk";
-const pageDescription = "How to take spirulina tablets & capsules: 500mg–2,000mg daily dose, morning timing with warm water (avoid milk), & 5 absorption mistakes to avoid.";
+const pageDescription = "How to take spirulina: label dose of 1 capsule twice a day (1,000 mg) or 1-2 tablets twice a day, with water. Practical tips and FAQs.";
 const pageUrl = "https://www.sujatanutrilive.com/learn/how-to-take-spirulina";
-
 const faqs = [
   {
-    question: "How to take spirulina for the first time?",
-    answer: "First-timers should start with 500 mg (1 capsule) on day 1-2 with 250 ml of warm water, 30 minutes after breakfast. If no discomfort, increase to 1,000 mg (2 capsules) from day 3 onwards, split as 1 capsule after breakfast and 1 after lunch. This graduated introduction lets the gut adapt to the chlorophyll and prevents mild nausea or loose stools some sensitive users report in the first 3-5 days. Always use warm water, never cold, never milk."
-  },
-  {
-    question: "Should I take spirulina before or after food?",
-    answer: "After food for general health (energy, hemoglobin, protein boost) — the fats in your meal improve absorption of the fat-soluble carotenoids. Before food for weight loss — the 62.39% plant protein triggers GLP-1/PYY satiety hormones 20 minutes later, so you eat 15-20% less at the meal. Never take it on a completely empty stomach first thing in the morning, as the mild chlorophyll can cause nausea in sensitive people."
-  },
-  {
-    question: "Can I take spirulina with milk or hot water?",
-    answer: "No to both. Milk's calcium and casein proteins bind with spirulina's non-heme iron and chlorophyll, reducing absorption by up to 50% — the same reason doctors ask you not to take iron tablets with milk. Hot water above 60°C destroys the live enzymes and the heat-sensitive C-phycocyanin pigment. The correct liquid is 250 ml of WARM (not hot) water, or room-temperature water, or warm lemon water (Vitamin C in lemon enhances iron absorption 3x)."
-  },
-  {
-    question: "What is the best time of day to take spirulina?",
-    answer: "Morning between 7-9 AM is a popular time for daily nutrition supplements. The B-vitamins contribute to normal energy-yielding metabolism. If you take a second serving, keep it before 3 PM — spirulina's tyrosine content can mildly stimulate the nervous system and may affect sleep if taken after sunset. Avoid taking it just before bedtime."
+    question: "How many spirulina capsules should I take per day?",
+    answer: "The Sujata spirulina capsule label says 1 capsule twice a day: 2 capsules (1,000 mg) a day for adults. Do not take more than the label dose. Children, pregnant or breastfeeding women and anyone on medication or with a medical condition should ask a doctor before use."
   },
   {
     question: "How many spirulina tablets should I take per day?",
-    answer: "Standard adult daily serving: 2 capsules (1,000 mg). Active adults may take up to 4 capsules (2,000 mg), split morning and afternoon. Heavy-training athletes may take up to 10 capsules (5,000 mg) with physician guidance. Do not take more than the dose printed on the label unless a doctor advises it. Children 6-12 years: 500 mg (1 capsule) daily, after breakfast only, with parental consent. Pregnant/lactating women and anyone on prescribed medicine should consult a physician before use."
+    answer: "The Sujata spirulina tablet label says 1 to 2 tablets (500 mg each) twice a day with water: 2 to 4 tablets a day. A 120-tablet bottle lasts 30 to 60 days at that dose."
   },
   {
-    question: "How long should I take spirulina to see results?",
-    answer: "A sensible personal review window for any daily food supplement is 90 days of consistent use. Spirulina is a whole-food supplement, not a stimulant, so changes build gradually alongside the rest of your diet and lifestyle. There are no promised outcomes and individual experience varies. For a medically tracked parameter, your treating physician is the right person to set expectations and review your blood work."
+    question: "Should I take spirulina before or after food?",
+    answer: "The spirulina label does not set a meal time. Many people take it after breakfast and after lunch so the two doses are easy to remember; if your stomach is sensitive, taking it after a meal may feel easier. Sea buckthorn capsules are labelled for after meals."
   },
   {
-    question: "Can I take spirulina with other supplements or medications?",
-    answer: "Yes, with timing gaps: (1) Iron tablets — redundant, spirulina gives you plant iron, so you can likely stop ferrous sulphate; (2) Thyroid medication (Thyronorm, Eltroxin) — maintain 1 HOUR gap, take thyroid first; (3) Blood thinners (Warfarin, Ecosprin) — consult doctor, spirulina has mild antiplatelet action; (4) BP and diabetes medication — safe, may enhance effect, monitor numbers; (5) Multivitamins — safe, take both together with breakfast. Always maintain a 30-minute gap from calcium or antacid tablets."
+    question: "What should I take spirulina capsules with?",
+    answer: "A glass of plain water. Swallow the capsule whole; do not take it with very hot drinks."
   },
   {
-    question: "What are the 5 most common mistakes when taking spirulina?",
-    answer: "(1) Taking it with milk or dairy — reduces non-heme iron absorption. (2) Taking it on empty stomach first thing — can cause nausea in sensitive people. (3) Expecting rapid results — spirulina is a food supplement, not a stimulant, and changes build gradually. (4) Not drinking 2.5-3 litres of water — basic daily-hydration guidance. (5) Taking it after sunset — the tyrosine content may affect sleep. Fix all 5, and spirulina fits cleanly into a steady 90-day daily routine."
+    question: "Should I take spirulina with water or milk?",
+    answer: "With water. The Sujata tablet label says to take the tablets with water, and plain water is the simplest choice for the capsules too."
+  },
+  {
+    question: "How long does one bottle last?",
+    answer: "At the label dose of 1 capsule twice a day, 60 capsules last 30 days, 120 capsules 60 days and 180 capsules 90 days."
+  },
+  {
+    question: "Can I take spirulina with my medicines?",
+    answer: "Ask your doctor first. Spirulina is a food supplement, not a medicine, and it does not replace anything your doctor has prescribed. Do not stop or change a prescribed medicine on your own."
+  },
+  {
+    question: "Can children take spirulina?",
+    answer: "The label dose is for adults. For children, ask a paediatrician before use."
   }
 ];
 
@@ -51,7 +50,7 @@ const articleSchema = [
   {
     "@type": "Article",
     "@id": `${pageUrl}/#article`,
-    "headline": "How to Take Spirulina: Dosage, Timing & the 5 Common Mistakes",
+    "headline": "How to Take Spirulina: Label Dose, Timing & 5 Practical Tips",
     "description": pageDescription,
     "image": "https://www.sujatanutrilive.com/products/sujata-spirulina-capsules-bottle-transparent.png",
     "inLanguage": "en-IN",
@@ -78,20 +77,16 @@ const articleSchema = [
     "@type": "HowTo",
     "@id": `${pageUrl}/#howto`,
     "name": "How to take Sujata Spirulina capsules correctly",
-    "description": "Step-by-step daily routine to maximise absorption of spirulina's 62.39% plant protein and 290.89 mg/kg iron.",
-    "totalTime": "PT5M",
+    "description": "Daily routine at the dose printed on the Sujata spirulina capsule label: 1 capsule twice a day.",
+    "totalTime": "PT1M",
     "supply": [
-      { "@type": "HowToSupply", "name": "Sujata Spirulina Veg Capsules (500 mg × 2)" },
-      { "@type": "HowToSupply", "name": "Warm water (250 ml, not above 50°C)" },
-      { "@type": "HowToSupply", "name": "Optional: 1 teaspoon lemon juice (enhances iron absorption)" }
+      { "@type": "HowToSupply", "name": "Sujata Spirulina Veg Capsules (500 mg)" },
+      { "@type": "HowToSupply", "name": "A glass of plain water" }
     ],
     "step": [
-      { "@type": "HowToStep", "name": "Step 1 — Prepare the water", "text": "Warm 250 ml of water to body temperature (around 40°C). Never use hot water, as it damages C-phycocyanin. Optional: add 1 teaspoon of lemon juice to 3x iron absorption." },
-      { "@type": "HowToStep", "name": "Step 2 — Breakfast first", "text": "Eat a light breakfast (idli, poha, upma, or oats + fruit). Taking spirulina on a completely empty stomach can cause mild nausea in sensitive people." },
-      { "@type": "HowToStep", "name": "Step 3 — Take the capsules", "text": "30 minutes after breakfast, swallow 2 capsules (1,000 mg) with the prepared warm water. The capsule shell dissolves in 5 minutes." },
-      { "@type": "HowToStep", "name": "Step 4 — Hydrate through the day", "text": "Drink 2.5 to 3 litres of water. Spirulina is a natural detox and needs fluid volume to flush toxins and iron oxide out through urine." },
-      { "@type": "HowToStep", "name": "Step 5 — Second serving (optional)", "text": "Active adults may add a second 1,000 mg serving after lunch (before 3 PM). Avoid spirulina after sunset, as tyrosine can affect sleep." },
-      { "@type": "HowToStep", "name": "Step 6 — Personal review at day 30 and day 90", "text": "A food supplement works gradually alongside diet and lifestyle. Review how you feel at day 30 and day 90. For any medically tracked parameter, your physician is the right person to review." }
+      { "@type": "HowToStep", "name": "Step 1: Morning capsule", "text": "Take 1 capsule with a glass of plain water, for example after breakfast." },
+      { "@type": "HowToStep", "name": "Step 2: Second capsule", "text": "Take 1 more capsule with water later in the day, for example after lunch. 2 capsules (1,000 mg) a day is the label dose; do not take more." },
+      { "@type": "HowToStep", "name": "Step 3: Review after 30 days", "text": "A 60-capsule bottle lasts 30 days at the label dose. Ask a doctor before use if you are pregnant, breastfeeding, on medication or have a medical condition." }
     ]
   },
   {
@@ -135,16 +130,16 @@ const articleSchema = [
 
       <div class="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/40 px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-200 mb-4 shadow-inner">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>6-Step Protocol • Dosage Chart • Mistakes to Avoid</span>
+        <span>Label dose • Daily routine • Practical tips</span>
       </div>
 
       <h1 class="text-2xl sm:text-4xl md:text-5xl font-serif font-black tracking-tight text-white leading-tight mb-4">
         How to Take Spirulina: <br class="hidden sm:block"/>
-        <span class="text-amber-400 italic font-serif">Dosage, Timing & 5 Common Mistakes (2026)</span>
+        <span class="text-amber-400 italic font-serif">Dosage, Timing & 5 Practical Tips (2026)</span>
       </h1>
 
       <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed max-w-2xl font-sans">
-        2 capsules (1,000 mg), 30 minutes after breakfast, with 250 ml of warm water. Never with milk. Never hot water. A 6-step daily routine to help your body absorb spirulina's 62.39% plant protein and 290.89 mg/kg natural iron.
+        Sujata spirulina capsules: 1 capsule twice a day, the dose printed on the label (1,000 mg a day). Tablets: 1 to 2 tablets twice a day with water. Swallow with plain water, at two fixed times each day.
       </p>
 
       <div class="mt-6 p-4 sm:p-5 bg-[#02231A]/95 border-2 border-emerald-500/50 rounded-2xl shadow-2xl relative overflow-hidden backdrop-blur-sm">
@@ -153,7 +148,7 @@ const articleSchema = [
         </div>
         <p class="text-xs sm:text-sm text-gray-200 leading-relaxed font-sans">
           <strong class="text-amber-300 font-bold">How to take spirulina (short answer):</strong>
-          Take <strong class="text-emerald-300">2 capsules (1,000 mg)</strong> of Sujata Spirulina <strong class="text-emerald-300">30 minutes after breakfast</strong> with <strong class="text-amber-300">250 ml of warm water</strong> (not hot, not milk). Active adults may add a second 1,000 mg serving after lunch (before 3 PM). Drink 2.5-3 litres of water daily. Avoid taking it after sunset. Review your routine at day 30 and day 90. Spirulina is a food supplement — not a medicine.
+          Take <strong class="text-emerald-300">1 Sujata spirulina capsule twice a day</strong> (2 capsules, 1,000 mg a day) with a glass of plain water, as printed on the label. For tablets the label says <strong class="text-emerald-300">1 to 2 tablets twice a day</strong> with water. Do not take more than the label dose. Children, pregnant or breastfeeding women and anyone on medication should ask a doctor first. Spirulina is a food supplement, not a medicine.
         </p>
       </div>
     </div>
@@ -162,35 +157,27 @@ const articleSchema = [
   <main class="bg-[#050B08] text-gray-200 py-12 px-4 sm:px-6 font-sans">
     <div class="max-w-4xl mx-auto space-y-12">
 
-      <!-- 1. The 6-step protocol -->
+      <!-- 1. Daily routine -->
       <article class="bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
         <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-4 flex items-center gap-2">
-          <span class="text-amber-400">1.</span> The 6-Step Daily Protocol
+          <span class="text-amber-400">1.</span> A Simple Daily Routine at the Label Dose
         </h2>
         <ol class="space-y-4 text-sm text-gray-300">
           <li class="flex gap-3">
             <span class="shrink-0 w-7 h-7 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-black flex items-center justify-center text-xs">1</span>
-            <div><strong class="text-white">Warm the water.</strong> 250 ml at ~40°C (body temp). Never hot — it destroys C-phycocyanin. Optional: 1 tsp lemon juice to triple iron absorption via Vitamin C.</div>
+            <div><strong class="text-white">Morning: 1 capsule</strong> with a glass of plain water, for example after breakfast.</div>
           </li>
           <li class="flex gap-3">
             <span class="shrink-0 w-7 h-7 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-black flex items-center justify-center text-xs">2</span>
-            <div><strong class="text-white">Eat a light breakfast first.</strong> Idli, poha, upma, oats + fruit. Taking spirulina on a completely empty stomach can cause mild nausea.</div>
+            <div><strong class="text-white">Afternoon or evening: 1 capsule</strong> with water, for example after lunch. That makes 2 capsules (1,000 mg) a day, the label dose.</div>
           </li>
           <li class="flex gap-3">
             <span class="shrink-0 w-7 h-7 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-black flex items-center justify-center text-xs">3</span>
-            <div><strong class="text-white">Take 2 capsules (1,000 mg)</strong> 30 minutes after breakfast with warm water. Capsule shell dissolves in 5 minutes.</div>
+            <div><strong class="text-white">Keep the bottle closed</strong> and store it in a cool, dry place, away from sunlight, as the label directs.</div>
           </li>
           <li class="flex gap-3">
             <span class="shrink-0 w-7 h-7 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-black flex items-center justify-center text-xs">4</span>
-            <div><strong class="text-white">Hydrate 2.5-3 litres</strong> of water through the day. Spirulina is a natural detox and needs fluid to flush toxins.</div>
-          </li>
-          <li class="flex gap-3">
-            <span class="shrink-0 w-7 h-7 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-black flex items-center justify-center text-xs">5</span>
-            <div><strong class="text-white">Optional second serving</strong> of 1,000 mg after lunch (before 3 PM) for active adults. Not after sunset.</div>
-          </li>
-          <li class="flex gap-3">
-            <span class="shrink-0 w-7 h-7 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-black flex items-center justify-center text-xs">6</span>
-            <div><strong class="text-white">Review at day 30 and day 90.</strong> Nutrition changes are gradual. Any medically tracked parameter should be reviewed by your physician.</div>
+            <div><strong class="text-white">Review after 30 days.</strong> A 60-capsule bottle lasts 30 days at this dose. Any medically tracked parameter should be reviewed by your doctor.</div>
           </li>
         </ol>
       </article>
@@ -200,64 +187,62 @@ const articleSchema = [
         handle="sujata-spirulina-capsules"
         lang="en"
         placement="how-to-top"
-        badge="Correct Dose • 1 Month Pack"
+        badge="Label dose • 1 month pack"
         heading="Sujata Spirulina Capsules (500mg × 60)"
-        pitch="Exactly 1 month of the 1,000 mg daily protocol. 62.39% lab-verified plant protein, dissolves in 5 minutes, odourless veg capsule."
-        points={["Lilaba NABL Lab Report #LAL-NN-131125023", "₹499 — about ₹15 per day of the daily routine", "180-capsule 3-month pack available for the 90-day routine"]}
+        pitch="60 capsules = 30 days at the label dose of 1 capsule twice a day."
+        points={["NABL lab report LAL-NN-131125023: 62.39% protein", "₹499 for 60 capsules: about ₹17 a day at the label dose", "120 and 180-capsule packs available"]}
       />
 
-      <!-- 2. Dosage Chart -->
+      <!-- 2. Label dose chart -->
       <article class="bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
         <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-4 flex items-center gap-2">
-          <span class="text-amber-400">2.</span> Dosage Chart by Goal & Age
+          <span class="text-amber-400">2.</span> Dose Printed on Each Sujata Label
         </h2>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs sm:text-sm border-collapse">
             <thead>
               <tr class="border-b border-emerald-800 text-emerald-300">
-                <th class="py-3 px-3">Goal / Age Group</th>
-                <th class="py-3 px-3 text-amber-400 font-bold">Capsules / Day</th>
-                <th class="py-3 px-3 text-amber-400 font-bold">Total mg</th>
-                <th class="py-3 px-3">Timing</th>
+                <th class="py-3 px-3">Product</th>
+                <th class="py-3 px-3 text-amber-400 font-bold">Label dose</th>
+                <th class="py-3 px-3 text-amber-400 font-bold">Per day</th>
+                <th class="py-3 px-3">60-count pack lasts</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-emerald-950/60">
-              <tr><td class="py-3 px-3 text-white">Children (6-12 yrs)</td><td class="py-3 px-3 bg-emerald-950/40 text-emerald-200 font-bold">1</td><td class="py-3 px-3 text-emerald-200 font-bold">500 mg</td><td class="py-3 px-3 text-gray-300">After breakfast</td></tr>
-              <tr><td class="py-3 px-3 text-white">Teen / Adult maintenance</td><td class="py-3 px-3 bg-emerald-950/40 text-emerald-200 font-bold">2</td><td class="py-3 px-3 text-emerald-200 font-bold">1,000 mg</td><td class="py-3 px-3 text-gray-300">After breakfast</td></tr>
-              <tr><td class="py-3 px-3 text-white">Active adult (higher intake)</td><td class="py-3 px-3 bg-emerald-950/40 text-emerald-200 font-bold">4</td><td class="py-3 px-3 text-emerald-200 font-bold">2,000 mg</td><td class="py-3 px-3 text-gray-300">2 breakfast + 2 lunch</td></tr>
-              <tr><td class="py-3 px-3 text-white">High-protein fitness routine</td><td class="py-3 px-3 bg-emerald-950/40 text-emerald-200 font-bold">4-6</td><td class="py-3 px-3 text-emerald-200 font-bold">2,000-3,000 mg</td><td class="py-3 px-3 text-gray-300">Before meals</td></tr>
-              <tr><td class="py-3 px-3 text-white">Heavy training athlete</td><td class="py-3 px-3 bg-emerald-950/40 text-emerald-200 font-bold">6-10</td><td class="py-3 px-3 text-emerald-200 font-bold">3,000-5,000 mg</td><td class="py-3 px-3 text-gray-300">Pre + post workout</td></tr>
-              <tr><td class="py-3 px-3 text-white">Sujata capsule label dose</td><td class="py-3 px-3 bg-emerald-950/40 text-emerald-200 font-bold">2</td><td class="py-3 px-3 text-amber-300 font-bold">1,000 mg</td><td class="py-3 px-3 text-gray-300">1 capsule twice a day</td></tr>
+              <tr><td class="py-3 px-3 text-white">Spirulina Capsules (500 mg)</td><td class="py-3 px-3 bg-emerald-950/40 text-emerald-200 font-bold">1 capsule twice a day</td><td class="py-3 px-3 text-emerald-200 font-bold">2 capsules (1,000 mg)</td><td class="py-3 px-3 text-gray-300">30 days</td></tr>
+              <tr><td class="py-3 px-3 text-white">Spirulina Tablets (500 mg)</td><td class="py-3 px-3 bg-emerald-950/40 text-emerald-200 font-bold">1 to 2 tablets twice a day, with water</td><td class="py-3 px-3 text-emerald-200 font-bold">2 to 4 tablets (1,000 to 2,000 mg)</td><td class="py-3 px-3 text-gray-300">120 tablets: 30 to 60 days</td></tr>
+              <tr><td class="py-3 px-3 text-white">Sea Buckthorn Capsules (500 mg extract)</td><td class="py-3 px-3 bg-emerald-950/40 text-emerald-200 font-bold">1 capsule twice a day, after meals</td><td class="py-3 px-3 text-emerald-200 font-bold">2 capsules</td><td class="py-3 px-3 text-gray-300">30 days</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="mt-4 text-xs sm:text-sm text-gray-400 leading-relaxed">These are adult doses from the bottle labels. Do not take more than the label dose. Children, pregnant or breastfeeding women, people on medication and anyone with a medical condition should ask a doctor before use.</p>
       </article>
 
-      <!-- 3. 5 Mistakes -->
-      <article class="bg-[#0A1A12] border border-red-500/20 rounded-2xl p-6 sm:p-8 shadow-xl">
+      <!-- 3. Practical tips -->
+      <article class="bg-[#0A1A12] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl">
         <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-4 flex items-center gap-2">
-          <span class="text-amber-400">3.</span> The 5 Mistakes That Kill Your Results
+          <span class="text-amber-400">3.</span> 5 Practical Tips
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-          <div class="bg-black/30 border border-red-500/20 rounded-xl p-4">
-            <h3 class="font-bold text-red-400 text-base mb-2">① Taking it with milk</h3>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">Calcium and casein in milk bind with iron and chlorophyll, cutting absorption by up to 50%. Use warm water only.</p>
+          <div class="bg-black/30 border border-emerald-900/50 rounded-xl p-4">
+            <h3 class="font-bold text-emerald-300 text-base mb-2">① Follow the label</h3>
+            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">Capsules: 1 capsule twice a day. Tablets: 1 to 2 tablets twice a day. More is not better: stay at the printed dose.</p>
           </div>
-          <div class="bg-black/30 border border-red-500/20 rounded-xl p-4">
-            <h3 class="font-bold text-red-400 text-base mb-2">② Using hot water (above 60°C)</h3>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">Heat destroys the C-phycocyanin pigment and live enzymes. Use water at body temperature (~40°C).</p>
+          <div class="bg-black/30 border border-emerald-900/50 rounded-xl p-4">
+            <h3 class="font-bold text-emerald-300 text-base mb-2">② Swallow with plain water</h3>
+            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">A glass of plain water is all you need. Do not take capsules with very hot drinks.</p>
           </div>
-          <div class="bg-black/30 border border-red-500/20 rounded-xl p-4">
-            <h3 class="font-bold text-red-400 text-base mb-2">③ Empty stomach, first thing</h3>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">Mild chlorophyll can cause nausea. Eat a light breakfast first, then take spirulina 30 minutes later.</p>
+          <div class="bg-black/30 border border-emerald-900/50 rounded-xl p-4">
+            <h3 class="font-bold text-emerald-300 text-base mb-2">③ Take it with or after food if your stomach is sensitive</h3>
+            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">Some people find any new supplement easier to take after a meal.</p>
           </div>
-          <div class="bg-black/30 border border-red-500/20 rounded-xl p-4">
-            <h3 class="font-bold text-red-400 text-base mb-2">④ Expecting 1-week changes</h3>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">Spirulina is a food supplement, not a stimulant. Nutrition builds gradually. A sensible personal review window is 90 days.</p>
+          <div class="bg-black/30 border border-emerald-900/50 rounded-xl p-4">
+            <h3 class="font-bold text-emerald-300 text-base mb-2">④ Pick two fixed times</h3>
+            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">For example after breakfast and after lunch. Taking it at the same times each day makes it easier to remember both doses.</p>
           </div>
-          <div class="bg-black/30 border border-red-500/20 rounded-xl p-4 sm:col-span-2">
-            <h3 class="font-bold text-red-400 text-base mb-2">⑤ Not drinking enough water</h3>
-            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">Spirulina is a natural detox. Without 2.5-3 litres of water daily, toxins recirculate and cause mild headaches or dark urine. Hydration is non-negotiable.</p>
+          <div class="bg-black/30 border border-emerald-900/50 rounded-xl p-4 sm:col-span-2">
+            <h3 class="font-bold text-emerald-300 text-base mb-2">⑤ Ask your doctor if you take medicine</h3>
+            <p class="text-gray-300 leading-relaxed text-xs sm:text-sm">Spirulina is a food supplement, not a medicine, and it does not replace anything your doctor has prescribed. If you take any medicine, ask your doctor before adding it.</p>
           </div>
         </div>
       </article>
@@ -266,9 +251,9 @@ const articleSchema = [
         handle="sujata-spirulina-sea-buckthorn-combo-pack"
         lang="en"
         placement="how-to-combo"
-        badge="Advanced Protocol"
-        heading="Spirulina + Sea Buckthorn Combo Pack"
-        pitch="Pair the morning spirulina dose with a sea buckthorn capsule after lunch and after dinner, as its label directs. One combo order covers both."
+        badge="Spirulina + sea buckthorn"
+        heading="Spirulina Capsules + Sea Buckthorn Capsules Combo"
+        pitch="Both labels say 1 capsule twice a day (sea buckthorn: after meals). The 1-month pack holds 60 of each."
         points={["1, 2 or 3-month pack available", "Free COD pan-India + 90-day returns", "2-month pack ships with 2 free SpiruGlow soaps"]}
       />
 

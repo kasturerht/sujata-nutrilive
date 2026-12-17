@@ -8,6 +8,7 @@ import StoreTrustBadges from '../components/StoreTrustBadges.astro';
 import StoreShopHub from '../components/StoreShopHub.astro';
 import StoreNutrientMatrix from '../components/StoreNutrientMatrix.astro';
 import StoreMoneyLinks from '../components/StoreMoneyLinks.astro';
+import LearnLabComboCard from '../components/LearnLabComboCard.astro';
 import StoreConviction from '../components/StoreConviction.astro';
 import StoreProtocol from '../components/StoreProtocol.astro';
 import StoreSocialProof from '../components/StoreSocialProof.astro';
@@ -118,6 +119,11 @@ if (catalogUnavailable) {
   
   {/* 🌟 1. SINGLE STATIC HERO (the page's only H1) */}
   <StoreHero products={products} />
+
+  {/* NABL lab proof + capsule combo offer: most ChatGPT referrals land here (GA4, Dec 2026) */}
+  <div class="w-full bg-white border-b border-gray-200/70 px-3 sm:px-6">
+    <div class="max-w-2xl mx-auto"><LearnLabComboCard lang="en" placement="home-top" /></div>
+  </div>
 
   <StoreMoneyLinks />
 

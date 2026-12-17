@@ -6,6 +6,7 @@ import StoreLayout from '../layouts/StoreLayout.astro';
 import StoreHeader from '../components/StoreHeader.astro';
 import StoreFooter from '../components/StoreFooter.astro';
 import LearnBuyCard from '../components/LearnBuyCard.astro';
+import LearnLabComboCard from '../components/LearnLabComboCard.astro';
 import { BRAND_CONFIG } from '../config/brand';
 import { NABL_REPORTS } from '../config/lab-reports.mjs';
 import { EDITORIAL_TEAM } from '../config/editorial.mjs';
@@ -110,6 +111,8 @@ const td = "py-3 px-3";
           <div><dt class="text-gray-500">Manufacturer</dt><dd class="font-semibold text-gray-900">Spiru Swastha India Pvt Ltd, Surat (Manufacturer FSSAI 10723998000433)</dd></div>
         </dl>
       </section>
+
+      <LearnLabComboCard lang="en" placement="science-top" labLink={false} />
 
       <section class={`${card} overflow-x-auto`}>
         <h2 class={h2}>1. NABL report results (per 100 g unless stated)</h2>
