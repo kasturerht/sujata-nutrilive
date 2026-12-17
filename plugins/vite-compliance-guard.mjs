@@ -206,6 +206,13 @@ const RULES = [
     scanRaw: true
   },
   {
+    id: 'unverified-authority-endorsement',
+    // No WHO / NASA / UN declaration or WHO intake limit for spirulina is on record; no "medical verified" review exists.
+    pattern: /(?:\bWHO\b|\bNASA\b|नासा|जागतिक\s+आरोग्य\s+संघटन|विश्व\s+स्वास्थ्य\s+संगठन)[^.।\n]{0,140}(?:superfood|सुपरफूड|declared|घोषित|safe\s+upper|upper\s+(?:limit|intake)|संपूर्ण\s+सुरक्षित)|\bWHO\s+safe\b|Medical(?:ly)?\s+Verified/i,
+    why: 'Unverifiable authority endorsement (WHO/NASA superfood, WHO upper limit, "Medical Verified"): owner rule 26-11-2026, 100% verifiable claims only.',
+    scanRaw: true
+  },
+  {
     id: 'doctor-recommends-devanagari',
     pattern: /डॉक्टर(?:्स)?\s+(?:शिफारस\s+करतात|सलाह\s+देते\s+हैं|सुझाते\s+हैं|रेकमेंड)/,
     why: 'Hindi/Marathi "doctors recommend" endorsement (Maharashtra FDA Nov-2026).',

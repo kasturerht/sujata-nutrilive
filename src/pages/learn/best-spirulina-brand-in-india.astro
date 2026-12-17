@@ -4,13 +4,13 @@
 // Phase 2 CTR read on 2026-12-23 (src/config/seo-change-log.json): change only the body before then.
 // Other brands' rows quote only their own listing facts, dated; no claims about how they grow or dry spirulina.
 import StoreLayout from '../../layouts/StoreLayout.astro';
+import LearnLabComboCard from '../../components/LearnLabComboCard.astro';
 import StoreHeader from '../../components/StoreHeader.astro';
 import StoreFooter from '../../components/StoreFooter.astro';
 import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
 import { BRAND_CONFIG } from '../../config/brand';
 import { editorialAuthorSchema, EDITORIAL_TEAM } from '../../config/editorial.mjs';
 import LearnBuyCard from '../../components/LearnBuyCard.astro';
-import LearnQuickBuyStrip from '../../components/LearnQuickBuyStrip.astro';
 import LearnPriceBlock from '../../components/LearnPriceBlock.astro';
 import { getCatalogProducts, formatINR, isListed } from '../../lib/catalog';
 
@@ -146,7 +146,7 @@ const otherBrands = [
         Best Spirulina Brand in India: <br class="hidden sm:block"/>
         <span class="text-emerald-400 italic font-serif">How to Compare in 2026</span>
       </h1>
-      <LearnQuickBuyStrip handle="sujata-spirulina-capsules" lang="en" placement="best-brand-top" />
+      <LearnLabComboCard lang="en" placement="best-spirulina-brand-in-india-top" compact={true} />
 
       <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed max-w-2xl font-sans">
         Compare spirulina brands on six facts you can check yourself: a NABL lab report number, protein %, who issued the heavy-metal results, the FSSAI licence, what is in each tablet, and the cost per day.
@@ -317,6 +317,7 @@ const otherBrands = [
         </div>
       </section>
 
+      <LearnLabComboCard lang="en" placement="best-spirulina-brand-in-india-mid" />
       <LearnBuyCard
         handle="sujata-spirulina-sea-buckthorn-combo-pack"
         placement="best-brand-combo"

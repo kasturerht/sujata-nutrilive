@@ -2,7 +2,7 @@
 import { isListed } from '../../lib/catalog';
 // src/pages/learn/spirulina-in-marathi.astro
 import StoreLayout from '../../layouts/StoreLayout.astro';
-import LearnQuickBuyStrip from '../../components/LearnQuickBuyStrip.astro';
+import LearnLabComboCard from '../../components/LearnLabComboCard.astro';
 import StoreHeader from '../../components/StoreHeader.astro';
 import StoreFooter from '../../components/StoreFooter.astro';
 import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
@@ -17,7 +17,7 @@ const pageUrl = "https://www.sujatanutrilive.com/learn/spirulina-in-marathi";
 const faqs = [
   {
     question: "स्पिरुलिना म्हणजे काय आणि त्याचे मराठी नाव काय आहे? (What is Spirulina in Marathi?)",
-    answer: "स्पिरुलिना (Spirulina) हे निसर्गातील सर्वात शक्तिशाली निळे-हिरवे एकपेशीय शेवाळ (Blue-Green Microalgae - Arthrospira platensis) आहे. मराठीत याला 'निळसर-हिरवे शेवाळ' म्हटले जाते. जागतिक आरोग्य संघटना (WHO) आणि नासा (NASA) ने याला 'भविष्यातील सर्वोत्तम सुपरफूड' घोषित केले आहे. यात NABL लॅब-प्रमाणित ६२.३९% वनस्पती प्रथिने (IS 7219 प्रमाणित), आणि २९०.८९ mg/kg नैसर्गिक लोह (Fe) नैसर्गिक स्वरूपात असते."
+    answer: "स्पिरुलिना (Spirulina) हे निसर्गातील निळे-हिरवे एकपेशीय शेवाळ (Blue-Green Microalgae - Arthrospira platensis) आहे. मराठीत याला 'निळसर-हिरवे शेवाळ' म्हटले जाते. हे अन्न व अन्न-सप्लिमेंट म्हणून वापरले जाते. यात NABL लॅब-प्रमाणित ६२.३९% वनस्पती प्रथिने (IS 7219 प्रमाणित), आणि २९०.८९ mg/kg नैसर्गिक लोह (Fe) नैसर्गिक स्वरूपात असते."
   },
   {
     question: "स्पिरुलिना खाण्याचे मुख्य फायदे काय आहेत? (Spirulina che fayde)",
@@ -156,7 +156,7 @@ const articleAndFaqSchema = [
         Spirulina in Marathi: <br class="hidden sm:block"/>
         <span class="text-amber-400 italic font-serif">स्पिरुलिना म्हणजे काय? फायदे, उपयोग, तोटे व किंमत (2026)</span>
       </h1>
-      <LearnQuickBuyStrip handle="sujata-spirulina-capsules" lang="mr" placement="spirulina-in-marathi-top" />
+      <LearnLabComboCard lang="mr" placement="spirulina-in-marathi-top" compact={true} />
       <p class="text-emerald-100/90 text-xs sm:text-sm leading-relaxed max-w-2xl font-sans mt-3">सुजाता <a href="/product/sujata-spirulina-tablets" class="text-amber-300 underline underline-offset-2 font-semibold hover:text-amber-200">spirulina tablets</a> (स्पिरुलिना टॅब्लेट्स, 500 mg) आणि <a href="/product/sujata-spirulina-capsules" class="text-amber-300 underline underline-offset-2 font-semibold hover:text-amber-200">spirulina capsules</a> (शाकाहारी कॅप्सूल्स, 500 mg): किंमत, डोस आणि NABL अहवाल LAL-NN-131125023 (६२.३९% प्रथिने).</p>
 
       <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed max-w-2xl font-sans">
@@ -170,11 +170,11 @@ const articleAndFaqSchema = [
           <span class="bg-amber-400 text-black text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full tracking-wide">
             त्वरित सारांश • व्याख्या (Definition)
           </span>
-          <span class="text-xs text-emerald-300 font-semibold">Google AI & Medical Verified</span>
+          <span class="text-xs text-emerald-300 font-semibold">स्रोत: NABL अहवाल LAL-NN-131125023</span>
         </div>
         <p class="text-xs sm:text-sm text-gray-200 leading-relaxed font-sans">
           <strong class="text-amber-300 font-bold">स्पिरुलिना म्हणजे काय? (What is Spirulina in Marathi):</strong> 
-          स्पिरुलिना (Spirulina) हे निसर्गातील एक अतिसूक्ष्म <strong class="text-white">"निळसर-हिरवे शेवाळ" (Blue-Green Microalgae - <em>Arthrospira platensis</em>)</strong> आहे. जागतिक आरोग्य संघटना (WHO) आणि नासा (NASA) ने याला <em>'मानवजातीसाठी भविष्यातील सर्वोत्तम सुपरफूड'</em> घोषित केले आहे. यात NABL लॅब-प्रमाणित <strong class="text-emerald-300">६२.३९% वनस्पती प्रथिने (IS 7219)</strong>, <strong class="text-amber-300">२९०.८९ mg/kg नैसर्गिक लोह (Fe)</strong> नैसर्गिक स्वरूपात असते.
+          स्पिरुलिना (Spirulina) हे निसर्गातील एक अतिसूक्ष्म <strong class="text-white">"निळसर-हिरवे शेवाळ" (Blue-Green Microalgae - <em>Arthrospira platensis</em>)</strong> आहे. हे अन्न व अन्न-सप्लिमेंट म्हणून वापरले जाते. यात NABL लॅब-प्रमाणित <strong class="text-emerald-300">६२.३९% वनस्पती प्रथिने (IS 7219)</strong>, <strong class="text-amber-300">२९०.८९ mg/kg नैसर्गिक लोह (Fe)</strong> नैसर्गिक स्वरूपात असते.
         </p>
       </div>
 
@@ -190,7 +190,7 @@ const articleAndFaqSchema = [
         <span class="text-white/20">•</span>
         <span class="flex items-center gap-1.5"><span class="text-purple-400 font-bold">✓</span> उत्पादकाचे नाव पॅकवर</span>
         <span class="text-white/20">•</span>
-        <span class="flex items-center gap-1.5"><span class="text-amber-400 font-bold">✓</span> ९०-दिवस मनी-बॅक गॅरंटी (नियम लागू)</span>
+        <span class="flex items-center gap-1.5"><span class="text-amber-400 font-bold">✓</span> ९०-दिवस समाधान परत धोरण (नियम लागू)</span>
       </div>
     </div>
   </header>
@@ -206,7 +206,7 @@ const articleAndFaqSchema = [
         </h2>
         <div class="text-sm sm:text-base leading-relaxed text-gray-300 space-y-4">
           <p>
-            <strong>स्पिरुलिना (Spirulina)</strong> हे निसर्गातील एक अतिसूक्ष्म निळे-हिरवे शैवाल (Blue-Green Microalgae) आहे. मराठीत याला <strong>"निळसर-हिरवे शेवाळ"</strong> किंवा शैवाल म्हटले जाते. हे पृथ्वीवरील सर्वात जुन्या आणि पौष्टिक वनस्पतींपैकी एक मानले जाते. जगातील आघाडीच्या आरोग्य संस्था, जसे की <strong>जागतिक आरोग्य संघटना (WHO)</strong> आणि <strong>नासा (NASA)</strong> यांनी स्पिरुलिनाला <em class="text-amber-300">"मानवजातीसाठी भविष्यातील सर्वोत्तम सुपरफूड"</em> म्हणून घोषित केले आहे.
+            <strong>स्पिरुलिना (Spirulina)</strong> हे निसर्गातील एक अतिसूक्ष्म निळे-हिरवे शैवाल (Blue-Green Microalgae) आहे. मराठीत याला <strong>"निळसर-हिरवे शेवाळ"</strong> किंवा शैवाल म्हटले जाते. हे पृथ्वीवरील सर्वात जुन्या आणि पौष्टिक वनस्पतींपैकी एक मानले जाते. अमेरिकन फार्माकोपियाच्या (USP) 2011 च्या सुरक्षा पुनरावलोकनात (Marles et al., PMID 21793723) दूषितपणापासून मुक्त स्पिरुलिनाला सुरक्षितता वर्ग "A" दिला आहे.
           </p>
           <p>
             या छोट्या शैवालामध्ये अंड्यापेक्षा जास्त प्रथिने (Protein), पालकापेक्षा कितीतरी पटीने जास्त लोह (Iron), गाजरापेक्षा जास्त बीटा-कॅरोटीन आणि दुधापेक्षा जास्त कॅल्शियम नैसर्गिक स्वरूपात असते.
@@ -338,6 +338,7 @@ const articleAndFaqSchema = [
       </article>
 
       <!-- Direct buy: powder (smoothies, juice, face packs) -->
+      <LearnLabComboCard lang="mr" placement="spirulina-in-marathi-mid" />
       <LearnBuyCard
         handle="sujata-spirulina-powder"
         lang="mr"
@@ -503,7 +504,7 @@ const articleAndFaqSchema = [
           <span class="text-amber-400">५.</span> स्पिरुलिनाचे दुष्परिणाम, सावधगिरी आणि कोणी घेऊ नये?
         </h2>
         <p class="text-xs sm:text-sm text-gray-300 mb-6 leading-relaxed">
-          आरोग्यासाठी कोणतेही सुपरफूड सुरू करताना त्याची सुरक्षितता जाणून घेणे आवश्यक आहे. शुद्ध स्पिरुलिना हे जागतिक आरोग्य संघटनेने (WHO) संपूर्ण सुरक्षित मानले आहे. तरीही खालील वैद्यकीय बाबी समजून घेणे गरजेचे आहे:
+          आरोग्यासाठी कोणतेही सुपरफूड सुरू करताना त्याची सुरक्षितता जाणून घेणे आवश्यक आहे. USP च्या 2011 च्या पुनरावलोकनात (PMID 21793723) दूषितपणापासून मुक्त स्पिरुलिनाला सुरक्षितता वर्ग "A" दिला आहे. तरीही खालील वैद्यकीय बाबी समजून घेणे गरजेचे आहे:
         </p>
 
         <div class="space-y-4 text-xs sm:text-sm">

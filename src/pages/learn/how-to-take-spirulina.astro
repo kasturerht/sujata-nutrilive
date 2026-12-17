@@ -1,6 +1,7 @@
 ---
 // src/pages/learn/how-to-take-spirulina.astro
 import StoreLayout from '../../layouts/StoreLayout.astro';
+import LearnLabComboCard from '../../components/LearnLabComboCard.astro';
 import StoreHeader from '../../components/StoreHeader.astro';
 import StoreFooter from '../../components/StoreFooter.astro';
 import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
@@ -30,7 +31,7 @@ const faqs = [
   },
   {
     question: "How many spirulina tablets should I take per day?",
-    answer: "Standard adult daily serving: 2 capsules (1,000 mg). Active adults may take up to 4 capsules (2,000 mg), split morning and afternoon. Heavy-training athletes may take up to 10 capsules (5,000 mg) with physician guidance. The WHO safe upper intake for healthy adults is 10 g per day — do not exceed. Children 6-12 years: 500 mg (1 capsule) daily, after breakfast only, with parental consent. Pregnant/lactating women and anyone on prescribed medicine should consult a physician before use."
+    answer: "Standard adult daily serving: 2 capsules (1,000 mg). Active adults may take up to 4 capsules (2,000 mg), split morning and afternoon. Heavy-training athletes may take up to 10 capsules (5,000 mg) with physician guidance. Do not take more than the dose printed on the label unless a doctor advises it. Children 6-12 years: 500 mg (1 capsule) daily, after breakfast only, with parental consent. Pregnant/lactating women and anyone on prescribed medicine should consult a physician before use."
   },
   {
     question: "How long should I take spirulina to see results?",
@@ -194,6 +195,7 @@ const articleSchema = [
         </ol>
       </article>
 
+      <LearnLabComboCard lang="en" placement="how-to-take-spirulina-mid" />
       <LearnBuyCard
         handle="sujata-spirulina-capsules"
         lang="en"
@@ -225,7 +227,7 @@ const articleSchema = [
               <tr><td class="py-3 px-3 text-white">Active adult (higher intake)</td><td class="py-3 px-3 bg-emerald-950/40 text-emerald-200 font-bold">4</td><td class="py-3 px-3 text-emerald-200 font-bold">2,000 mg</td><td class="py-3 px-3 text-gray-300">2 breakfast + 2 lunch</td></tr>
               <tr><td class="py-3 px-3 text-white">High-protein fitness routine</td><td class="py-3 px-3 bg-emerald-950/40 text-emerald-200 font-bold">4-6</td><td class="py-3 px-3 text-emerald-200 font-bold">2,000-3,000 mg</td><td class="py-3 px-3 text-gray-300">Before meals</td></tr>
               <tr><td class="py-3 px-3 text-white">Heavy training athlete</td><td class="py-3 px-3 bg-emerald-950/40 text-emerald-200 font-bold">6-10</td><td class="py-3 px-3 text-emerald-200 font-bold">3,000-5,000 mg</td><td class="py-3 px-3 text-gray-300">Pre + post workout</td></tr>
-              <tr><td class="py-3 px-3 text-white">WHO safe upper limit</td><td class="py-3 px-3 bg-emerald-950/40 text-emerald-200 font-bold">—</td><td class="py-3 px-3 text-amber-300 font-bold">10,000 mg</td><td class="py-3 px-3 text-gray-300">Never exceed</td></tr>
+              <tr><td class="py-3 px-3 text-white">Sujata capsule label dose</td><td class="py-3 px-3 bg-emerald-950/40 text-emerald-200 font-bold">2</td><td class="py-3 px-3 text-amber-300 font-bold">1,000 mg</td><td class="py-3 px-3 text-gray-300">1 capsule twice a day</td></tr>
             </tbody>
           </table>
         </div>

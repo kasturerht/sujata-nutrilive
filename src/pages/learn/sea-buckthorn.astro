@@ -2,6 +2,7 @@
 // /learn/sea-buckthorn — English ingredient hub. No NABL report exists for sea buckthorn yet, so this page
 // quotes no lab values: only the product label (LABEL_FACTS) and live Shopify prices.
 import StoreLayout from '../../layouts/StoreLayout.astro';
+import LearnLabComboCard from '../../components/LearnLabComboCard.astro';
 import StoreHeader from '../../components/StoreHeader.astro';
 import StoreFooter from '../../components/StoreFooter.astro';
 import LearnBuyCard from '../../components/LearnBuyCard.astro';
@@ -102,6 +103,7 @@ const schema = [
         </table>
       </div>
 
+      <LearnLabComboCard lang="en" placement="sea-buckthorn-mid" />
       <div class="mt-8 grid gap-4 sm:grid-cols-2">
         <LearnBuyCard handle="sujata-sea-buckthorn-capsules" placement="hub-sea-buckthorn" compact={true} />
         <LearnBuyCard handle="sujata-spirulina-sea-buckthorn-combo-pack" placement="hub-sea-buckthorn-combo" compact={true} />

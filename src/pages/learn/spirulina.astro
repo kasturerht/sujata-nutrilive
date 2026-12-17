@@ -2,6 +2,7 @@
 // /learn/spirulina — English ingredient hub. Every number on this page comes from one of three sources:
 // the NABL lab report (src/config/lab-reports.mjs), the product label (LABEL_FACTS), or live Shopify prices.
 import StoreLayout from '../../layouts/StoreLayout.astro';
+import LearnLabComboCard from '../../components/LearnLabComboCard.astro';
 import StoreHeader from '../../components/StoreHeader.astro';
 import StoreFooter from '../../components/StoreFooter.astro';
 import LearnBuyCard from '../../components/LearnBuyCard.astro';
@@ -145,6 +146,7 @@ const schema = [
         </table>
       </div>
 
+      <LearnLabComboCard lang="en" placement="spirulina-mid" />
       <div class="mt-8 grid gap-4 sm:grid-cols-2">
         <LearnBuyCard handle="sujata-spirulina-tablets" placement="hub-spirulina-tablets" compact={true} />
         <LearnBuyCard handle="sujata-spirulina-capsules" placement="hub-spirulina-capsules" compact={true} />

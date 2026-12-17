@@ -4,7 +4,7 @@
 // heart, acidity, dry eyes) and quoted unverified origin/process facts. Product facts now come only from
 // the bottle label (SEA_BUCKTHORN_LABEL); plant facts are general and cited.
 import StoreLayout from '../../layouts/StoreLayout.astro';
-import LearnQuickBuyStrip from '../../components/LearnQuickBuyStrip.astro';
+import LearnLabComboCard from '../../components/LearnLabComboCard.astro';
 import StoreHeader from '../../components/StoreHeader.astro';
 import StoreFooter from '../../components/StoreFooter.astro';
 import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
@@ -121,7 +121,7 @@ const link = "text-emerald-300 underline underline-offset-2";
         Sea Buckthorn in Hindi: <br class="hidden sm:block"/>
         <span class="text-amber-400 italic font-serif">सी बकथॉर्न क्या है? फायदे, उपयोग, खुराक और नुकसान (2026)</span>
       </h1>
-      <LearnQuickBuyStrip handle="sujata-sea-buckthorn-capsules" lang="hi" placement="sea-buckthorn-in-hindi-top" />
+      <LearnLabComboCard lang="hi" placement="sea-buckthorn-in-hindi-top" compact={true} />
       <p class="text-emerald-100/90 text-xs sm:text-sm leading-relaxed max-w-2xl font-sans mt-3">सुजाता <a href="/product/sujata-sea-buckthorn-capsules" class="text-amber-300 underline underline-offset-2 font-semibold hover:text-amber-200">sea buckthorn capsules</a> (सी बकथॉर्न कैप्सूल): हर 0.5 g वेज कैप्सूल में 500 mg सी बकथॉर्न एक्सट्रैक्ट, दिन में दो बार 1 कैप्सूल। <a href="/product/sujata-spirulina-sea-buckthorn-combo-pack" class="text-amber-300 underline underline-offset-2 font-semibold hover:text-amber-200">spirulina sea buckthorn combo</a> भी उपलब्ध।</p>
 
       <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed max-w-2xl font-sans">
@@ -149,6 +149,7 @@ const link = "text-emerald-300 underline underline-offset-2";
         </div>
       </article>
 
+      <LearnLabComboCard lang="hi" placement="sea-buckthorn-in-hindi-mid" />
       <LearnBuyCard
         handle="sujata-sea-buckthorn-capsules"
         lang="hi"

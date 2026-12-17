@@ -11,6 +11,11 @@ const body = (text) => `---\nconst x = 1;\n---\n<p>${text}</p>\n`;
 
 const mustFlag = [
   ['en cure', 'Spirulina cures anaemia in weeks.'],
+  ['who nasa en', 'WHO and NASA have declared spirulina the best superfood of the future.'],
+  ['who nasa mr', 'जागतिक आरोग्य संघटना (WHO) आणि नासा (NASA) ने याला सुपरफूड घोषित केले आहे.'],
+  ['who nasa hi', 'विश्व स्वास्थ्य संगठन (WHO) और नासा (NASA) ने इसे सुपरफूड घोषित किया है।'],
+  ['who upper', 'The WHO safe upper intake for healthy adults is 10 g per day.'],
+  ['medical verified', 'Google AI & Medical Verified'],
   ['en miracle', 'A miracle superfood for everyone.'],
   ['en fat', 'This blend burns fat while you sleep.'],
   ['hi cure', 'यह कैप्सूल मधुमेह को जड़ से खत्म करता है।'],

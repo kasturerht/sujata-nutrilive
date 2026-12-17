@@ -2,7 +2,7 @@
 import { isListed } from '../../lib/catalog';
 // src/pages/learn/spirulina-in-hindi.astro
 import StoreLayout from '../../layouts/StoreLayout.astro';
-import LearnQuickBuyStrip from '../../components/LearnQuickBuyStrip.astro';
+import LearnLabComboCard from '../../components/LearnLabComboCard.astro';
 import StoreHeader from '../../components/StoreHeader.astro';
 import StoreFooter from '../../components/StoreFooter.astro';
 import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
@@ -17,7 +17,7 @@ const pageUrl = "https://www.sujatanutrilive.com/learn/spirulina-in-hindi";
 const faqs = [
   {
     question: "स्पिरुलिना क्या है और इसका हिंदी नाम क्या है? (What is Spirulina in Hindi?)",
-    answer: "स्पिरुलिना (Arthrospira platensis) एक सूक्ष्म नीले-हरे शैवाल (Blue-Green Microalgae) है जिसे हिंदी में 'नीली-हरी काई' या 'जल शैवाल' कहा जाता है। विश्व स्वास्थ्य संगठन (WHO) और नासा (NASA) ने इसे 'भविष्य का सर्वोत्तम सुपरफूड' घोषित किया है। सुजाता स्पिरुलिना में Lilaba NABL-मान्यता प्राप्त लैब रिपोर्ट (LAL-NN-131125023) के अनुसार 62.39% शुद्ध प्लांट प्रोटीन, 290.89 mg/kg प्राकृतिक आयरन और 1,407.91 mg/kg कैल्शियम प्राकृतिक रूप से मौजूद है।"
+    answer: "स्पिरुलिना (Arthrospira platensis) एक सूक्ष्म नीले-हरे शैवाल (Blue-Green Microalgae) है जिसे हिंदी में 'नीली-हरी काई' या 'जल शैवाल' कहा जाता है। इसे भोजन और फूड सप्लीमेंट के रूप में इस्तेमाल किया जाता है। सुजाता स्पिरुलिना में Lilaba NABL-मान्यता प्राप्त लैब रिपोर्ट (LAL-NN-131125023) के अनुसार 62.39% शुद्ध प्लांट प्रोटीन, 290.89 mg/kg प्राकृतिक आयरन और 1,407.91 mg/kg कैल्शियम प्राकृतिक रूप से मौजूद है।"
   },
   {
     question: "स्पिरुलिना खाने के मुख्य फायदे क्या हैं? (Spirulina ke Fayde)",
@@ -139,7 +139,7 @@ const articleAndFaqSchema = [
         Spirulina in Hindi: <br class="hidden sm:block"/>
         <span class="text-amber-400 italic font-serif">स्पिरुलिना क्या है? फायदे, खुराक, नुकसान और कीमत (2026)</span>
       </h1>
-      <LearnQuickBuyStrip handle="sujata-spirulina-capsules" lang="hi" placement="spirulina-in-hindi-top" />
+      <LearnLabComboCard lang="hi" placement="spirulina-in-hindi-top" compact={true} />
       <p class="text-emerald-100/90 text-xs sm:text-sm leading-relaxed max-w-2xl font-sans mt-3">सुजाता <a href="/product/sujata-spirulina-tablets" class="text-amber-300 underline underline-offset-2 font-semibold hover:text-amber-200">spirulina tablets</a> (स्पिरुलिना टैबलेट, 500 mg) और <a href="/product/sujata-spirulina-capsules" class="text-amber-300 underline underline-offset-2 font-semibold hover:text-amber-200">spirulina capsules</a> (वेज कैप्सूल, 500 mg): कीमत, खुराक और NABL रिपोर्ट LAL-NN-131125023 (62.39% प्रोटीन)।</p>
 
       <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed max-w-2xl font-sans">
@@ -153,11 +153,11 @@ const articleAndFaqSchema = [
           <span class="bg-amber-400 text-black text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full tracking-wide">
             त्वरित उत्तर • परिभाषा
           </span>
-          <span class="text-xs text-emerald-300 font-semibold">Google AI & Medical Verified</span>
+          <span class="text-xs text-emerald-300 font-semibold">स्रोत: NABL रिपोर्ट LAL-NN-131125023</span>
         </div>
         <p class="text-xs sm:text-sm text-gray-200 leading-relaxed font-sans">
           <strong class="text-amber-300 font-bold">स्पिरुलिना क्या है? (What is Spirulina in Hindi):</strong>
-          स्पिरुलिना (<em>Arthrospira platensis</em>) एक सूक्ष्म <strong class="text-white">"नीली-हरी काई" (Blue-Green Microalgae)</strong> है। WHO और NASA ने इसे <em>'भविष्य का सर्वोत्तम सुपरफूड'</em> घोषित किया है। Lilaba NABL-मान्यता लैब रिपोर्ट #LAL-NN-131125023 के अनुसार सुजाता स्पिरुलिना में <strong class="text-emerald-300">62.39% शुद्ध प्लांट प्रोटीन</strong>, <strong class="text-amber-300">290.89 mg/kg प्राकृतिक आयरन (Fe)</strong> और <strong class="text-emerald-300">1,407.91 mg/kg कैल्शियम</strong> मौजूद है।
+          स्पिरुलिना (<em>Arthrospira platensis</em>) एक सूक्ष्म <strong class="text-white">"नीली-हरी काई" (Blue-Green Microalgae)</strong> है। इसे भोजन और फूड सप्लीमेंट के रूप में इस्तेमाल किया जाता है। Lilaba NABL-मान्यता लैब रिपोर्ट #LAL-NN-131125023 के अनुसार सुजाता स्पिरुलिना में <strong class="text-emerald-300">62.39% शुद्ध प्लांट प्रोटीन</strong>, <strong class="text-amber-300">290.89 mg/kg प्राकृतिक आयरन (Fe)</strong> और <strong class="text-emerald-300">1,407.91 mg/kg कैल्शियम</strong> मौजूद है।
         </p>
       </div>
 
@@ -189,7 +189,7 @@ const articleAndFaqSchema = [
             <strong>स्पिरुलिना (Spirulina)</strong> एक सूक्ष्म नीले-हरे शैवाल (Blue-Green Microalgae) है जिसका वैज्ञानिक नाम <em>Arthrospira platensis</em> है। हिंदी में इसे <strong>"नीली-हरी काई"</strong> या "जल शैवाल" कहा जाता है। यह पृथ्वी पर पाए जाने वाले सबसे पुराने जीवों में से एक है और लगभग 3.5 अरब साल पहले से पृथ्वी पर मौजूद है।
           </p>
           <p>
-            <strong>विश्व स्वास्थ्य संगठन (WHO)</strong>, <strong>नासा (NASA)</strong> और <strong>संयुक्त राष्ट्र (UN)</strong> ने स्पिरुलिना को <em class="text-amber-300">"मानव जाति के लिए भविष्य का सर्वोत्तम सुपरफूड"</em> घोषित किया है। इसमें अंडे से ज़्यादा प्रोटीन, पालक से कई गुना अधिक आयरन, गाजर से ज़्यादा बीटा-कैरोटीन और दूध से अधिक कैल्शियम प्राकृतिक रूप से मौजूद है।
+            अमेरिकी फार्माकोपिया (USP) की 2011 की सुरक्षा समीक्षा (Marles et al., PMID 21793723) ने संदूषण-मुक्त स्पिरुलिना को सुरक्षा श्रेणी "A" दी है। सुजाता स्पिरुलिना की NABL लैब रिपोर्ट (LAL-NN-131125023) में 62.39% प्रोटीन, 290.89 mg/kg आयरन और 1,407.91 mg/kg कैल्शियम मापा गया है।
           </p>
         </div>
 
@@ -266,6 +266,7 @@ const articleAndFaqSchema = [
         </div>
       </article>
 
+      <LearnLabComboCard lang="hi" placement="spirulina-in-hindi-mid" />
       <LearnBuyCard
         handle="sujata-spirulina-powder"
         lang="hi"

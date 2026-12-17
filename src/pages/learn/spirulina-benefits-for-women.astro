@@ -5,6 +5,7 @@
 // Removed: cure/treats anemia, PCOS ICD references, Telogen Effluvium, pregnancy/lactation dosing specifics,
 // hemoglobin g/dL outcome promises, money-back-if-hemoglobin, MedicalCondition schema, drug comparisons.
 import StoreLayout from '../../layouts/StoreLayout.astro';
+import LearnLabComboCard from '../../components/LearnLabComboCard.astro';
 import StoreHeader from '../../components/StoreHeader.astro';
 import StoreFooter from '../../components/StoreFooter.astro';
 import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
@@ -26,7 +27,7 @@ const faqs = [
   },
   {
     question: "What is a sensible daily serving of spirulina for adult women?",
-    answer: "A typical adult serving is 1,000-2,000 mg per day (2-4 capsules of 500 mg), taken with 250 ml of warm water after breakfast. Active adults may take up to 3,000 mg split across two servings. The WHO safe upper intake for healthy adults is 10 g per day — do not exceed. Girls under 18, pregnant or lactating women, women with a medical condition and women on prescribed medication should consult their physician or gynaecologist before use."
+    answer: "A typical adult serving is 1,000-2,000 mg per day (2-4 capsules of 500 mg), taken with 250 ml of warm water after breakfast. Active adults may take up to 3,000 mg split across two servings. Do not take more than the dose printed on the label unless a doctor advises it. Girls under 18, pregnant or lactating women, women with a medical condition and women on prescribed medication should consult their physician or gynaecologist before use."
   },
   {
     question: "Can spirulina be a protein top-up for vegetarian women?",
@@ -181,6 +182,7 @@ const articleSchema = [
         </div>
       </article>
 
+      <LearnLabComboCard lang="en" placement="spirulina-benefits-for-women-mid" />
       <LearnBuyCard
         handle="sujata-spirulina-capsules"
         lang="en"

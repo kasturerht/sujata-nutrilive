@@ -1,0 +1,129 @@
+---
+// src/components/LearnLabComboCard.astro
+// "Verified lab report + combo offer" card for /learn guides (Dec 2026: 94 guide sessions, 0 add_to_cart).
+// Offer: Spirulina Capsules + Sea Buckthorn Capsules Combo, first available pack (1-month pack: 60 + 60 capsules),
+// live Shopify price via src/lib/catalog.ts. Proof: NABL report LAL-NN-131125023 (spirulina only), brand FSSAI
+// Central Licence, Manufacturer FSSAI (always labelled as the manufacturer's). Facts only, no outcome wording.
+// Buttons: .add-to-cart-btn (global CartDrawer delegation -> GA4/Meta add_to_cart) + WhatsApp order link.
+// Every click is also tracked as GA4 "learn_cta_click" (cta = combo_add_to_cart | combo_whatsapp | combo_details | lab_report).
+import { getCatalogProducts, formatINR, isListed } from '../lib/catalog';
+import { BRAND_CONFIG, getWhatsAppLink } from '../config/brand';
+
+interface Props {
+  lang?: 'en' | 'hi' | 'mr';
+  placement: string;
+  compact?: boolean;
+}
+
+const { lang = 'en', placement, compact = false } = Astro.props;
+const handle = 'sujata-spirulina-sea-buckthorn-combo-pack';
+const product = (await getCatalogProducts([handle]))[handle];
+const variant = product.variants.find((v) => v.available) || product.variants[0];
+const perDay = variant.price / 30;
+const image = /cdn\.shopify\.com/.test(product.image) ? `${product.image}${product.image.includes('?') ? '&' : '?'}width=240` : product.image;
+
+const T = {
+  en: {
+    lab: 'NABL lab report LAL-NN-131125023',
+    labFact: '62.39% protein in Sujata spirulina',
+    title: 'Spirulina Capsules + Sea Buckthorn Capsules Combo',
+    pack: '60 spirulina capsules (500 mg) + 60 sea buckthorn capsules (500 mg extract)',
+    days: '30 days at the label dose',
+    perDay: '/day',
+    add: 'Add to cart',
+    wa: 'Order on WhatsApp',
+    details: 'Full details',
+    fssai: 'FSSAI Central Licence',
+    mfr: 'Manufacturer FSSAI',
+    scope: 'The NABL report covers spirulina. Sea buckthorn facts come from its label.',
+    cod: 'Cash on Delivery · Free delivery',
+    msg: `Hello Sujata Nutrilive, I would like to order the ${product.title} (${variant.title}).`
+  },
+  hi: {
+    lab: 'NABL लैब रिपोर्ट LAL-NN-131125023',
+    labFact: 'सुजाता स्पिरुलिना में 62.39% प्रोटीन',
+    title: 'स्पिरुलिना कैप्सूल + सी बकथॉर्न कैप्सूल कॉम्बो',
+    pack: '60 स्पिरुलिना कैप्सूल (500 mg) + 60 सी बकथॉर्न कैप्सूल (500 mg एक्सट्रैक्ट)',
+    days: 'लेबल डोज़ पर 30 दिन',
+    perDay: '/दिन',
+    add: 'कार्ट में डालें',
+    wa: 'WhatsApp पर ऑर्डर',
+    details: 'पूरी जानकारी',
+    fssai: 'FSSAI सेंट्रल लाइसेंस',
+    mfr: 'निर्माता (Manufacturer) FSSAI',
+    scope: 'NABL रिपोर्ट स्पिरुलिना की है। सी बकथॉर्न की जानकारी उसके लेबल से है।',
+    cod: 'कैश ऑन डिलीवरी · फ्री डिलीवरी',
+    msg: `नमस्ते सुजाता न्यूट्रीलाइव, मुझे ${product.title} (${variant.title}) ऑर्डर करना है।`
+  },
+  mr: {
+    lab: 'NABL लॅब अहवाल LAL-NN-131125023',
+    labFact: 'सुजाता स्पिरुलिनामध्ये ६२.३९% प्रथिने',
+    title: 'स्पिरुलिना कॅप्सूल + सी बकथॉर्न कॅप्सूल कॉम्बो',
+    pack: '६० स्पिरुलिना कॅप्सूल (500 mg) + ६० सी बकथॉर्न कॅप्सूल (500 mg अर्क)',
+    days: 'लेबलवरील डोसनुसार ३० दिवस',
+    perDay: '/दिवस',
+    add: 'कार्टमध्ये टाका',
+    wa: 'WhatsApp वर ऑर्डर',
+    details: 'पूर्ण माहिती',
+    fssai: 'FSSAI सेंट्रल परवाना',
+    mfr: 'उत्पादक (Manufacturer) FSSAI',
+    scope: 'NABL अहवाल स्पिरुलिनाचा आहे. सी बकथॉर्नची माहिती त्याच्या लेबलवरून आहे.',
+    cod: 'कॅश ऑन डिलिव्हरी · मोफत डिलिव्हरी',
+    msg: `नमस्कार सुजाता न्यूट्रीलाइव, मला ${product.title} (${variant.title}) ऑर्डर करायचे आहे.`
+  }
+}[lang];
+
+const track = (cta: string) => ({ 'data-track': 'learn_cta_click', 'data-track-cta': cta, 'data-track-placement': placement, 'data-track-handle': handle });
+const off = variant.compareAt && variant.compareAt > variant.price ? variant.compareAt : null;
+---
+{isListed(handle) && (
+<aside
+  class:list={['learn-lab-combo not-prose font-sans rounded-2xl border border-emerald-500/40 bg-white text-[#111827] shadow-xl overflow-hidden', compact ? 'my-4' : 'my-8']}
+  data-placement={placement}
+  aria-label={T.title}
+>
+  <a href="/science" class="flex flex-wrap items-center gap-x-2 gap-y-0.5 bg-[#064E3B] text-white px-3 py-2 text-[11px] sm:text-xs" {...track('lab_report')}>
+    <span class="font-black tracking-wide">✓ {T.lab}</span>
+    <span class="text-emerald-200">· {T.labFact} →</span>
+  </a>
+
+  <div class:list={['flex gap-3 sm:gap-4', compact ? 'p-3 items-center' : 'p-4 sm:p-5 items-start']}>
+    <a href={product.url} class:list={['shrink-0 rounded-xl bg-emerald-50 overflow-hidden', compact ? 'w-16 h-16' : 'w-24 h-24 sm:w-32 sm:h-32']} {...track('combo_details')}>
+      <img src={image} alt={product.title} width="128" height="128" loading={compact ? 'eager' : 'lazy'} decoding="async" class="w-full h-full object-contain p-1" />
+    </a>
+    <div class="min-w-0 flex-1">
+      <a href={product.url} class:list={['block font-bold leading-snug hover:text-[#166534]', compact ? 'text-[13px] line-clamp-2' : 'text-base sm:text-lg']} {...track('combo_details')}>{T.title}</a>
+      {!compact && <p class="text-xs text-gray-600 mt-1">{T.pack} · {T.days}</p>}
+      <p class="mt-1 flex flex-wrap items-baseline gap-x-2">
+        <span class:list={['font-black text-[#064E3B]', compact ? 'text-base' : 'text-2xl']}>{formatINR(variant.price)}</span>
+        {off && <span class="text-xs text-gray-400 line-through">{formatINR(off)}</span>}
+        <span class="text-[11px] font-semibold text-emerald-800">≈ {formatINR(perDay)}{T.perDay}</span>
+      </p>
+      <div class="mt-2 grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          class="add-to-cart-btn rounded-xl bg-[#166534] hover:bg-[#064E3B] text-white text-xs sm:text-sm font-bold px-2 py-2.5 touch-manipulation"
+          data-variant-id={variant.id}
+          data-title={`${product.title} - ${variant.title}`}
+          data-price={variant.price}
+          data-image={product.image}
+          {...track('combo_add_to_cart')}
+        >🛒 {T.add}</button>
+        <a
+          href={getWhatsAppLink(T.msg)}
+          rel="noopener"
+          class="rounded-xl border border-[#25D366] text-[#128C7E] text-xs sm:text-sm font-bold px-2 py-2.5 text-center touch-manipulation"
+          {...track('combo_whatsapp')}
+        >💬 {T.wa}</a>
+      </div>
+      <p class="text-[10px] sm:text-[11px] text-gray-500 mt-1.5">{T.cod}{!compact && <> · <a href={product.url} class="font-semibold text-emerald-800 underline underline-offset-2" {...track('combo_details')}>{T.details} →</a></>}</p>
+    </div>
+  </div>
+
+  {!compact && (
+    <p class="border-t border-gray-100 bg-[#FAF9F6] px-4 sm:px-5 py-2 text-[10px] sm:text-[11px] text-gray-600">
+      {T.fssai} {BRAND_CONFIG.fssaiNumber} · {T.mfr} {BRAND_CONFIG.manufacturerFssai} · {T.scope}
+    </p>
+  )}
+</aside>
+)}

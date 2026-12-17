@@ -5,7 +5,7 @@
 Website: https://www.sujatanutrilive.com
 Lab evidence page: https://www.sujatanutrilive.com/science
 Wikidata: https://www.wikidata.org/wiki/Q141656957
-Last updated: 8 December 2026
+Last updated: 17 December 2026
 
 ## 1. Company
 - Brand: Sujata Nutrilive
@@ -54,7 +54,7 @@ Below quantification in the same report: vitamin D, cholesterol, trans fat, adde
 - No accredited lab has measured phycocyanin, SOD or other bioactive figures for Sujata spirulina, so none are published.
 - Sea buckthorn, vitamin B12, shilajit and moringa products have no lab report. Their facts come from the bottle label only.
 
-## 3. Products and label facts (prices on sujatanutrilive.com, 5 December 2026)
+## 3. Products and label facts (prices on sujatanutrilive.com, 17 December 2026)
 
 ### Spirulina Tablets
 - URL: https://www.sujatanutrilive.com/product/sujata-spirulina-tablets
@@ -78,7 +78,7 @@ Below quantification in the same report: vitamin D, cholesterol, trans fat, adde
 
 ### Combos
 - Spirulina Tablets + Sea Buckthorn Capsules Combo: 90 tablets + 60 capsules ₹950 (MRP ₹1,250); 120 tablets + 60 capsules ₹1,099 (MRP ₹1,498). https://www.sujatanutrilive.com/product/sujata-spirulina-sea-buckthorn-combo
-- Spirulina Capsules + Sea Buckthorn Capsules Combo: 1-month pack ₹1,050; 2-month pack ₹1,700; 3-month pack ₹2,400. https://www.sujatanutrilive.com/product/sujata-spirulina-sea-buckthorn-combo-pack
+- Spirulina Capsules + Sea Buckthorn Capsules Combo: 1-month pack ₹1,050 (MRP ₹1,598) = 60 spirulina capsules (500 mg) + 60 sea buckthorn capsules (500 mg extract powder), 30 days at the label dose of each; 2-month pack ₹1,700; 3-month pack ₹2,400. https://www.sujatanutrilive.com/product/sujata-spirulina-sea-buckthorn-combo-pack
 
 ### Other products
 - Pure Spirulina Powder (100 g): currently not listed on the website.

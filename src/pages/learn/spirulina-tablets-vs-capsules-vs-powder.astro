@@ -3,6 +3,7 @@
 // Rewritten 2026-12-05: label facts and live prices only. No tablet composition claims beyond
 // "500 mg spirulina per tablet" until a signed tablet spec sheet is on file.
 import StoreLayout from '../../layouts/StoreLayout.astro';
+import LearnLabComboCard from '../../components/LearnLabComboCard.astro';
 import StoreHeader from '../../components/StoreHeader.astro';
 import StoreFooter from '../../components/StoreFooter.astro';
 import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
@@ -143,6 +144,7 @@ const h2 = "text-xl sm:text-2xl font-serif font-bold text-white mb-4";
       <section id="choose-your-format" class={card}>
         <h2 class={h2}>Choose your format and order</h2>
         <div class="space-y-6">
+          <LearnLabComboCard lang="en" placement="spirulina-tablets-vs-capsules-vs-powder-mid" />
           <LearnBuyCard handle="sujata-spirulina-tablets" placement="tvc-format-tablets" badge="Lowest cost per day" heading="Spirulina Tablets (500mg)" pitch="1 to 2 tablets twice a day with water. 120 tablets." />
           <LearnBuyCard handle="sujata-spirulina-capsules" placement="tvc-format-capsules" badge="No taste" heading="Spirulina Veg Capsules (500mg)" pitch="Vegetarian capsule shell. 1 capsule twice a day." />
           {powderListed && <LearnBuyCard handle="sujata-spirulina-powder" placement="tvc-format-powder" badge="For daily blenders" heading="Spirulina Powder (100g)" pitch="Mix into smoothies, chaas or juice." />}
