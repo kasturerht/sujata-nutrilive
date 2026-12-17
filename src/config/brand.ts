@@ -42,7 +42,7 @@ export const BRAND_CONFIG = {
     ordersSince: "March 2026",
   },
   announcementTickers: [
-    "🌿 100% Pure, Chemical-Free Hydro-Cultivated Spirulina",
+    "✅ FSSAI Central Licence #11526999001381",
     "🧪 Spirulina NABL Report: 62.39% Plant Protein",
     "💵 Free Cash on Delivery (COD) Pan-India",
     "⚡ Dispatches in 24 Hours"

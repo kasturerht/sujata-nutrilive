@@ -55,6 +55,15 @@ const mustFlag = [
   ['tablet binder 2', '500 mg spirulina tablets with no binders.'],
   ['tablet binder 3', 'Tablets use hydraulic compression with zero chemical binder.'],
   ['mr tablet binder', '६० गोळ्या • शून्य केमिकल बाईंडर'],
+  ['hydro cultivated', '100% Pure, Chemical-Free Hydro-Cultivated Spirulina'],
+  ['chemical free', 'Buy pure, chemical-free spirulina in India.'],
+  ['dried below 40', 'Dried Below 40°C • Zero Fillers'],
+  ['dried low temp', 'Dried at low temperature (below 40°C)'],
+  ['without chemicals', 'Our spirulina is grown without chemicals.'],
+  ['cold pressed powder', 'Pure Cold-Pressed Powder'],
+  ['live enzymes', 'Cold Pressed. Live Enzymes.'],
+  ['mr chemical purity', 'प्रथिने आणि १००% शून्य केमिकल शुद्धतेचे आहेत'],
+  ['hi chemical free', 'केमिकल-मुक्त स्पिरुलिना'],
 ];
 const mustPass = [
   ['en nutrient claim', 'Iron contributes to normal formation of red blood cells.'],
@@ -70,6 +79,7 @@ const mustPass = [
   ['capsule zero additive', 'Spirulina capsules: 500 mg spirulina in a vegetarian shell, no binders added.'],
   ['tablet plain', 'Sujata spirulina tablets contain 500 mg spirulina each.'],
   ['neutral best', 'No single brand is best for everyone.'],
+  ['licence fact', 'FSSAI Central Licence 11526999001381 · NABL Tested • 62.39% Protein'],
 ];
 
 let failed = 0;

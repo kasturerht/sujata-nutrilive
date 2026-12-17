@@ -19,7 +19,7 @@ export const homeFaqs: HomeFaq[] = [
   },
   {
     question: "Will it smell fishy or swampy like other spirulina?",
-    answer: "No. Our spirulina is hydro-cultivated without chemicals and dried at low temperature (below 40°C), which keeps the smell mild. The vegetarian capsules have no noticeable odour; the powder has a light, fresh green taste."
+    answer: "Capsules and tablets are swallowed whole with water, so you notice little taste or smell. The vegetarian capsules have no noticeable odour; the powder has a light, fresh green taste."
   },
   {
     question: "Can I take spirulina if I have thyroid, diabetes or high BP?",

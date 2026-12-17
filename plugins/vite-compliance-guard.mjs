@@ -186,6 +186,14 @@ const RULES = [
   // Spirulina is grown and processed by the contract manufacturer in Surat; no document on file
   // supports a cultivation-structure or drying-temperature claim. Generic wording such as
   // "dry spirulina below 40 °C" stays allowed.
+  // Owner decision 17-12-2026: no document supports "hydro-cultivated", "chemical-free",
+  // "dried below 40 °C", "cold-pressed" or "live enzymes" for Sujata spirulina either.
+  {
+    id: 'unverified-cultivation-wording',
+    pattern: /hydro[\s-]*cultivat|hydroponic|chemical[\s-]*free|without\s+chemicals|\bdried\s+(?:at\s+(?:a\s+)?low[\s-]+temperature\s*\(?\s*)?(?:below|under)\s*40|cold[\s-]*pressed\s+(?:spirulina|powder)|live\s+enzymes|केमिकल[\s-]*(?:मुक्त|फ्री)|रसायन[\s-]*मुक्त|शून्य\s+केमिकल\s+शुद्ध/i,
+    why: 'Cultivation or processing claim with no supporting document (owner decision 17-12-2026). Use NABL report LAL-NN-131125023 and FSSAI 11526999001381 facts instead.',
+    scanRaw: true
+  },
   {
     id: 'unverified-process-claim',
     pattern: /hydro[\s-]*domes?|हा[यइ]ड्रो[\s-]*डोम|\bcryo|क्रायो|sub[\s-]*40\b|सब[\s-]*४०/i,

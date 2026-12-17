@@ -206,7 +206,7 @@
         "impressions": 1793,
         "clicks": 7,
         "ctr": 0.0039,
-        "position": 8.0,
+        "position": 8,
         "window": "2026-11-15..2026-12-13"
       },
       "reason": "Phase 3 CTR upgrade: 747+ impressions came from 'spirulina in hindi name' / 'spirulina hindi name' without 'Hindi Name' in title; added instant Hindi answer & removed unverified drying-temp badge; measureOn 2027-01-11."
@@ -275,6 +275,14 @@
         "description": "How to take spirulina: label dose of 1 capsule twice a day (1,000 mg) or 1-2 tablets twice a day, with water. Practical tips and FAQs."
       },
       "reason": "Compliance: meta description and body cut to the bottle label dose (owner decision 17-12-2026). Title unchanged; the 2027-01-11 CTR read now covers a changed description."
+    },
+    {
+      "date": "2026-12-17",
+      "url": "(StoreLayout default, pages without their own description)",
+      "after": {
+        "description": "Buy NABL lab-tested spirulina: 62.39% protein (report LAL-NN-131125023). FSSAI Central Licence 11526999001381. Veg capsules, tablets & powder. Free COD."
+      },
+      "reason": "Compliance: removed cultivation and drying-process wording with no supporting document (owner decision 17-12-2026); replaced with NABL and FSSAI facts."
     }
   ]
 }
