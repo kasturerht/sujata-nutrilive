@@ -1,0 +1,90 @@
+---
+// src/pages/learn/sea-buckthorn-juice-vs-capsules-vs-oil.astro (Step 3 cluster, 2026-12-17)
+// Sujata facts: SEA_BUCKTHORN_LABEL (bottle label). Juice and oil: format facts and "what to check" only, no
+// figures for other brands, no benefit or outcome claims. Sea buckthorn has no NABL report.
+import LearnGuideLayout from '../../layouts/LearnGuideLayout.astro';
+import LearnLabComboCard from '../../components/LearnLabComboCard.astro';
+import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import { SEA_BUCKTHORN_LABEL as SB } from '../../config/lab-reports.mjs';
+import { getCatalogProducts, formatINR } from '../../lib/catalog';
+
+const slug = 'sea-buckthorn-juice-vs-capsules-vs-oil';
+const cat = await getCatalogProducts(['sujata-sea-buckthorn-capsules']);
+const sb = cat['sujata-sea-buckthorn-capsules'].variants[0];
+const nut = (name: string) => (SB.nutrition.find((r: string[]) => r[0] === name) || [])[1];
+
+const faqs = [
+  { q: 'Which is better: sea buckthorn juice or capsules?', a: 'It depends on what you want to manage. Juice is a drink: check the sea buckthorn %, added sugar and storage after opening. Capsules give a fixed amount per dose with no taste. Sujata sea buckthorn capsules hold 500 mg of extract powder each; the label dose is 1 capsule twice a day after meals.' },
+  { q: 'Are Sujata sea buckthorn capsules oil capsules?', a: 'No. Each 0.5 g vegetarian capsule contains 500 mg of sea buckthorn (Hippophae rhamnoides) extract powder. It is a powder capsule, not an oil softgel.' },
+  { q: 'What does the Sujata sea buckthorn label list per capsule?', a: `Energy ${nut('Energy')}, total fat ${nut('Total fat')}, omega 3 fatty acid ${nut('Omega 3 fatty acid')}, omega 6 fatty acid ${nut('Omega 6 fatty acid')}, omega 9 fatty acid ${nut('Omega 9 fatty acid')}, vitamin C ${nut('Vitamin C')}, vitamin E ${nut('Vitamin E')}, vitamin A ${nut('Vitamin A')}. These are label values; there is no lab report for sea buckthorn.` },
+  { q: 'How much does sea buckthorn cost per day?', a: `Sujata sea buckthorn capsules: 60 capsules for ${formatINR(sb.price)}, which last 30 days at the label dose, so about ${formatINR(sb.price / 30)} a day. For juice or oil, divide the price by the days the bottle lasts at its own label serving.` },
+  { q: 'Who should ask a doctor before taking sea buckthorn?', a: 'Anyone who is pregnant or breastfeeding, on medication, or has a medical condition. The Sujata label says 1 capsule twice a day after meals, or as directed by the physician.' },
+];
+
+const sources = [
+  { label: 'Sujata sea buckthorn capsules: bottle label (nutrition, dose, manufacturer)', href: '/product/sujata-sea-buckthorn-capsules' },
+  { label: 'Sea buckthorn capsules buyer\'s guide', href: '/learn/sea-buckthorn-capsules-buyers-guide' },
+  { label: 'FSSAI licence lookup (FoSCoS)', href: 'https://foscos.fssai.gov.in/' },
+];
+---
+<LearnGuideLayout
+  slug={slug}
+  title="Sea Buckthorn Juice vs Capsules vs Oil: Which to Buy?"
+  description={`Sea buckthorn juice vs capsules vs oil softgels: what each is, label checks and cost per day. Sujata capsules: 500 mg extract, ${formatINR(sb.price)} for 60.`}
+  headline="Sea Buckthorn Juice vs Capsules vs Oil: Which Format Should You Buy?"
+  h1="Sea Buckthorn Juice vs Capsules vs Oil:"
+  h1Accent="Which format should you buy?"
+  crumb="Juice vs capsules vs oil"
+  directAnswer={`Juice is a drink, oil softgels hold sea buckthorn oil, and powder capsules hold dried extract. Capsules are the easiest to dose and carry, with no taste. Sujata sea buckthorn capsules contain 500 mg of extract powder each (not oil); the label dose is 1 capsule twice a day after meals, about ${formatINR(sb.price / 30)} a day. For juice, check the sea buckthorn %, added sugar and storage.`}
+  image="/products/sujata-sea-buckthorn-capsules-bottle.jpg"
+  published="2026-12-17T10:00:00+05:30"
+  modified="2026-12-17T10:00:00+05:30"
+  faqs={faqs}
+  sources={sources}
+>
+  <section class="g-card">
+    <h2 class="g-h2">The three formats compared</h2>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>Point</th><th>Juice</th><th>Oil softgels</th><th>Powder capsules (Sujata)</th></tr></thead>
+        <tbody>
+          <tr><td>What's inside</td><td>Berry juice; may contain added water or sugar</td><td>Oil from the seed and/or fruit</td><td>500 mg sea buckthorn extract powder per 0.5 g veg capsule</td></tr>
+          <tr><td>Dose</td><td>ml per serving, as on its label</td><td>Softgels per day, as on its label</td><td>1 capsule twice a day after meals</td></tr>
+          <tr><td>Taste</td><td>Sour unless sweetened: check added sugar</td><td>None if swallowed</td><td>None</td></tr>
+          <tr><td>Storage</td><td>Check the label for storage after opening</td><td>Check the label</td><td>Keep the bottle closed, as on the label</td></tr>
+          <tr><td>Shell</td><td>—</td><td>May be gelatin: check if you are vegetarian</td><td>Vegetarian capsule</td></tr>
+          <tr><td>Check on the label</td><td>Sea buckthorn %, added sugar, serving size</td><td>mg of oil per softgel, oil source, shell type</td><td>mg of extract per capsule, nutrition table</td></tr>
+          <tr><td>Cost per day</td><td>Price ÷ days at label serving</td><td>Price ÷ days at label dose</td><td>{`${formatINR(sb.price)} ÷ 30 days ≈ ${formatINR(sb.price / 30)}`}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">No figures are given for other brands' products: read their labels. Sujata sea buckthorn has no lab report; its facts come from the bottle label.</p>
+  </section>
+
+  <LearnLabComboCard lang="en" placement={`${slug}-mid`} />
+
+  <section class="g-card">
+    <h2 class="g-h2">Sujata sea buckthorn capsule: label nutrition per capsule</h2>
+    <div class="g-table-wrap">
+      <table class="g-table" style="min-width:360px">
+        <thead><tr><th>Nutrient</th><th>Per capsule (0.5 g)</th></tr></thead>
+        <tbody>
+          {SB.nutrition.map((r: string[]) => (<tr><td>{r[0]}</td><td>{r[1]}</td></tr>))}
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">{`From the bottle label. Serving size ${SB.servingSize}; ${SB.servingsPerContainer} servings per bottle. Brand FSSAI Central License ${SB.brandFssai}; Manufacturer FSSAI ${SB.manufacturerFssai} (Spiru Swastha India Pvt Ltd, Surat).`}</p>
+  </section>
+
+  <section class="g-card">
+    <h2 class="g-h2">Which format fits you</h2>
+    <ul class="g-list">
+      <li><strong>Capsules</strong> if you want no taste, a fixed dose and a bottle that travels.</li>
+      <li><strong>Juice</strong> if you prefer a drink and will finish the bottle within its opened shelf life.</li>
+      <li><strong>Oil softgels</strong> if you specifically want the oil; check the shell if you are vegetarian.</li>
+    </ul>
+    <p class="g-p mt-3">More detail: <a href="/learn/sea-buckthorn-capsules-buyers-guide">sea buckthorn capsules buyer's guide</a> · <a href="/learn/which-company-sea-buckthorn-is-best">what to check when comparing brands</a>.</p>
+  </section>
+
+  <LearnBuyCard handle="sujata-sea-buckthorn-capsules" placement={`${slug}-capsules`} badge="500 mg extract powder" heading="Sujata Sea Buckthorn Capsules (60)" pitch="1 capsule twice a day after meals. 60 capsules last 30 days." />
+</LearnGuideLayout>

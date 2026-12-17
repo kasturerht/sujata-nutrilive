@@ -1,0 +1,96 @@
+---
+// src/pages/learn/spirulina-side-effects.astro (Step 3 cluster, 2026-12-17)
+// Safety facts come only from MedlinePlus "Blue-green algae" (NLM, read 2026-12-17) and the USP safety review
+// (Marles et al. 2011, PMID 21793723). Sujata facts: label dose, NABL report scope, manufacturer CoA scope.
+// Microcystins have not been measured for Sujata spirulina: the page says so.
+import LearnGuideLayout from '../../layouts/LearnGuideLayout.astro';
+import LearnLabComboCard from '../../components/LearnLabComboCard.astro';
+
+const slug = 'spirulina-side-effects';
+
+const faqs = [
+  { q: 'What are the side effects of spirulina?', a: 'MedlinePlus (U.S. National Library of Medicine) lists side effects of uncontaminated blue-green algae as typically mild: nausea, vomiting, diarrhoea, headache and dizziness. The serious risk comes from contaminated products, which can contain liver toxins called microcystins.' },
+  { q: 'How much spirulina per day is safe?', a: 'Stay at the dose printed on your product label. For Sujata spirulina capsules that is 1 capsule (500 mg) twice a day; for tablets, 1 to 2 tablets (500 mg each) twice a day with water. Do not take more than the label dose unless a doctor advises it.' },
+  { q: 'Who should not take spirulina?', a: 'MedlinePlus advises avoiding blue-green algae during pregnancy and breastfeeding, calls it possibly unsafe for children, and advises people with autoimmune conditions to avoid it. It also advises stopping at least 2 weeks before scheduled surgery. Anyone on medication should ask their doctor first.' },
+  { q: 'Can spirulina interact with medicines?', a: 'MedlinePlus lists cautions with diabetes medicines (blood sugar may drop too low) and with medicines that suppress the immune system. If you take any medicine, ask your doctor before adding spirulina, and never stop a prescribed medicine on your own.' },
+  { q: 'Is Sujata spirulina tested for contaminants?', a: 'Partly. The manufacturer\'s own batch certificate (CoA SJT-2026-B08, not a NABL report) reports lead below 0.01 ppm and arsenic, cadmium and mercury below detection for the capsules and powder. Microcystins have not been tested for Sujata spirulina, and the NABL report covers nutrients only.' },
+  { q: 'Is spirulina safe to take every day?', a: 'MedlinePlus says uncontaminated blue-green algae is possibly safe for most people short-term, with doses up to 10 g a day used for up to 6 months. Sujata\'s label dose is 1 g (capsules) or 1 to 2 g (tablets) a day. If you have a medical condition, ask your doctor.' },
+];
+
+const sources = [
+  { label: 'MedlinePlus: Blue-green algae (U.S. National Library of Medicine)', href: 'https://medlineplus.gov/druginfo/natural/923.html' },
+  { label: 'Marles RJ et al. United States Pharmacopeia safety evaluation of spirulina. Crit Rev Food Sci Nutr 2011. PMID 21793723', href: 'https://pubmed.ncbi.nlm.nih.gov/21793723/' },
+  { label: 'Sujata lab report and certificate scope', href: '/science' },
+  { label: 'Spirulina side effects in Marathi (स्पिरुलिनाचे दुष्परिणाम)', href: '/learn/spirulina-side-effects-in-marathi' },
+];
+---
+<LearnGuideLayout
+  slug={slug}
+  title="Spirulina Side Effects & Safe Daily Amount (Sources)"
+  description="Spirulina side effects, who should avoid it and how much per day is safe, from MedlinePlus and the USP safety review. Plus what Sujata's lab report covers."
+  headline="Spirulina Side Effects, Who Should Avoid It and the Safe Daily Amount"
+  h1="Spirulina Side Effects:"
+  h1Accent="Who should avoid it and how much is safe"
+  crumb="Spirulina side effects"
+  directAnswer="Uncontaminated spirulina usually causes only mild side effects such as nausea, diarrhoea or headache. The real risk is contamination with microcystins or heavy metals. Pregnant or breastfeeding women, children and people with autoimmune conditions are advised to avoid it. Stay at the label dose: for Sujata capsules, 1 capsule twice a day."
+  image="/products/sujata-spirulina-capsules-bottle.jpg"
+  published="2026-12-17T10:00:00+05:30"
+  modified="2026-12-17T10:00:00+05:30"
+  faqs={faqs}
+  sources={sources}
+>
+  <section class="g-card">
+    <h2 class="g-h2">Side effects reported for spirulina</h2>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>Situation</th><th>What the source says</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Uncontaminated product, short-term use</td><td>Possibly safe for most people. Side effects typically mild: nausea, vomiting, diarrhoea, headache, dizziness.</td><td>MedlinePlus</td></tr>
+          <tr><td>Doses studied</td><td>Up to 19 g a day used safely for up to 2 months; 10 g a day for up to 6 months.</td><td>MedlinePlus</td></tr>
+          <tr><td>Contaminated product</td><td>Possibly unsafe: microcystins and other contaminants can harm the liver. Use only products tested free of contaminants.</td><td>MedlinePlus</td></tr>
+          <tr><td>Overall safety class</td><td>USP's expert review assigned spirulina safety class A, on the condition that it is free of contaminants.</td><td>Marles et al. 2011</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="g-card">
+    <h2 class="g-h2">Who should avoid spirulina or ask a doctor first</h2>
+    <ul class="g-list">
+      <li><strong>Pregnancy and breastfeeding:</strong> not enough safety information; MedlinePlus advises avoiding it.</li>
+      <li><strong>Children:</strong> MedlinePlus calls blue-green algae possibly unsafe for children. Sujata's label dose is for adults.</li>
+      <li><strong>Autoimmune conditions</strong> (for example multiple sclerosis, lupus, rheumatoid arthritis): it may make the immune system more active; MedlinePlus advises avoiding it.</li>
+      <li><strong>Before surgery:</strong> stop at least 2 weeks before a scheduled operation.</li>
+      <li><strong>On medicines:</strong> MedlinePlus lists cautions with diabetes medicines and immune-suppressing medicines. Ask your doctor, and never stop a prescribed medicine on your own.</li>
+    </ul>
+  </section>
+
+  <LearnLabComboCard lang="en" placement={`${slug}-mid`} />
+
+  <section class="g-card">
+    <h2 class="g-h2">What Sujata's documents cover, and what they don't</h2>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>Check</th><th>Sujata spirulina</th><th>Document</th></tr></thead>
+        <tbody>
+          <tr><td>Protein and nutrients</td><td>62.39% protein, 290.89 mg/kg iron and 13 more values</td><td>NABL report LAL-NN-131125023</td></tr>
+          <tr><td>Lead, arsenic, cadmium, mercury</td><td>Lead &lt; 0.01 ppm; arsenic and cadmium &lt; 0.01 ppm; mercury &lt; 0.005 ppm (capsules and powder only)</td><td>Manufacturer's batch CoA SJT-2026-B08 (not a NABL report)</td></tr>
+          <tr><td>Microcystins</td><td>Not tested</td><td>None</td></tr>
+          <tr><td>Label dose</td><td>Capsules: 1 capsule twice a day. Tablets: 1 to 2 tablets twice a day with water.</td><td>Bottle labels</td></tr>
+          <tr><td>Brand licence</td><td>FSSAI Central License 11526999001381</td><td><a href="/science" class="underline">Licence details</a></td></tr>
+          <tr><td>Manufacturer licence</td><td>Manufacturer FSSAI 10723998000433 (Spiru Swastha India Pvt Ltd, Surat)</td><td>Bottle label</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">Ask any brand the same questions: which lab, which report number, and whether microcystins were tested.</p>
+  </section>
+
+  <section class="g-card">
+    <h2 class="g-h2">How to lower the risk</h2>
+    <ul class="g-list">
+      <li>Buy a product with a named manufacturer, an FSSAI licence you can check on FoSCoS, and a lab report with a number.</li>
+      <li>Stay at the label dose. See <a href="/learn/how-to-take-spirulina">how to take spirulina</a>.</li>
+      <li>Stop and see a doctor if you have a reaction.</li>
+    </ul>
+  </section>
+</LearnGuideLayout>

@@ -1,0 +1,93 @@
+---
+// src/pages/learn/spirulina-vs-moringa.astro (Step 3 cluster, 2026-12-17)
+// Spirulina: NABL report figures. Moringa: no lab report exists, so label facts and live price only (no
+// nutrient figures). No health-outcome comparison.
+import LearnGuideLayout from '../../layouts/LearnGuideLayout.astro';
+import LearnLabComboCard from '../../components/LearnLabComboCard.astro';
+import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import { getCatalogProducts, formatINR } from '../../lib/catalog';
+
+const slug = 'spirulina-vs-moringa';
+const cat = await getCatalogProducts(['sujata-spirulina-capsules', 'sujata-spirulina-tablets', 'sujata-moringa-powder']);
+const cap60 = cat['sujata-spirulina-capsules'].variants.find((v) => /^60/.test(v.title)) || cat['sujata-spirulina-capsules'].variants[0];
+const tab120 = cat['sujata-spirulina-tablets'].variants.find((v) => /120/.test(v.title)) || cat['sujata-spirulina-tablets'].variants[0];
+const moringa = cat['sujata-moringa-powder'].variants[0];
+// Moringa label: 1 teaspoon (2 to 5 g) a day -> a 100 g pouch lasts 20 to 50 days.
+const moringaPerDay = `${formatINR(moringa.price / 50)} to ${formatINR(moringa.price / 20)}`;
+
+const faqs = [
+  { q: 'Which is better, spirulina or moringa?', a: 'Neither is "better" in general; they are different foods. Spirulina is a blue-green alga sold mostly as capsules or tablets; moringa is a leaf powder you stir into water or food. Choose spirulina if you want a measured protein figure in a capsule, and moringa if you want a low-cost leaf powder for cooking or drinks.' },
+  { q: 'Are spirulina and moringa the same thing?', a: 'No. Spirulina (Arthrospira platensis) is a blue-green microalga. Moringa (Moringa oleifera) is the drumstick tree; the powder is made from its dried leaves.' },
+  { q: 'Can I take spirulina and moringa together?', a: 'They are both foods and are often used side by side. Follow each label: Sujata spirulina capsules, 1 capsule twice a day; Sujata moringa leaf powder, 1 teaspoon (2 to 5 g) a day. If you are pregnant, breastfeeding, on medication or have a medical condition, ask your doctor first.' },
+  { q: 'Does Sujata have a lab report for moringa?', a: 'No. Only Sujata spirulina has a NABL lab report (LAL-NN-131125023). Moringa facts on this page come from the product label.' },
+  { q: 'Which costs less per day?', a: `Moringa leaf powder: about ${moringaPerDay} a day at 2 to 5 g. Spirulina capsules: about ${formatINR(cap60.price / 30)} a day at the label dose. Prices are live website prices.` },
+];
+
+const sources = [
+  { label: 'NABL lab report LAL-NN-131125023 (spirulina), pages 4–5', href: '/NABL-Report-Sujata.pdf#page=4' },
+  { label: 'Sujata Natural Moringa Leaf Powder: product label', href: '/product/sujata-moringa-powder' },
+  { label: 'MedlinePlus: Blue-green algae (U.S. National Library of Medicine)', href: 'https://medlineplus.gov/druginfo/natural/923.html' },
+];
+---
+<LearnGuideLayout
+  slug={slug}
+  title="Spirulina vs Moringa: Differences, Dose & Cost (India)"
+  description="Spirulina vs moringa: what each is, form, label dose, lab data and cost per day. Spirulina tested at 62.39% protein (NABL); moringa from its label."
+  headline="Spirulina vs Moringa: Which Should You Buy in India?"
+  h1="Spirulina vs Moringa:"
+  h1Accent="Differences, dose and cost per day"
+  crumb="Spirulina vs moringa"
+  directAnswer={`Spirulina is a blue-green alga; moringa is a dried leaf powder from the drumstick tree. Sujata spirulina has a NABL lab report (62.39% protein) and comes as 500 mg capsules or tablets at about ${formatINR(cap60.price / 30)} a day. Sujata moringa is a 100 g leaf powder at about ${moringaPerDay} a day, with no lab report. Pick capsules for a measured, no-taste dose; pick moringa powder for cooking and drinks.`}
+  image="/products/sujata-spirulina-capsules-bottle.jpg"
+  published="2026-12-17T10:00:00+05:30"
+  modified="2026-12-17T10:00:00+05:30"
+  faqs={faqs}
+  sources={sources}
+>
+  <section class="g-card">
+    <h2 class="g-h2">Spirulina vs moringa side by side</h2>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>Point</th><th>Spirulina (Sujata)</th><th>Moringa (Sujata)</th></tr></thead>
+        <tbody>
+          <tr><td>What it is</td><td>Blue-green microalga (Arthrospira platensis)</td><td>Dried leaf powder of the drumstick tree (Moringa oleifera)</td></tr>
+          <tr><td>Forms sold</td><td>500 mg veg capsules; 500 mg tablets</td><td>100 g leaf powder pouch</td></tr>
+          <tr><td>Label dose</td><td>Capsules: 1 twice a day. Tablets: 1 to 2 twice a day with water.</td><td>1 teaspoon (2 to 5 g) a day in warm water, milk or a smoothie</td></tr>
+          <tr><td>Lab report</td><td>NABL report LAL-NN-131125023: 62.39% protein, 290.89 mg/kg iron</td><td>No lab report published</td></tr>
+          <tr><td>Taste</td><td>None with capsules; tablets have a mild taste</td><td>Leafy, grassy taste in the drink or food</td></tr>
+          <tr><td>Price (live)</td><td>{`60 capsules ${formatINR(cap60.price)}; 120 tablets ${formatINR(tab120.price)}`}</td><td>{`100 g ${formatINR(moringa.price)}`}</td></tr>
+          <tr><td>Cost per day</td><td>{`Capsules ${formatINR(cap60.price / 30)}; tablets ${formatINR(tab120.price / 60)} to ${formatINR(tab120.price / 30)}`}</td><td>{moringaPerDay}</td></tr>
+          <tr><td>Licence</td><td colspan="2">Both: FSSAI Central License 11526999001381 (brand); Manufacturer FSSAI 10723998000433 (Spiru Swastha India Pvt Ltd, Surat)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">The NABL report covers spirulina only. Moringa nutrient values vary by leaf, drying and storage; without a lab report we do not publish figures for our moringa.</p>
+  </section>
+
+  <section class="g-card">
+    <h2 class="g-h2">Which one fits your routine</h2>
+    <ul class="g-list">
+      <li><strong>Choose spirulina capsules</strong> if you want a fixed, measured amount with no taste, and a lab report you can read (<a href="/science">see the report</a>).</li>
+      <li><strong>Choose spirulina tablets</strong> for the lowest spirulina cost per day.</li>
+      <li><strong>Choose moringa powder</strong> if you already cook with greens or make morning drinks and want the lowest cost per day.</li>
+      <li><strong>Using both:</strong> follow each label; they are taken at different times of the day without any special rule.</li>
+    </ul>
+  </section>
+
+  <LearnLabComboCard lang="en" placement={`${slug}-mid`} />
+
+  <section class="g-card">
+    <h2 class="g-h2">How to compare any spirulina or moringa brand</h2>
+    <ul class="g-list">
+      <li>Is the botanical name on the label (Arthrospira platensis, Moringa oleifera)?</li>
+      <li>Is there a lab report with a report number, from a NABL-accredited lab?</li>
+      <li>Is the FSSAI licence printed and does it match <a href="https://foscos.fssai.gov.in/" rel="noopener">FoSCoS</a>? Is the manufacturer named?</li>
+      <li>What is the cost per day at the label dose, not per pack?</li>
+    </ul>
+  </section>
+
+  <div class="space-y-6">
+    <LearnBuyCard handle="sujata-spirulina-capsules" placement={`${slug}-spirulina`} badge="NABL lab report" heading="Sujata Spirulina Capsules (500 mg)" pitch="1 capsule twice a day. 62.39% protein (NABL LAL-NN-131125023)." />
+    <LearnBuyCard handle="sujata-moringa-powder" placement={`${slug}-moringa`} compact={true} heading="Sujata Moringa Leaf Powder (100 g)" pitch="1 teaspoon (2 to 5 g) a day." />
+  </div>
+</LearnGuideLayout>

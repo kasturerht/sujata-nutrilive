@@ -1,0 +1,80 @@
+---
+// src/pages/learn/spirulina-vitamin-b12.astro (Step 3 cluster, 2026-12-17)
+// Source for pseudo-B12: Watanabe F et al. J Agric Food Chem 1999, PMID 10552882 (verified via PubMed).
+// The NABL report did not measure vitamin B12. Sujata B12 capsules: label facts only (no lab report, no
+// per-capsule B12 amount quoted here).
+import LearnGuideLayout from '../../layouts/LearnGuideLayout.astro';
+import LearnLabComboCard from '../../components/LearnLabComboCard.astro';
+import LearnBuyCard from '../../components/LearnBuyCard.astro';
+
+const slug = 'spirulina-vitamin-b12';
+
+const faqs = [
+  { q: 'Does spirulina contain vitamin B12?', a: 'Only a small amount of active B12. A 1999 study of spirulina tablets found that most of the B12 measured by the usual microbiological test came from substitute compounds and inactive analogues; of the compounds that bind like B12, 83% was pseudovitamin B12 and 17% was vitamin B12. Do not rely on spirulina as your vitamin B12 source.' },
+  { q: 'Is spirulina vegetarian and vegan?', a: 'Spirulina is a microalga, not an animal product. Sujata spirulina capsules use a vegetarian capsule shell; check the shell type on any brand, since some capsules use gelatin.' },
+  { q: 'Did the Sujata lab report test vitamin B12?', a: 'No. NABL report LAL-NN-131125023 measured protein, minerals and vitamins A, C, E and D for Sujata spirulina. Vitamin B12 was not part of the test.' },
+  { q: 'What should vegetarians use for vitamin B12?', a: 'Vegetarians get B12 mainly from milk, curd, paneer and eggs (if eaten) or from B12 supplements or fortified foods. Ask your doctor whether you need a B12 test or supplement, especially if you are vegan.' },
+  { q: 'What does Sujata Plant-Based Vitamin B12 contain?', a: 'As listed on its label: vitamin B12 and B-complex with a spirulina and moringa blend, in a vegetarian capsule. 90 capsules; label dose 1 capsule daily after breakfast with water, or as directed by your doctor. No lab report is published for this product.' },
+];
+
+const sources = [
+  { label: 'Watanabe F et al. Pseudovitamin B12 is the predominant cobamide of an algal health food, spirulina tablets. J Agric Food Chem 1999;47(11):4736-41. PMID 10552882', href: 'https://pubmed.ncbi.nlm.nih.gov/10552882/' },
+  { label: 'NABL lab report LAL-NN-131125023 (spirulina), pages 4–5', href: '/NABL-Report-Sujata.pdf#page=4' },
+  { label: 'Sujata Plant-Based Vitamin B12 Capsules: product label', href: '/product/sujata-plant-based-vitamin-b12' },
+];
+---
+<LearnGuideLayout
+  slug={slug}
+  title="Does Spirulina Have Vitamin B12? A Vegetarian's Guide"
+  description="Does spirulina contain vitamin B12? A 1999 study found mostly inactive analogues and pseudovitamin B12. What it does give: 62.39% protein."
+  headline="Does Spirulina Contain Vitamin B12? What Vegetarians Should Know"
+  h1="Does Spirulina Contain Vitamin B12?"
+  h1Accent="What vegetarians and vegans should know"
+  crumb="Spirulina and vitamin B12"
+  directAnswer="Not in a form you can rely on. A 1999 study of spirulina tablets found only a small amount of active vitamin B12; most of the B12-like content was inactive analogues and pseudovitamin B12. Spirulina is still a protein-dense vegetarian food (Sujata spirulina: 62.39% protein, NABL report LAL-NN-131125023), but get vitamin B12 from dairy, eggs, fortified foods or a B12 supplement."
+  image="/products/sujata-spirulina-capsules-bottle.jpg"
+  published="2026-12-17T10:00:00+05:30"
+  modified="2026-12-17T10:00:00+05:30"
+  faqs={faqs}
+  sources={sources}
+>
+  <section class="g-card">
+    <h2 class="g-h2">What spirulina gives a vegetarian diet, and what it doesn't</h2>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>Nutrient</th><th>Sujata spirulina</th><th>Basis</th></tr></thead>
+        <tbody>
+          <tr><td>Protein</td><td>62.39% (about 312 mg per 500 mg capsule)</td><td>NABL report LAL-NN-131125023</td></tr>
+          <tr><td>Iron</td><td>290.89 mg/kg (about 0.15 mg per capsule)</td><td>NABL report LAL-NN-131125023</td></tr>
+          <tr><td>Calcium</td><td>1,407.91 mg/kg</td><td>NABL report LAL-NN-131125023</td></tr>
+          <tr><td>Vitamin B12</td><td>Not measured. In the 1999 study, spirulina's B12-like content was mostly inactive analogues and pseudovitamin B12.</td><td>Watanabe et al. 1999</td></tr>
+          <tr><td>Vitamin D</td><td>Below quantification</td><td>NABL report LAL-NN-131125023</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">Per-capsule figures assume 500 mg of spirulina at the tested composition. See <a href="/learn/spirulina-protein-per-capsule" class="underline">protein per capsule</a> for the method.</p>
+  </section>
+
+  <section class="g-card">
+    <h2 class="g-h2">What the 1999 study found</h2>
+    <p class="g-p">Researchers measured B12 in spirulina tablets with two methods. The microbiological method commonly used for foods gave values about <strong>6 to 9 times higher</strong> than an intrinsic-factor method, because it also counts substitute compounds and inactive analogues. Of the compounds that did bind like B12, <strong>83% was pseudovitamin B12</strong> and 17% was vitamin B12.</p>
+    <p class="g-p">That is why a B12 figure on a spirulina label can overstate what the product supplies.</p>
+    <p class="g-p">The practical point: treat spirulina as a protein-dense food, and cover vitamin B12 separately.</p>
+  </section>
+
+  <LearnLabComboCard lang="en" placement={`${slug}-mid`} />
+
+  <section class="g-card">
+    <h2 class="g-h2">Vegetarian label checks for any spirulina</h2>
+    <ul class="g-list">
+      <li><strong>Capsule shell:</strong> vegetarian (HPMC or pullulan) or gelatin. Sujata spirulina capsules use a vegetarian shell.</li>
+      <li><strong>B12 on the label:</strong> if a spirulina label lists B12, ask whether the test separates active B12 from the pseudo form.</li>
+      <li><strong>Protein %:</strong> ask for a lab report number from a NABL-accredited lab.</li>
+    </ul>
+  </section>
+
+  <div class="space-y-6">
+    <LearnBuyCard handle="sujata-plant-based-vitamin-b12" placement={`${slug}-b12`} badge="Vegetarian capsule" heading="Sujata Plant-Based Vitamin B12 (90 capsules)" pitch="Label dose: 1 capsule daily after breakfast with water. No lab report is published for this product." />
+    <LearnBuyCard handle="sujata-spirulina-capsules" placement={`${slug}-spirulina`} compact={true} heading="Sujata Spirulina Capsules (500 mg)" pitch="62.39% protein (NABL). 1 capsule twice a day." />
+  </div>
+</LearnGuideLayout>

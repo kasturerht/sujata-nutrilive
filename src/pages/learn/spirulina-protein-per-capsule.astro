@@ -1,0 +1,121 @@
+---
+// src/pages/learn/spirulina-protein-per-capsule.astro (Step 3 cluster, 2026-12-17)
+// Every figure is computed from NABL report LAL-NN-131125023 (src/config/lab-reports.mjs) and the label dose.
+// The report tested a spirulina powder sample, not a finished capsule or tablet: the page says so.
+import LearnGuideLayout from '../../layouts/LearnGuideLayout.astro';
+import LearnLabComboCard from '../../components/LearnLabComboCard.astro';
+import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import { reportFor } from '../../config/lab-reports.mjs';
+import { getCatalogProducts, formatINR } from '../../lib/catalog';
+
+const slug = 'spirulina-protein-per-capsule';
+const report = reportFor('spirulina');
+const val = (name: string) => report.results.find((r: { name: string }) => r.name === name).value as number;
+const proteinPct = val('Protein');
+const ironMgKg = val('Iron (as Fe)');
+const calciumMgKg = val('Calcium (as Ca)');
+const energy100 = val('Energy');
+
+// mg of spirulina -> nutrient amount, at the tested composition
+const proteinMg = (mg: number) => Math.round((mg * proteinPct) / 100);
+const perKg = (mgPerKg: number, mg: number) => ((mgPerKg * mg) / 1_000_000).toFixed(2);
+const kcal = (mg: number) => ((energy100 * mg) / 100_000).toFixed(1);
+const g = (mg: number) => (mg / 1000).toFixed(2).replace(/\.?0+$/, '');
+
+const cat = await getCatalogProducts(['sujata-spirulina-capsules', 'sujata-spirulina-tablets']);
+const cap60 = cat['sujata-spirulina-capsules'].variants.find((v) => /^60/.test(v.title)) || cat['sujata-spirulina-capsules'].variants[0];
+const tab120 = cat['sujata-spirulina-tablets'].variants.find((v) => /120/.test(v.title)) || cat['sujata-spirulina-tablets'].variants[0];
+
+const rows = [
+  { label: '1 capsule or 1 tablet', mg: 500 },
+  { label: 'Capsules, label dose (2 a day)', mg: 1000 },
+  { label: 'Tablets, label dose (2 to 4 a day)', mg: 1000, mgMax: 2000 },
+  { label: '100 g of spirulina powder', mg: 100000 },
+];
+const range = (f: (mg: number) => string | number, r: { mg: number; mgMax?: number }) => (r.mgMax ? `${f(r.mg)} to ${f(r.mgMax)}` : `${f(r.mg)}`);
+
+const faqs = [
+  { q: 'How much protein is in one spirulina capsule?', a: `A 500 mg Sujata spirulina capsule holds about ${proteinMg(500)} mg (${g(proteinMg(500))} g) of protein, based on the ${proteinPct}% protein measured in NABL report ${report && 'LAL-NN-131125023'}.` },
+  { q: 'How much protein is in one spirulina tablet?', a: `A 500 mg Sujata spirulina tablet holds about ${proteinMg(500)} mg of protein at the same ${proteinPct}% figure. The label dose of 1 to 2 tablets twice a day gives about ${g(proteinMg(1000))} to ${g(proteinMg(2000))} g of protein a day.` },
+  { q: 'How much protein do I get per day from spirulina capsules?', a: `At the label dose of 1 capsule twice a day (1,000 mg of spirulina), about ${g(proteinMg(1000))} g of protein a day.` },
+  { q: 'Is spirulina a good source of protein?', a: `By weight, yes: our spirulina tested at ${proteinPct}% protein. But a capsule or tablet weighs only 500 mg, so the label dose adds well under 1.5 g of protein a day. It is a small top-up, not a replacement for protein-rich meals.` },
+  { q: 'Does the lab report test the capsules themselves?', a: 'No. The NABL report tested a spirulina powder sample (batch SP/SS/Nov01/2025). The capsule and tablet figures on this page multiply that measured composition by 500 mg of spirulina per unit, as printed on the labels.' },
+];
+
+const sources = [
+  { label: 'NABL lab report LAL-NN-131125023 (Lilaba Analytical Laboratories), pages 4–5', href: '/NABL-Report-Sujata.pdf#page=4' },
+  { label: 'Sujata lab report summary page', href: '/science' },
+  { label: 'MedlinePlus: Blue-green algae (U.S. National Library of Medicine)', href: 'https://medlineplus.gov/druginfo/natural/923.html' },
+];
+---
+<LearnGuideLayout
+  slug={slug}
+  title="Spirulina Protein per Capsule & Tablet: Lab-Tested Figures"
+  description={`How much protein is in a spirulina capsule or tablet? ${proteinMg(500)} mg per 500 mg unit, from our NABL-tested ${proteinPct}% protein. Per-day figures at the label dose.`}
+  headline="How Much Protein Is in a Spirulina Capsule or Tablet?"
+  h1="How Much Protein Is in a Spirulina Capsule?"
+  h1Accent="Per capsule, per tablet and per day"
+  crumb="Protein per capsule"
+  directAnswer={`One 500 mg Sujata spirulina capsule or tablet contains about ${proteinMg(500)} mg of protein. That comes from the ${proteinPct}% protein measured in NABL lab report LAL-NN-131125023. At the label dose, capsules give about ${g(proteinMg(1000))} g of protein a day and tablets about ${g(proteinMg(1000))} to ${g(proteinMg(2000))} g.`}
+  image="/products/sujata-spirulina-capsules-bottle.jpg"
+  published="2026-12-17T10:00:00+05:30"
+  modified="2026-12-17T10:00:00+05:30"
+  faqs={faqs}
+  sources={sources}
+>
+  <section class="g-card">
+    <h2 class="g-h2">Protein, iron and calcium per capsule and per day</h2>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>Amount of spirulina</th><th>Protein</th><th>Iron</th><th>Calcium</th><th>Energy</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td>{r.label}</td>
+              <td>{range((mg) => `${g(proteinMg(mg))} g`, r)}</td>
+              <td>{range((mg) => `${perKg(ironMgKg, mg)} mg`, r)}</td>
+              <td>{range((mg) => `${perKg(calciumMgKg, mg)} mg`, r)}</td>
+              <td>{range((mg) => `${kcal(mg)} kcal`, r)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">{`Calculated from NABL report LAL-NN-131125023: protein ${proteinPct}% (IS 7219), iron ${ironMgKg} mg/kg, calcium ${calciumMgKg.toLocaleString('en-IN')} mg/kg, energy ${energy100} kcal/100 g. The report tested a spirulina powder sample; capsule and tablet figures assume 500 mg of spirulina per unit, as on the labels. Spirulina only: the report does not cover sea buckthorn.`}</p>
+  </section>
+
+  <section class="g-card">
+    <h2 class="g-h2">How the numbers are worked out</h2>
+    <ul class="g-list">
+      <li><strong>Protein:</strong> {`500 mg × ${proteinPct}% = ${proteinMg(500)} mg per capsule or tablet.`}</li>
+      <li><strong>Per day, capsules:</strong> label dose 1 capsule twice a day = 1,000 mg of spirulina = {`${proteinMg(1000)} mg of protein.`}</li>
+      <li><strong>Per day, tablets:</strong> label dose 1 to 2 tablets twice a day = 1,000 to 2,000 mg of spirulina = {`${proteinMg(1000)} to ${proteinMg(2000)} mg of protein.`}</li>
+      <li><strong>Minerals:</strong> the report gives iron and calcium in mg per kg, so 500 mg of spirulina is 1/2,000 of a kilogram.</li>
+    </ul>
+    <p class="g-p mt-3">Use the same method for any brand: multiply mg of spirulina per unit by the protein % on that brand's lab report. If the brand shows no report number, there is nothing to multiply.</p>
+  </section>
+
+  <LearnLabComboCard lang="en" placement={`${slug}-mid`} />
+
+  <section class="g-card">
+    <h2 class="g-h2">Put the protein figure in context</h2>
+    <p class="g-p">{`Spirulina is protein-dense by weight (${proteinPct}%), but supplement doses are small. Two capsules give about ${g(proteinMg(1000))} g of protein. A balanced Indian diet gets most of its protein from dal, milk and curd, paneer, eggs, pulses and grains; spirulina can sit alongside those foods, not replace them.`}</p>
+    <p class="g-p">The U.S. National Library of Medicine notes that blue-green algae can be used as a source of protein but contain no more protein than meat or milk. That matches what the per-day numbers above show.</p>
+  </section>
+
+  <section class="g-card">
+    <h2 class="g-h2">Cost per day at the label dose</h2>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>Product</th><th>Pack and price</th><th>Spirulina in the pack</th><th>Cost per day at label dose</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/product/sujata-spirulina-capsules" class="underline">Spirulina capsules (500 mg)</a></td><td>{`${cap60.title}, ${formatINR(cap60.price)}`}</td><td>30 g</td><td>{formatINR(cap60.price / 30)}</td></tr>
+          <tr><td><a href="/product/sujata-spirulina-tablets" class="underline">Spirulina tablets (500 mg)</a></td><td>{`${tab120.title}, ${formatINR(tab120.price)}`}</td><td>60 g</td><td>{`${formatINR(tab120.price / 60)} to ${formatINR(tab120.price / 30)}`}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">Live website prices. Cost per day = price ÷ days the pack lasts at the label dose.</p>
+  </section>
+
+  <LearnBuyCard handle="sujata-spirulina-capsules" placement={`${slug}-capsules`} badge="Label dose: 1 capsule twice a day" heading="Sujata Spirulina Capsules (500 mg)" pitch={`${proteinMg(500)} mg protein per capsule at the tested ${proteinPct}%. 60 capsules last 30 days.`} />
+</LearnGuideLayout>

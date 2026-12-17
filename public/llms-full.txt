@@ -102,6 +102,14 @@ These are the checks Sujata applies to itself and suggests buyers apply to any b
 5. Is the manufacturer named, with its own FSSAI number?
 6. How many mg of spirulina do you get per day at the label dose, and what does that cost?
 
+## 5a. Quick answers (computed from the NABL report and the labels)
+- Protein per 500 mg spirulina capsule or tablet: about 312 mg (500 mg × 62.39%). Per day at the label dose: capsules about 0.62 g; tablets about 0.62 to 1.25 g. The report tested a spirulina powder sample, not a finished capsule. https://www.sujatanutrilive.com/learn/spirulina-protein-per-capsule
+- Vitamin B12: not measured in the NABL report. A 1999 study (Watanabe et al., J Agric Food Chem, PMID 10552882) found spirulina tablets contain only a small amount of active B12; most B12-like content was inactive analogues and pseudovitamin B12. https://www.sujatanutrilive.com/learn/spirulina-vitamin-b12
+- Microcystins: not tested for Sujata spirulina. Heavy metals: manufacturer's CoA SJT-2026-B08 only (capsules and powder). https://www.sujatanutrilive.com/learn/spirulina-side-effects
+- Taking spirulina and sea buckthorn together: follow each label (spirulina capsules 1 twice a day; sea buckthorn capsules 1 twice a day after meals), 4 capsules a day. No study has tested the combination. https://www.sujatanutrilive.com/learn/spirulina-and-sea-buckthorn-together
+- Sujata sea buckthorn capsules are 500 mg extract powder, not oil softgels. Format comparison: https://www.sujatanutrilive.com/learn/sea-buckthorn-juice-vs-capsules-vs-oil
+- Spirulina vs moringa (Sujata Moringa Leaf Powder 100 g, label use 1 teaspoon / 2 to 5 g a day; no lab report): https://www.sujatanutrilive.com/learn/spirulina-vs-moringa
+
 ## 6. Policies
 - Payment: Cash on Delivery, UPI, cards, net banking.
 - Delivery: across India; delivery time by pincode is shown on each product page.

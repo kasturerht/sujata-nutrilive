@@ -1,0 +1,105 @@
+---
+// src/pages/learn/spirulina-and-sea-buckthorn-together.astro (Step 3 cluster, 2026-12-17)
+// Label doses for both products, combo packs at live prices. No study of the combination exists: the page says
+// so and makes no claim about combined effects. Safety notes cite MedlinePlus (spirulina) and the labels.
+import LearnGuideLayout from '../../layouts/LearnGuideLayout.astro';
+import LearnLabComboCard from '../../components/LearnLabComboCard.astro';
+import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import { getCatalogProducts, formatINR } from '../../lib/catalog';
+
+const slug = 'spirulina-and-sea-buckthorn-together';
+const cat = await getCatalogProducts(['sujata-spirulina-sea-buckthorn-combo-pack', 'sujata-spirulina-sea-buckthorn-combo', 'sujata-spirulina-capsules', 'sujata-sea-buckthorn-capsules']);
+const capCombo = cat['sujata-spirulina-sea-buckthorn-combo-pack'].variants;
+const tabCombo = cat['sujata-spirulina-sea-buckthorn-combo'].variants;
+const cap60 = cat['sujata-spirulina-capsules'].variants.find((v) => /^60/.test(v.title)) || cat['sujata-spirulina-capsules'].variants[0];
+const sb60 = cat['sujata-sea-buckthorn-capsules'].variants[0];
+const monthsOf = (t: string) => Number((t.match(/(\d)-Month/) || [])[1] || 1);
+const separate = cap60.price + sb60.price;
+
+const faqs = [
+  { q: 'Can I take spirulina and sea buckthorn together?', a: 'They are both food supplements and are sold together as a combo. Follow each label: spirulina capsules, 1 capsule twice a day; sea buckthorn capsules, 1 capsule twice a day after meals. No study has tested the two together, so we make no claim about combined effects.' },
+  { q: 'How many capsules a day in total?', a: '4 a day at the label doses: 2 spirulina capsules and 2 sea buckthorn capsules. A simple routine is 1 of each after breakfast and 1 of each after lunch or dinner.' },
+  { q: 'How long does the 1-month combo pack last?', a: 'The 1-month pack has 60 spirulina capsules and 60 sea buckthorn capsules, which last 30 days at the label doses.' },
+  { q: 'Is the combo cheaper than buying both separately?', a: `At live website prices: 60 spirulina capsules ${formatINR(cap60.price)} + 60 sea buckthorn capsules ${formatINR(sb60.price)} = ${formatINR(separate)}, against ${formatINR(capCombo[0].price)} for the 1-month combo pack.` },
+  { q: 'Who should ask a doctor first?', a: 'Anyone who is pregnant or breastfeeding, on medication, or has a medical condition. For spirulina, MedlinePlus also advises avoiding it in children and in autoimmune conditions. Never stop a prescribed medicine on your own.' },
+];
+
+const sources = [
+  { label: 'Sujata spirulina capsules: label dose', href: '/product/sujata-spirulina-capsules' },
+  { label: 'Sujata sea buckthorn capsules: label dose and nutrition', href: '/product/sujata-sea-buckthorn-capsules' },
+  { label: 'NABL lab report LAL-NN-131125023 (spirulina only)', href: '/science' },
+  { label: 'MedlinePlus: Blue-green algae (U.S. National Library of Medicine)', href: 'https://medlineplus.gov/druginfo/natural/923.html' },
+];
+---
+<LearnGuideLayout
+  slug={slug}
+  title="Spirulina and Sea Buckthorn Together: Dose & Schedule"
+  description={`Can you take spirulina and sea buckthorn together? Label doses for both, a daily schedule, and combo packs from ${formatINR(capCombo[0].price)} a month at live prices.`}
+  headline="Can You Take Spirulina and Sea Buckthorn Together? Dose, Schedule and Packs"
+  h1="Spirulina and Sea Buckthorn Together:"
+  h1Accent="Dose, daily schedule and combo packs"
+  crumb="Spirulina + sea buckthorn"
+  directAnswer={`Yes, they can be taken on the same day by following each label: spirulina capsules, 1 capsule twice a day; sea buckthorn capsules, 1 capsule twice a day after meals. That is 4 capsules a day. The 1-month combo pack (60 + 60 capsules) costs ${formatINR(capCombo[0].price)}, about ${formatINR(capCombo[0].price / 30)} a day. No study has tested the two together, so expect no combined effect claims.`}
+  image="/products/sujata-combo-spirulina-sea-buckthorn.jpg"
+  published="2026-12-17T10:00:00+05:30"
+  modified="2026-12-17T10:00:00+05:30"
+  faqs={faqs}
+  sources={sources}
+>
+  <section class="g-card">
+    <h2 class="g-h2">Daily schedule at the label doses</h2>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>When</th><th>Spirulina capsule (500 mg)</th><th>Sea buckthorn capsule (500 mg extract)</th></tr></thead>
+        <tbody>
+          <tr><td>After breakfast</td><td>1 capsule</td><td>1 capsule</td></tr>
+          <tr><td>After lunch or dinner</td><td>1 capsule</td><td>1 capsule</td></tr>
+          <tr><td>Total per day</td><td>2 capsules (1,000 mg spirulina)</td><td>2 capsules</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">Spirulina label: 1 capsule twice a day. Sea buckthorn label: 1 capsule twice a day with water after meals, or as directed by the physician. Do not take more than either label dose.</p>
+  </section>
+
+  <section class="g-card">
+    <h2 class="g-h2">Combo packs and cost per day (live prices)</h2>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>Pack</th><th>Contents</th><th>Price</th><th>Lasts</th><th>Per day</th></tr></thead>
+        <tbody>
+          {capCombo.map((v) => {
+            const m = monthsOf(v.title);
+            return (<tr><td><a href="/product/sujata-spirulina-sea-buckthorn-combo-pack" class="underline">Capsules combo, {v.title}</a></td><td>{`${60 * m} spirulina + ${60 * m} sea buckthorn capsules`}</td><td>{formatINR(v.price)}</td><td>{`${30 * m} days`}</td><td>{formatINR(v.price / (30 * m))}</td></tr>);
+          })}
+          {tabCombo.map((v) => (
+            <tr><td><a href="/product/sujata-spirulina-sea-buckthorn-combo" class="underline">Tablets combo</a></td><td>{v.title}</td><td>{formatINR(v.price)}</td><td>30 days (sea buckthorn)</td><td>{formatINR(v.price / 30)}</td></tr>
+          ))}
+          <tr><td>Bought separately</td><td>60 spirulina + 60 sea buckthorn capsules</td><td>{formatINR(separate)}</td><td>30 days</td><td>{formatINR(separate / 30)}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">Tablets combo: tablets last 30 to 60 days depending on the tablet dose (1 to 2 twice a day); sea buckthorn capsules last 30 days. Free gifts listed in a pack name are as shown on the product page.</p>
+  </section>
+
+  <LearnLabComboCard lang="en" placement={`${slug}-mid`} />
+
+  <section class="g-card">
+    <h2 class="g-h2">What is verified about each product</h2>
+    <ul class="g-list">
+      <li><strong>Spirulina:</strong> NABL report LAL-NN-131125023 measured 62.39% protein and 290.89 mg/kg iron (<a href="/science">see the report</a>).</li>
+      <li><strong>Sea buckthorn:</strong> no lab report; the bottle label lists 500 mg extract powder per capsule with omega 3, 6 and 9 fatty acids and vitamins A, C and E (<a href="/learn/sea-buckthorn-juice-vs-capsules-vs-oil">label table</a>).</li>
+      <li><strong>Both:</strong> FSSAI Central License 11526999001381 (brand); Manufacturer FSSAI 10723998000433 (Spiru Swastha India Pvt Ltd, Surat).</li>
+    </ul>
+  </section>
+
+  <section class="g-card">
+    <h2 class="g-h2">Safety first</h2>
+    <ul class="g-list">
+      <li>Pregnant or breastfeeding, on medication, or living with a medical condition: ask your doctor before starting either product.</li>
+      <li>Spirulina: MedlinePlus advises avoiding it in children and in autoimmune conditions. More in <a href="/learn/spirulina-side-effects">spirulina side effects</a>.</li>
+      <li>Never stop a prescribed medicine on your own.</li>
+    </ul>
+  </section>
+
+  <LearnBuyCard handle="sujata-spirulina-sea-buckthorn-combo" placement={`${slug}-tablets-combo`} compact={true} heading="Spirulina Tablets + Sea Buckthorn Capsules Combo" pitch="Tablets instead of spirulina capsules." />
+</LearnGuideLayout>
