@@ -126,6 +126,7 @@ const schemaGraphItems: any[] = [
       "@type": "Dataset",
       "@id": `${siteUrl}/science/#nabl-report`,
       "name": `NABL lab test report ${BRAND_CONFIG.labReport.number}: Sujata spirulina powder`,
+      "description": `Test report ${BRAND_CONFIG.labReport.number} by ${BRAND_CONFIG.labReport.lab} (NABL certificate TC-7179) for Sujata spirulina powder: 62.39% protein (IS 7219) and 290.89 mg/kg iron.`,
       "url": new URL("/science", siteUrl).toString(),
       "creator": { "@type": "Organization", "name": BRAND_CONFIG.labReport.lab }
     },
