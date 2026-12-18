@@ -12,7 +12,9 @@ const lab = BRAND_CONFIG.labReport;
 const CORE_LIMIT = 4; // mobile 2×2, desktop 1×4 — row 1 combos, row 2 singles
 const COMBO_TABLETS = 'sujata-spirulina-sea-buckthorn-combo';       // Spirulina Tablets + Sea Buckthorn
 const COMBO_CAPSULES = 'sujata-spirulina-sea-buckthorn-combo-pack'; // Spirulina Veg Caps + Sea Buckthorn
-const HIDDEN_HANDLES = new Set(['sujata-spirulina-powder', 'spirulin-powder']);
+// Shilajit is hidden from storefront grids: Google Ads disapproves it (Unapproved supplements) and
+// links to it from landing pages put Spirulina/Sea Buckthorn ads at risk. Its PDP URL stays reachable.
+const HIDDEN_HANDLES = new Set(['sujata-spirulina-powder', 'spirulin-powder', 'sujata-pure-himalayan-shilajit', 'pure-himalayan-shilajit']);
 const nodes: any[] = products
   .map((e: any) => e?.node)
   .filter(Boolean)

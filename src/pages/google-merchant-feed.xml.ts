@@ -187,6 +187,8 @@ export const GET: APIRoute = async () => {
     const p = edge.node;
     if (!p || !p.handle) continue;
     if (p.handle === 'sujata-spirulina-powder' || p.handle === 'spirulin-powder') continue;
+    // Shilajit: disapproved in Merchant Center (Unapproved supplements); keep it out of the feed.
+    if (/shilajit/i.test(p.handle)) continue;
 
     const variantEdges = p.variants?.edges || [];
     if (variantEdges.length === 0) continue;
