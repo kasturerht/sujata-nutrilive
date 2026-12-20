@@ -1,0 +1,122 @@
+---
+// /learn/sea-buckthorn-side-effects — Safety, precautions, and safe daily amount for Sea Buckthorn Capsules.
+// Strictly follows claims-guard.ts & FSSAI rules (food supplement, not medicine).
+import StoreLayout from '../../layouts/StoreLayout.astro';
+import StoreHeader from '../../components/StoreHeader.astro';
+import StoreFooter from '../../components/StoreFooter.astro';
+import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
+import { SEA_BUCKTHORN_LABEL } from '../../config/lab-reports.mjs';
+import { EDITORIAL_TEAM, SITE_URL, editorialAuthorSchema } from '../../config/editorial.mjs';
+
+const pageTitle = 'Sea Buckthorn Side Effects, Safety & Safe Daily Dosage in India';
+const pageDescription = 'Is sea buckthorn safe for daily use? Review possible mild side effects, who should consult a doctor first, and the label dosage for 500 mg veg capsules.';
+const reviewedOn = '2026-12-20';
+
+const faqs = [
+  {
+    question: 'Does sea buckthorn have any side effects?',
+    answer: 'For most healthy adults, sea buckthorn food supplements are generally well tolerated when taken at the recommended label dose. A small number of people may notice mild digestive discomfort or loose stools when starting, especially if taken on an empty stomach.'
+  },
+  {
+    question: 'What is the safe daily dosage on the Sujata bottle label?',
+    answer: 'The Sujata Sea Buckthorn 500 mg capsule label recommends 1 capsule twice a day with water after meals (1,000 mg extract per day total), or as directed by a qualified healthcare professional. Do not exceed the stated daily serving.'
+  },
+  {
+    question: 'Who should consult a doctor before taking sea buckthorn?',
+    answer: 'Pregnant or breastfeeding women, children, individuals scheduled for surgery, and anyone taking blood-thinning, blood-pressure, or blood-sugar medication should consult their doctor before adding any concentrated herbal supplement.'
+  },
+  {
+    question: 'Is sea buckthorn safe for vegetarians and people avoiding sugar?',
+    answer: 'Yes. Sujata Sea Buckthorn Capsules use a 100% vegetarian capsule shell with 500 mg extract powder and 0 g sugar per capsule.'
+  }
+];
+
+const url = `${SITE_URL}/learn/sea-buckthorn-side-effects`;
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: pageTitle,
+    description: pageDescription,
+    inLanguage: 'en-IN',
+    dateModified: reviewedOn,
+    author: editorialAuthorSchema(),
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    mainEntityOfPage: url,
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Learn', item: `${SITE_URL}/learn` },
+      { '@type': 'ListItem', position: 3, name: 'Sea Buckthorn Side Effects & Safety', item: url },
+    ],
+  },
+];
+---
+<StoreLayout title={pageTitle} description={pageDescription} image="/products/sujata-sea-buckthorn-capsules-bottle.jpg" extraSchema={schema}>
+  <StoreHeader />
+  <main class="bg-[#FAF9F6] text-[#1F2937] py-12 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <nav class="text-xs text-gray-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:underline">Home</a> › <a href="/learn" class="hover:underline">Learn</a> › <span>Sea Buckthorn Side Effects &amp; Safety</span>
+      </nav>
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 font-serif leading-tight">
+        Sea Buckthorn Side Effects, Precautions &amp; Safe Daily Dosage
+      </h1>
+
+      <div class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Quick Answer</p>
+        <p class="text-sm sm:text-base text-gray-800 leading-relaxed">
+          <strong>Sea buckthorn (<em>Hippophae rhamnoides</em>)</strong> is generally well tolerated as a daily food supplement when taken after meals at the label dose (<strong>1 capsule of 500 mg twice daily</strong>). Mild stomach sensitivity is uncommon and usually avoided by taking capsules after food with water.
+        </p>
+      </div>
+
+      <p class="mt-5 text-sm text-gray-500">
+        Reviewed by {EDITORIAL_TEAM.name}, {EDITORIAL_TEAM.role} · {reviewedOn}
+      </p>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-3">Safety Checklist Before You Start</h2>
+        <ul class="space-y-2 text-sm sm:text-base text-gray-700 list-disc pl-5">
+          <li><strong>Take After Meals:</strong> Taking 1 capsule twice daily after breakfast and dinner helps prevent mild gastric irritation.</li>
+          <li><strong>Medication Precautions:</strong> Speak with your doctor first if you take blood-thinning, blood-pressure, or glucose-lowering medicines, or have an upcoming surgery.</li>
+          <li><strong>Pregnancy &amp; Nursing:</strong> Pregnant or lactating women should consult a physician before use.</li>
+          <li><strong>Check FSSAI &amp; Label Clarity:</strong> Always verify the FSSAI license number (Sujata Central License: {SEA_BUCKTHORN_LABEL.brandFssai}) and exact mg per capsule.</li>
+        </ul>
+      </section>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          {faqs.map((f) => (
+            <details class="rounded-lg border border-gray-200 bg-white p-4">
+              <summary class="font-semibold text-gray-900 cursor-pointer">{f.question}</summary>
+              <p class="mt-2 text-sm text-gray-700 leading-relaxed">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="mt-10">
+        <LearnBuyCard handle="sujata-sea-buckthorn-capsules" placement="learn-sb-side-effects" />
+      </div>
+
+      <div class="mt-10">
+        <LearnRelatedGuides currentPath="/learn/sea-buckthorn-side-effects" />
+      </div>
+
+      <p class="mt-8 text-xs text-gray-500">
+        Food supplement, not a medicine. Not intended to diagnose, treat, cure or prevent any disease. FSSAI Central License {SEA_BUCKTHORN_LABEL.brandFssai}.
+      </p>
+    </div>
+  </main>
+  <StoreFooter />
+</StoreLayout>

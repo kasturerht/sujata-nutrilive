@@ -16,6 +16,7 @@ export const LEARN_GUIDES = [
   { path: '/learn/best-spirulina-brands-india-2026-comparison', title: 'Spirulina brands compared (2026)', ingredient: 'spirulina', lang: 'en' },
   { path: '/learn/spirulina-benefits-for-women', title: 'Spirulina for women: iron and protein', ingredient: 'spirulina', lang: 'en' },
   { path: '/learn/spirulina-protein-per-capsule', title: 'Protein per spirulina capsule and tablet', ingredient: 'spirulina', lang: 'en' },
+  { path: '/learn/spirulina-benefits-and-protein-per-100g', title: 'Spirulina benefits and protein per 100g (NABL lab report)', ingredient: 'spirulina', lang: 'en' },
   { path: '/learn/spirulina-side-effects', title: 'Spirulina side effects and safe daily amount', ingredient: 'spirulina', lang: 'en' },
   { path: '/learn/spirulina-vs-moringa', title: 'Spirulina vs moringa: dose and cost', ingredient: 'spirulina', lang: 'en' },
   { path: '/learn/spirulina-vitamin-b12', title: 'Does spirulina contain vitamin B12?', ingredient: 'spirulina', lang: 'en' },
@@ -29,11 +30,14 @@ export const LEARN_GUIDES = [
   { path: '/learn/sea-buckthorn-in-hindi', title: 'सी बकथॉर्न क्या है? (हिंदी)', ingredient: 'sea-buckthorn', lang: 'hi' },
   { path: '/learn/sea-buckthorn-in-marathi', title: 'सी बकथॉर्न म्हणजे काय? (मराठी)', ingredient: 'sea-buckthorn', lang: 'mr' },
   { path: '/learn/sea-buckthorn-benefits-for-skin', title: 'Sea buckthorn for skin and daily nutrition', ingredient: 'sea-buckthorn', lang: 'en' },
+  { path: '/learn/sea-buckthorn-benefits-uses', title: 'Sea buckthorn benefits and daily uses', ingredient: 'sea-buckthorn', lang: 'en' },
+  { path: '/learn/sea-buckthorn-side-effects', title: 'Sea buckthorn side effects and safe daily dosage', ingredient: 'sea-buckthorn', lang: 'en' },
   { path: '/learn/moringa', title: 'Moringa powder benefits, uses and price in India', ingredient: 'moringa', lang: 'en' },
   { path: '/learn/moringa-powder-in-hindi', title: 'मोरिंगा पाउडर के फायदे और उपयोग (हिंदी)', ingredient: 'moringa', lang: 'hi' },
   { path: '/learn/moringa-powder-in-marathi', title: 'मोरिंगा पावडरचे फायदे आणि उपयोग (मराठी)', ingredient: 'moringa', lang: 'mr' },
   { path: '/learn/vitamin-b12', title: 'Plant-based Vitamin B12 capsules in India: guide and price', ingredient: 'vitamin-b12', lang: 'en' },
   { path: '/learn/vitamin-b12-in-hindi', title: 'शाकाहारी विटामिन B12 कैप्सूल (हिंदी)', ingredient: 'vitamin-b12', lang: 'hi' },
+  { path: '/learn/vitamin-b12-in-marathi', title: 'शाकाहारी व्हिटॅमिन B12 कॅप्सूल (मराठी)', ingredient: 'vitamin-b12', lang: 'mr' },
   { path: '/learn/how-to-choose-supplement-brand-india-2026', title: 'How to choose a supplement brand in India', ingredient: 'general', lang: 'en' },
 ];
 
