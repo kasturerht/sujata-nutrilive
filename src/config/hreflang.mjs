@@ -9,6 +9,8 @@ export const HREFLANG_CLUSTERS = [
   { id: 'spirulina', en: '/learn/spirulina', hi: '/learn/spirulina-in-hindi', mr: '/learn/spirulina-in-marathi' },
   { id: 'sea-buckthorn', en: '/learn/sea-buckthorn', hi: '/learn/sea-buckthorn-in-hindi', mr: '/learn/sea-buckthorn-in-marathi' },
   { id: 'spirulina-side-effects', en: '/learn/spirulina-side-effects', mr: '/learn/spirulina-side-effects-in-marathi' },
+  { id: 'moringa', en: '/learn/moringa', hi: '/learn/moringa-powder-in-hindi', mr: '/learn/moringa-powder-in-marathi' },
+  { id: 'vitamin-b12', en: '/learn/vitamin-b12', hi: '/learn/vitamin-b12-in-hindi' },
 ];
 
 const norm = (p) => (p || '/').replace(/\/+$/, '') || '/';

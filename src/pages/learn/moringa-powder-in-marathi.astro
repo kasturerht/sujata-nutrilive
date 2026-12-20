@@ -1,0 +1,125 @@
+---
+// /learn/moringa-powder-in-marathi — Marathi + Latin-script guide for Moringa Leaf Powder (sujata-moringa-powder).
+import StoreLayout from '../../layouts/StoreLayout.astro';
+import StoreHeader from '../../components/StoreHeader.astro';
+import StoreFooter from '../../components/StoreFooter.astro';
+import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
+import { getCatalogProducts, formatINR } from '../../lib/catalog';
+import { BRAND_CONFIG } from '../../config/brand';
+import { SITE_URL } from '../../config/editorial.mjs';
+
+const pageTitle = 'Moringa Powder in Marathi: शेवग्याच्या पानांची पावडर, फायदे व किंमत';
+const pageDescription = 'Moringa Powder in Marathi: शेवगा (मोरिंगा) पानांची पावडर म्हणजे काय, पोषक घटक, वापरण्याची पद्धत आणि किंमत ₹249 (100g पाउच, Free COD).';
+const pageUrl = `${SITE_URL}/learn/moringa-powder-in-marathi`;
+
+const catalog = await getCatalogProducts(['sujata-moringa-powder']);
+const firstVar = catalog['sujata-moringa-powder']?.variants?.[0];
+const livePrice = firstVar ? formatINR(firstVar.price) : '₹249';
+
+const faqs = [
+  {
+    question: 'मोरिंगा पावडर म्हणजे काय? (What is Moringa Powder in Marathi?)',
+    answer: 'मोरिंगा पावडर म्हणजे शेवग्याच्या (Moringa oleifera) ताज्या हिरव्या पानांना सावलीत वाळवून तयार केलेली शुद्ध वनस्पती पावडर. यात नैसर्गिकरीत्या फायबर, वनस्पती प्रथिने, लोह, कॅल्शियम आणि व्हिटॅमिन A व C आढळतात.'
+  },
+  {
+    question: 'शेवग्याच्या पानांची पावडर रोज कशी घ्यावी?',
+    answer: 'रोज सकाळी किंवा दुपारच्या जेवणानंतर अर्धा ते १ चमचा (३ ते ५ ग्रॅम) मोरिंगा पावडर कोमट पाण्यात, ताकात, स्मूदीमध्ये किंवा वरणात मिसळून घ्यावी. सुरुवातीच्या आठवड्यात अर्ध्या चमच्यापासून सुरुवात करा.'
+  },
+  {
+    question: 'मोरिंगा पावडर आणि स्पिरुलिना यात काय फरक आहे?',
+    answer: 'मोरिंगा पानांची पावडर (100g ₹249) रोजच्या आहारात फायबर आणि हिरव्या भाज्यांचे पोषण वाढवण्यासाठी उपयुक्त आहे. तर स्पिरुलिना (62.39% NABL प्रमाणित प्रथिने) हे टॅबलेट किंवा कॅप्सूल स्वरूपात उच्च वनस्पती प्रथिने आणि लोहासाठी वापरले जाते.'
+  },
+  {
+    question: 'सुजाता मोरिंगा लीफ पावडरची किंमत किती आहे?',
+    answer: `सुजाता नेचुरल मोरिंगा लीफ पावडर (100g पाउच) ची किंमत ${livePrice} आहे (MRP ₹299). UPI पेमेंटवर १०% अतिरिक्त सूट आणि संपूर्ण भारतात मोफत कॅश ऑन डिलिव्हरी (Free COD) उपलब्ध आहे.`
+  }
+];
+
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${pageUrl}#article`,
+    headline: pageTitle,
+    description: pageDescription,
+    inLanguage: 'mr-IN',
+    mainEntityOfPage: pageUrl,
+    datePublished: '2026-12-20T09:00:00+05:30',
+    dateModified: '2026-12-20T09:00:00+05:30',
+    author: { '@type': 'Organization', name: 'Sujata Nutrilive Nutrition Research Team', url: SITE_URL },
+    publisher: { '@type': 'Organization', name: BRAND_CONFIG.brandName, logo: { '@type': 'ImageObject', url: `${SITE_URL}/sujata-logo-transparent.png` } }
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } }))
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Learn', item: `${SITE_URL}/learn` },
+      { '@type': 'ListItem', position: 3, name: 'Moringa Powder in Marathi', item: pageUrl }
+    ]
+  }
+];
+---
+<StoreLayout title={pageTitle} description={pageDescription} image="/products/sujata-moringa-powder-pouch.jpg" lang="mr" extraSchema={schema}>
+  <StoreHeader />
+  <main class="bg-[#FAF9F6] text-[#1F2937] py-12 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <nav class="text-xs text-gray-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:underline">Home</a> › <a href="/learn" class="hover:underline">Learn</a> › <span>Moringa Powder in Marathi</span>
+      </nav>
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 font-serif leading-tight">
+        Moringa Powder in Marathi: शेवग्याच्या पानांची पावडर, फायदे व किंमत
+      </h1>
+
+      <div class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">थोडक्यात उत्तर (Quick Answer)</p>
+        <p class="text-sm sm:text-base text-gray-800 leading-relaxed">
+          <strong>मोरिंगा पावडर</strong> (शेवग्याच्या पानांची पावडर) नैसर्गिक फायबर, वनस्पती प्रथिने, लोह, कॅल्शियम आणि जीवनसत्त्वांनी समृद्ध एक शुद्ध भारतीय सुपरफूड आहे. सुजाता नेचुरल मोरिंगा लीफ पावडरचा 100g पाउच फक्त <strong>{livePrice}</strong> मध्ये उपलब्ध आहे.
+        </p>
+      </div>
+
+      <p class="mt-3 text-sm text-gray-600">
+        Read in <a href="/learn/moringa" lang="en-IN" class="text-emerald-800 underline">English</a> · <a href="/learn/moringa-powder-in-hindi" lang="hi-IN" class="text-emerald-800 underline">हिंदी</a>
+      </p>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-3">मोरिंगा पावडरची मुख्य वैशिष्ट्ये</h2>
+        <ul class="space-y-2 text-sm sm:text-base text-gray-700 list-disc pl-5">
+          <li><strong>नैसर्गिक प्रथिने व फायबर:</strong> शाकाहारी आहारात दैनंदिन पोषण आणि पचनास मदत करते.</li>
+          <li><strong>खनिजे व जीवनसत्त्वे:</strong> लोह, कॅल्शियम, पोटॅशियम आणि व्हिटॅमिन A व C नैसर्गिक स्वरूपात असतात.</li>
+          <li><strong>१००% शुद्ध पानांची पावडर:</strong> कोणताही कृत्रिम रंग, साखर किंवा प्रिझर्व्हेटिव्ह नाही.</li>
+        </ul>
+      </section>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">नेहमी विचारले जाणारे प्रश्न (FAQs)</h2>
+        <div class="space-y-3">
+          {faqs.map((f) => (
+            <details class="rounded-lg border border-gray-200 bg-white p-4">
+              <summary class="font-semibold text-gray-900 cursor-pointer">{f.question}</summary>
+              <p class="mt-2 text-sm text-gray-700 leading-relaxed">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="mt-10">
+        <LearnBuyCard handle="sujata-moringa-powder" placement="learn-moringa-mr" />
+      </div>
+
+      <div class="mt-10">
+        <LearnRelatedGuides currentPath="/learn/moringa-powder-in-marathi" />
+      </div>
+
+      <p class="mt-8 text-xs text-gray-500">
+        अन्न सप्लिमेंट (Food Supplement), औषध नाही. गर्भवती महिला, स्तनदा माता किंवा नियमित औषधे घेणाऱ्यांनी डॉक्टरांचा सल्ला घ्यावा. FSSAI Central License 11526999001381.
+      </p>
+    </div>
+  </main>
+  <StoreFooter />
+</StoreLayout>

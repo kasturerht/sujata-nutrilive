@@ -1,0 +1,116 @@
+---
+// /learn/vitamin-b12-in-hindi — Hindi + Latin-script guide for Plant-Based Vitamin B12 Capsules.
+import StoreLayout from '../../layouts/StoreLayout.astro';
+import StoreHeader from '../../components/StoreHeader.astro';
+import StoreFooter from '../../components/StoreFooter.astro';
+import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
+import { getCatalogProducts, formatINR } from '../../lib/catalog';
+import { BRAND_CONFIG } from '../../config/brand';
+import { SITE_URL } from '../../config/editorial.mjs';
+
+const pageTitle = 'Vitamin B12 in Hindi: शाकाहारी B12 कैप्सूल, उपयोग व कीमत';
+const pageDescription = 'Vitamin B12 in Hindi: शाकाहारी लोगों के लिए प्लांट-बेस्ड विटामिन B12 सप्लिमेंट क्यों जरूरी है, रोज़ाना खुराक और 90 कैप्सूल की कीमत ₹649 (Free COD)।';
+const pageUrl = `${SITE_URL}/learn/vitamin-b12-in-hindi`;
+
+const catalog = await getCatalogProducts(['sujata-plant-based-vitamin-b12']);
+const firstVar = catalog['sujata-plant-based-vitamin-b12']?.variants?.[0];
+const livePrice = firstVar ? formatINR(firstVar.price) : '₹649';
+
+const faqs = [
+  {
+    question: 'शाकाहारी लोगों में विटामिन B12 सप्लिमेंट क्यों लोकप्रिय है?',
+    answer: 'विटामिन B12 मुख्य रूप से मांसाहारी खाद्य पदार्थों में पाया जाता है और पौधों वाले भोजन में इसकी मात्रा बहुत कम होती है। इसलिए भारतीय शाकाहारी और वीगन आहार में प्लांट-बेस्ड विटामिन B12 सप्लिमेंट दैनिक पोषण पूरा करने के लिए उपयोगी होता है।'
+  },
+  {
+    question: 'सुजाता प्लांट-बेस्ड विटामिन B12 कैप्सूल कैसे लें?',
+    answer: 'सुबह नाश्ते या दोपहर के भोजन के बाद रोज़ाना 1 शाकाहारी कैप्सूल पानी के साथ लें। एक बोतल में 90 कैप्सूल आते हैं जो पूरे 3 महीने (90 दिन) तक चलते हैं।'
+  },
+  {
+    question: 'क्या स्पिरुलिना से विटामिन B12 की जरूरत पूरी होती है?',
+    answer: 'स्पिरुलिना प्रोटीन और आयरन के लिए बेहतरीन है, लेकिन इसमें मौजूद B12 जैसा तत्व मुख्य रूप से निष्क्रिय (pseudovitamin B12) होता है। इसलिए विश्वसनीय विटामिन B12 के लिए अलग प्लांट-बेस्ड B12 कैप्सूल लेना बेहतर रहता है।'
+  },
+  {
+    question: 'सुजाता विटामिन B12 (90 कैप्सूल) की कीमत क्या है?',
+    answer: `90 वेगन कैप्सूल की 3 महीने की बोतल ${livePrice} में उपलब्ध है (UPI पर 10% अतिरिक्त छूट और Free COD)।`
+  }
+];
+
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${pageUrl}#article`,
+    headline: pageTitle,
+    description: pageDescription,
+    inLanguage: 'hi-IN',
+    mainEntityOfPage: pageUrl,
+    datePublished: '2026-12-20T09:00:00+05:30',
+    dateModified: '2026-12-20T09:00:00+05:30',
+    author: { '@type': 'Organization', name: 'Sujata Nutrilive Nutrition Research Team', url: SITE_URL },
+    publisher: { '@type': 'Organization', name: BRAND_CONFIG.brandName, logo: { '@type': 'ImageObject', url: `${SITE_URL}/sujata-logo-transparent.png` } }
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } }))
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Learn', item: `${SITE_URL}/learn` },
+      { '@type': 'ListItem', position: 3, name: 'Vitamin B12 in Hindi', item: pageUrl }
+    ]
+  }
+];
+---
+<StoreLayout title={pageTitle} description={pageDescription} image="/products/sujata-plant-based-b12-bottle.png" lang="hi" extraSchema={schema}>
+  <StoreHeader />
+  <main class="bg-[#FAF9F6] text-[#1F2937] py-12 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <nav class="text-xs text-gray-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:underline">Home</a> › <a href="/learn" class="hover:underline">Learn</a> › <span>Vitamin B12 in Hindi</span>
+      </nav>
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 font-serif leading-tight">
+        Vitamin B12 in Hindi: शाकाहारी विटामिन B12 कैप्सूल, उपयोग और कीमत
+      </h1>
+
+      <div class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">संक्षिप्त उत्तर (Quick Answer)</p>
+        <p class="text-sm sm:text-base text-gray-800 leading-relaxed">
+          <strong>विटामिन B12</strong> सामान्य ऊर्जा चयापचय (energy metabolism), लाल रक्त कोशिकाओं के निर्माण और तंत्रिका तंत्र (nervous system) के सामान्य कार्य में योगदान देता है। सुजाता प्लांट-बेस्ड विटामिन B12 (90 शाकाहारी कैप्सूल — 3 महीने का पैक) <strong>{livePrice}</strong> में उपलब्ध है।
+        </p>
+      </div>
+
+      <p class="mt-3 text-sm text-gray-600">
+        Read in <a href="/learn/vitamin-b12" lang="en-IN" class="text-emerald-800 underline">English</a>
+      </p>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">अक्सर पूछे जाने वाले प्रश्न (FAQs)</h2>
+        <div class="space-y-3">
+          {faqs.map((f) => (
+            <details class="rounded-lg border border-gray-200 bg-white p-4">
+              <summary class="font-semibold text-gray-900 cursor-pointer">{f.question}</summary>
+              <p class="mt-2 text-sm text-gray-700 leading-relaxed">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="mt-10">
+        <LearnBuyCard handle="sujata-plant-based-vitamin-b12" placement="learn-b12-hi" />
+      </div>
+
+      <div class="mt-10">
+        <LearnRelatedGuides currentPath="/learn/vitamin-b12-in-hindi" />
+      </div>
+
+      <p class="mt-8 text-xs text-gray-500">
+        यह एक फूड सप्लिमेंट है, दवा नहीं। FSSAI Central License 11526999001381.
+      </p>
+    </div>
+  </main>
+  <StoreFooter />
+</StoreLayout>

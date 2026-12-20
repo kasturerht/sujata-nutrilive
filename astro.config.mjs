@@ -94,8 +94,12 @@ export default defineConfig({
         `${siteUrl}/learn/pure-himalayan-sea-buckthorn-buying-guide`,
         `${siteUrl}/learn/how-to-choose-supplement-brand-india-2026`,
         `${siteUrl}/learn/moringa`,
+        `${siteUrl}/learn/moringa-powder-in-hindi`,
+        `${siteUrl}/learn/moringa-powder-in-marathi`,
         `${siteUrl}/learn/vitamin-b12`,
+        `${siteUrl}/learn/vitamin-b12-in-hindi`,
         `${siteUrl}/learn/sea-buckthorn-in-marathi`,
+        `${siteUrl}/learn/sea-buckthorn-benefits-for-skin`,
         // 🌟 All 16 Active Shopify Products for Google Shopping & GSC Indexing
         `${siteUrl}/product/sujata-spirulina-tablets`,
         `${siteUrl}/product/sujata-spirulina-capsules`,
