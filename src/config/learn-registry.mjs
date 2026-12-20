@@ -50,6 +50,8 @@ export const LEARN_GUIDES = [
   { path: '/learn/shilajit-in-marathi', title: 'शुद्ध हिमालयन शिलाजीत कॅप्सूल (मराठी)', ingredient: 'shilajit', lang: 'mr' },
   { path: '/learn/shilajit-capsules-benefits-and-price', title: 'Shilajit capsules benefits, purity checklist and price', ingredient: 'shilajit', lang: 'en' },
   { path: '/learn/how-to-choose-supplement-brand-india-2026', title: 'How to choose a supplement brand in India', ingredient: 'general', lang: 'en' },
+  { path: '/learn/spirulina-and-sea-buckthorn-combo-guide', title: 'Spirulina + Sea Buckthorn combo pack buyer guide', ingredient: 'general', lang: 'en' },
+  { path: '/learn/spirulina-skincare-and-haircare-guide', title: 'Spirulina skincare and haircare routine', ingredient: 'general', lang: 'en' },
 ];
 
 export const guidesFor = (ingredient) => LEARN_GUIDES.filter((g) => g.ingredient === ingredient);

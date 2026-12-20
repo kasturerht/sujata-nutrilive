@@ -1,0 +1,114 @@
+---
+// /learn/spirulina-and-sea-buckthorn-combo-guide — Commercial buyer guide for Sujata Combo Packs.
+import StoreLayout from '../../layouts/StoreLayout.astro';
+import StoreHeader from '../../components/StoreHeader.astro';
+import StoreFooter from '../../components/StoreFooter.astro';
+import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
+import { getCatalogProducts, formatINR } from '../../lib/catalog';
+import { EDITORIAL_TEAM, SITE_URL, editorialAuthorSchema } from '../../config/editorial.mjs';
+
+const pageTitle = 'Spirulina + Sea Buckthorn Combo Pack Guide: Price, Routine & Savings (2026)';
+const pageDescription = 'Compare Sujata Spirulina Tablets + Sea Buckthorn Combo (₹950) and Capsules Combo (1M ₹1,050, 2M ₹1,700, 3M ₹2,400). Daily schedule & 10% UPI savings.';
+const reviewedOn = '2026-12-20';
+
+const catalog = await getCatalogProducts([
+  'sujata-spirulina-sea-buckthorn-combo',
+  'sujata-spirulina-sea-buckthorn-combo-pack',
+]);
+const tabComboPrice = catalog['sujata-spirulina-sea-buckthorn-combo']?.variants?.[0] ? formatINR(catalog['sujata-spirulina-sea-buckthorn-combo'].variants[0].price) : '₹950';
+const capComboPrice = catalog['sujata-spirulina-sea-buckthorn-combo-pack']?.variants?.[0] ? formatINR(catalog['sujata-spirulina-sea-buckthorn-combo-pack'].variants[0].price) : '₹1,050';
+
+const faqs = [
+  {
+    question: 'What is included in the Spirulina + Sea Buckthorn Combo Pack?',
+    answer: `You can choose either the Tablets + Capsules Combo (starting at ${tabComboPrice} for 90 Spirulina tablets + 60 Sea Buckthorn capsules) or the All-Capsules Combo (starting at ${capComboPrice} for a 1-month supply of 60 Spirulina capsules + 60 Sea Buckthorn capsules).`
+  },
+  {
+    question: 'How much does the combo save compared to buying separately?',
+    answer: 'Buying the 1-month, 2-month, or 3-month combo lowers your combined cost per day—starting around ₹35/day before the extra 10% UPI checkout discount.'
+  },
+  {
+    question: 'How do I take Spirulina and Sea Buckthorn together?',
+    answer: 'Take 1 Spirulina tablet or capsule with water after breakfast and lunch, and 1 Sea Buckthorn 500 mg capsule after breakfast and dinner.'
+  }
+];
+
+const url = `${SITE_URL}/learn/spirulina-and-sea-buckthorn-combo-guide`;
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: pageTitle,
+    description: pageDescription,
+    inLanguage: 'en-IN',
+    dateModified: reviewedOn,
+    author: editorialAuthorSchema(),
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    mainEntityOfPage: url,
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Learn', item: `${SITE_URL}/learn` },
+      { '@type': 'ListItem', position: 3, name: 'Spirulina + Sea Buckthorn Combo Guide', item: url },
+    ],
+  },
+];
+---
+<StoreLayout title={pageTitle} description={pageDescription} extraSchema={schema}>
+  <StoreHeader />
+  <main class="bg-[#FAF9F6] text-[#1F2937] py-12 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <nav class="text-xs text-gray-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:underline">Home</a> › <a href="/learn" class="hover:underline">Learn</a> › <span>Spirulina + Sea Buckthorn Combo Guide</span>
+      </nav>
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 font-serif leading-tight">
+        Spirulina + Sea Buckthorn Combo Pack: Complete Buyer’s Guide
+      </h1>
+
+      <div class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Quick Answer</p>
+        <p class="text-sm sm:text-base text-gray-800 leading-relaxed">
+          Pairing <strong>NABL-tested Spirulina</strong> (62.39% protein &amp; iron) with <strong>Sea Buckthorn 500 mg</strong> (Omega 3, 6, 9 + Vitamins C, E &amp; A) covers both daily plant protein and antioxidant fatty acids. Combo packs start at <strong>{tabComboPrice}</strong> (tablets combo) and <strong>{capComboPrice}</strong> (capsules combo).
+        </p>
+      </div>
+
+      <p class="mt-5 text-sm text-gray-500">
+        Reviewed by {EDITORIAL_TEAM.name}, {EDITORIAL_TEAM.role} · {reviewedOn}
+      </p>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          {faqs.map((f) => (
+            <details class="rounded-lg border border-gray-200 bg-white p-4">
+              <summary class="font-semibold text-gray-900 cursor-pointer">{f.question}</summary>
+              <p class="mt-2 text-sm text-gray-700 leading-relaxed">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="mt-10">
+        <LearnBuyCard handle="sujata-spirulina-sea-buckthorn-combo-pack" placement="learn-combo-guide" />
+      </div>
+
+      <div class="mt-10">
+        <LearnRelatedGuides currentPath="/learn/spirulina-and-sea-buckthorn-combo-guide" />
+      </div>
+
+      <p class="mt-8 text-xs text-gray-500">
+        Food supplements, not medicines. Not intended to diagnose, treat, cure or prevent any disease. FSSAI Central License {EDITORIAL_TEAM.fssaiRegistration}.
+      </p>
+    </div>
+  </main>
+  <StoreFooter />
+</StoreLayout>

@@ -1,0 +1,109 @@
+---
+// /faq — Comprehensive FAQ hub covering all Sujata Nutrilive products, NABL lab reports, COD, UPI & returns.
+import StoreLayout from '../layouts/StoreLayout.astro';
+import StoreHeader from '../components/StoreHeader.astro';
+import StoreFooter from '../components/StoreFooter.astro';
+import { getCatalogProducts, formatINR } from '../lib/catalog';
+import { EDITORIAL_TEAM, SITE_URL, editorialAuthorSchema } from '../config/editorial.mjs';
+
+const pageTitle = 'Frequently Asked Questions (FAQ) | Sujata Nutrilive';
+const pageDescription = 'Answers on Sujata Spirulina NABL lab report (62.39% protein), Sea Buckthorn 500 mg veg capsules, Moringa, Vitamin B12, Shilajit, 10% UPI discount, Free COD & 90-day returns.';
+const reviewedOn = '2026-12-20';
+
+const catalog = await getCatalogProducts([
+  'sujata-spirulina-tablets',
+  'sujata-sea-buckthorn-capsules',
+  'sujata-moringa-powder',
+  'sujata-plant-based-vitamin-b12',
+]);
+const spPrice = catalog['sujata-spirulina-tablets']?.variants?.[0] ? formatINR(catalog['sujata-spirulina-tablets'].variants[0].price) : '₹550';
+const sbPrice = catalog['sujata-sea-buckthorn-capsules']?.variants?.[0] ? formatINR(catalog['sujata-sea-buckthorn-capsules'].variants[0].price) : '₹649';
+const moPrice = catalog['sujata-moringa-powder']?.variants?.[0] ? formatINR(catalog['sujata-moringa-powder'].variants[0].price) : '₹249';
+const b12Price = catalog['sujata-plant-based-vitamin-b12']?.variants?.[0] ? formatINR(catalog['sujata-plant-based-vitamin-b12'].variants[0].price) : '₹649';
+
+const faqs = [
+  {
+    question: 'Is Sujata Spirulina NABL lab tested?',
+    answer: 'Yes. Sujata Spirulina is tested by Lilaba Analytical Laboratories LLP, Surat (NABL report LAL-NN-131125023), showing 62.39% protein, 290.89 mg/kg iron, 1,407.91 mg/kg calcium, and 13,972.57 mg/kg potassium. You can view the full PDF on /science.'
+  },
+  {
+    question: 'Are Sujata capsules 100% vegetarian?',
+    answer: 'Yes. Our Spirulina Capsules, Sea Buckthorn 500 mg Capsules, Plant-Based Vitamin B12 Capsules, and Shilajit Capsules all use 100% vegetarian capsule shells without animal gelatin.'
+  },
+  {
+    question: 'What are the current prices of Sujata core supplements?',
+    answer: `Spirulina 500 mg Tablets (120 pack) cost ${spPrice}, Sea Buckthorn 500 mg Capsules (60 pack) cost ${sbPrice}, Moringa Leaf Powder (100g) costs ${moPrice}, and Plant-Based Vitamin B12 (90 caps) costs ${b12Price}.`
+  },
+  {
+    question: 'Do you offer Cash on Delivery (COD) and UPI discounts?',
+    answer: 'Yes. Free Cash on Delivery (COD) is available across India, and paying via UPI at checkout gives an extra 10% instant discount.'
+  },
+  {
+    question: 'What is Sujata Nutrilive’s return policy?',
+    answer: 'Direct orders placed on sujatanutrilive.com are backed by a 90-day satisfaction return policy (terms on /refund-policy).'
+  },
+  {
+    question: 'Where is Sujata Nutrilive located and what is the FSSAI license number?',
+    answer: `Sujata Nutrilive Agrotech is based in Nashik, Maharashtra 422008, India, operating under FSSAI Central License ${EDITORIAL_TEAM.fssaiRegistration}.`
+  }
+];
+
+const url = `${SITE_URL}/faq`;
+const schema = [
+  {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${url}#page`,
+    name: pageTitle,
+    description: pageDescription,
+    inLanguage: 'en-IN',
+    dateModified: reviewedOn,
+    author: editorialAuthorSchema(),
+    publisher: { '@id': `${SITE_URL}/#organization` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'FAQ', item: url },
+    ],
+  },
+];
+---
+<StoreLayout title={pageTitle} description={pageDescription} extraSchema={schema}>
+  <StoreHeader />
+  <main class="bg-[#FAF9F6] text-[#1F2937] py-12 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <nav class="text-xs text-gray-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:underline">Home</a> › <span>FAQ</span>
+      </nav>
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 font-serif leading-tight">
+        Frequently Asked Questions
+      </h1>
+      <p class="mt-3 text-gray-700">
+        Verified answers about our NABL lab report, FSSAI licensing, vegetarian capsules, shipping, UPI discounts, and 90-day return policy.
+      </p>
+
+      <div class="mt-8 space-y-3">
+        {faqs.map((f) => (
+          <details class="rounded-lg border border-gray-200 bg-white p-4" open>
+            <summary class="font-semibold text-gray-900 cursor-pointer">{f.question}</summary>
+            <p class="mt-2 text-sm text-gray-700 leading-relaxed">{f.answer}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/science" class="rounded-lg bg-emerald-800 text-white px-4 py-2 text-sm font-medium hover:bg-emerald-900">View NABL Lab Report →</a>
+        <a href="/supplement-calculator" class="rounded-lg border border-emerald-800 text-emerald-900 px-4 py-2 text-sm font-medium hover:bg-emerald-50">Open Cost Calculator →</a>
+        <a href="/learn" class="rounded-lg border border-gray-300 text-gray-800 px-4 py-2 text-sm font-medium hover:bg-gray-100">Browse All Guides →</a>
+      </div>
+    </div>
+  </main>
+  <StoreFooter />
+</StoreLayout>
