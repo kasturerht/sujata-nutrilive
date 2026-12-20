@@ -93,6 +93,9 @@ export default defineConfig({
         `${siteUrl}/learn/best-spirulina-brands-india-2026-comparison`,
         `${siteUrl}/learn/pure-himalayan-sea-buckthorn-buying-guide`,
         `${siteUrl}/learn/how-to-choose-supplement-brand-india-2026`,
+        `${siteUrl}/learn/moringa`,
+        `${siteUrl}/learn/vitamin-b12`,
+        `${siteUrl}/learn/sea-buckthorn-in-marathi`,
         // 🌟 All 16 Active Shopify Products for Google Shopping & GSC Indexing
         `${siteUrl}/product/sujata-spirulina-tablets`,
         `${siteUrl}/product/sujata-spirulina-capsules`,

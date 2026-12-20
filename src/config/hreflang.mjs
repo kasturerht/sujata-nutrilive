@@ -7,7 +7,7 @@ export const LOCALES = { en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN' };
 
 export const HREFLANG_CLUSTERS = [
   { id: 'spirulina', en: '/learn/spirulina', hi: '/learn/spirulina-in-hindi', mr: '/learn/spirulina-in-marathi' },
-  { id: 'sea-buckthorn', en: '/learn/sea-buckthorn', hi: '/learn/sea-buckthorn-in-hindi' },
+  { id: 'sea-buckthorn', en: '/learn/sea-buckthorn', hi: '/learn/sea-buckthorn-in-hindi', mr: '/learn/sea-buckthorn-in-marathi' },
   { id: 'spirulina-side-effects', en: '/learn/spirulina-side-effects', mr: '/learn/spirulina-side-effects-in-marathi' },
 ];
 

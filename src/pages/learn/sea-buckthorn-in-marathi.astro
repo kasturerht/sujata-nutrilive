@@ -1,0 +1,154 @@
+---
+// /learn/sea-buckthorn-in-marathi — Marathi guide for Sea Buckthorn Capsules.
+// Quotes only verified bottle label facts (SEA_BUCKTHORN_LABEL) and live Shopify prices.
+import StoreLayout from '../../layouts/StoreLayout.astro';
+import StoreHeader from '../../components/StoreHeader.astro';
+import StoreFooter from '../../components/StoreFooter.astro';
+import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
+import { getCatalogProducts, formatINR } from '../../lib/catalog';
+import { SEA_BUCKTHORN_LABEL } from '../../config/lab-reports.mjs';
+import { BRAND_CONFIG } from '../../config/brand';
+import { SITE_URL } from '../../config/editorial.mjs';
+
+const pageTitle = 'Sea Buckthorn in Marathi: सी बकथॉर्न म्हणजे काय, फायदे व किंमत';
+const pageDescription = 'Sea Buckthorn in Marathi: सी बकथॉर्न म्हणजे काय, ओमेगा 3, 6, 9 व व्हिटॅमिन C/E/A युक्त 500 mg व्हेज कॅप्सूलचे फायदे, डोस आणि किंमत ₹649 (Free COD).';
+const pageUrl = `${SITE_URL}/learn/sea-buckthorn-in-marathi`;
+
+const catalog = await getCatalogProducts(['sujata-sea-buckthorn-capsules']);
+const sbVariant = catalog['sujata-sea-buckthorn-capsules']?.variants?.[0];
+const livePrice = sbVariant ? formatINR(sbVariant.price) : '₹649';
+
+const faqs = [
+  {
+    question: 'सी बकथॉर्न म्हणजे काय? (What is Sea Buckthorn in Marathi?)',
+    answer: 'सी बकथॉर्न (Hippophae rhamnoides) हे हिमालयीन थंड प्रदेशात आढळणारे नारिंगी रंगाचे औषधी-पोषक फळ (बेरी) आहे. मराठीत याला सामान्यतः सी बकथॉर्न बेरी किंवा हिमालयीन बेरी म्हणतात. यात नैसर्गिकरीत्या ओमेगा 3, 6, 9 फॅटी ॲसिड्स तसेच व्हिटॅमिन C, व्हिटॅमिन E आणि व्हिटॅमिन A आढळतात.'
+  },
+  {
+    question: 'सुजाता सी बकथॉर्न कॅप्सूलमध्ये नेमके काय असते?',
+    answer: 'सुजाता सी बकथॉर्नच्या प्रत्येक 0.5 ग्रॅम शाकाहारी कॅप्सूलमध्ये 500 mg सी बकथॉर्न अर्क पावडर (Extract Powder) असते. एका बाटलीत ६० व्हेज कॅप्सूल्स असतात (० ग्रॅम साखर). प्रति कॅप्सूल ओमेगा-3 (0.0701 g), ओमेगा-6 (0.137 g), ओमेगा-9 (0.0963 g), व्हिटॅमिन C (4.5 mg), व्हिटॅमिन E (0.35 mg) आणि व्हिटॅमिन A (3.55 mcg) लेबलवर नमूद आहेत.'
+  },
+  {
+    question: 'सी बकथॉर्न कॅप्सूल कशा आणि कधी घ्याव्यात?',
+    answer: 'लेबलवरील सूचनेनुसार रोज १ कॅप्सूल दिवसातून दोन वेळा जेवणानंतर पाण्यासोबत घ्यावी (एकूण २ कॅप्सूल प्रतिदिन). एका ६० कॅप्सूल्सच्या बाटलीचा पुरवठा ३० दिवसांचा असतो.'
+  },
+  {
+    question: 'सी बकथॉर्न पावडर कॅप्सूल आणि ऑईल सॉफ्टजेल यात काय फरक आहे?',
+    answer: 'सुजाता सी बकथॉर्न कॅप्सूलमध्ये तेलकट सॉफ्टजेलऐवजी शुद्ध अर्क पावडर (Extract Powder) शाकाहारी कॅप्सूलमध्ये भरलेली असते. त्यामुळे गिळण्यास सोपे जाते आणि कोणताही तेलकट वास किंवा चव जाणवत नाही.'
+  },
+  {
+    question: 'सुजाता सी बकथॉर्न कॅप्सूलची किंमत किती आहे आणि कुठून घ्यावी?',
+    answer: `सुजाता सी बकथॉर्न ६० व्हेज कॅप्सूल्सची किंमत ${livePrice} आहे (MRP ₹799). ऑनलाइन UPI पेमेंटवर १०% अतिरिक्त सवलत आणि संपूर्ण भारतात मोफत कॅश ऑन डिलिव्हरी (Free COD) उपलब्ध आहे.`
+  }
+];
+
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${pageUrl}#article`,
+    headline: pageTitle,
+    description: pageDescription,
+    inLanguage: 'mr-IN',
+    mainEntityOfPage: pageUrl,
+    datePublished: '2026-12-20T09:00:00+05:30',
+    dateModified: '2026-12-20T09:00:00+05:30',
+    author: { '@type': 'Organization', name: 'Sujata Nutrilive Nutrition Research Team', url: SITE_URL },
+    publisher: { '@type': 'Organization', name: BRAND_CONFIG.brandName, logo: { '@type': 'ImageObject', url: `${SITE_URL}/sujata-logo-transparent.png` } }
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } }))
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Learn', item: `${SITE_URL}/learn` },
+      { '@type': 'ListItem', position: 3, name: 'Sea Buckthorn in Marathi', item: pageUrl }
+    ]
+  }
+];
+---
+<StoreLayout title={pageTitle} description={pageDescription} image="/products/sujata-sea-buckthorn-capsules-bottle.jpg" lang="mr" extraSchema={schema}>
+  <StoreHeader />
+  <main class="bg-[#FAF9F6] text-[#1F2937] py-12 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <nav class="text-xs text-gray-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:underline">Home</a> › <a href="/learn" class="hover:underline">Learn</a> › <span>Sea Buckthorn in Marathi</span>
+      </nav>
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 font-serif leading-tight">
+        Sea Buckthorn in Marathi: सी बकथॉर्न म्हणजे काय, पोषक घटक, डोस व किंमत
+      </h1>
+
+      {/* AEO Quick Answer Box */}
+      <div class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">थोडक्यात उत्तर (Quick Summary)</p>
+        <p class="text-sm sm:text-base text-gray-800 leading-relaxed">
+          <strong>सी बकथॉर्न (<em>Hippophae rhamnoides</em>)</strong> हे नैसर्गिक ओमेगा 3, 6, 9 फॅटी ॲसिड्स आणि व्हिटॅमिन C, E, A ने समृद्ध वनस्पती सप्लिमेंट आहे. सुजाता सी बकथॉर्नच्या एका बाटलीत ६० व्हेज कॅप्सूल्स (प्रत्येकी 500 mg अर्क पावडर, ० ग्रॅम साखर) असून तिची किंमत <strong>{livePrice}</strong> आहे.
+        </p>
+      </div>
+
+      <p class="mt-3 text-sm text-gray-600">
+        Read in <a href="/learn/sea-buckthorn" lang="en-IN" class="text-emerald-800 underline">English</a> · <a href="/learn/sea-buckthorn-in-hindi" lang="hi-IN" class="text-emerald-800 underline">हिंदी</a>
+      </p>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-3">सी बकथॉर्न कॅप्सूलमधील पोषक घटक (प्रति कॅप्सूल लेबल माहिती)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border border-gray-200 bg-white">
+            <thead class="bg-gray-50 text-left">
+              <tr>
+                <th class="p-3">पोषक घटक</th>
+                <th class="p-3">प्रति कॅप्सूल (0.5 g)</th>
+                <th class="p-3">प्रति 100 g</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SEA_BUCKTHORN_LABEL.nutrition.map(([name, perCap, per100]) => (
+                <tr class="border-t border-gray-200">
+                  <td class="p-3 font-medium">{name}</td>
+                  <td class="p-3">{perCap}</td>
+                  <td class="p-3 text-gray-600">{per100}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-3">सी बकथॉर्न घेण्याची योग्य पद्धत (Label Dose)</h2>
+        <p class="text-gray-700 leading-relaxed">
+          लेबलवरील सूचनेनुसार रोज <strong>१ कॅप्सूल दिवसातून दोन वेळा जेवणानंतर</strong> कोमट किंवा साध्या पाण्यासोबत घ्यावी. ६० कॅप्सूल्सची बाटली १ महिन्यासाठी पुरते. हे अन्न सप्लिमेंट आहे, औषध नाही — गर्भवती महिला, स्तनदा माता किंवा नियमित औषधे घेणाऱ्यांनी डॉक्टरांचा सल्ला घ्यावा.
+        </p>
+      </section>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">नेहमी विचारले जाणारे प्रश्न (FAQs)</h2>
+        <div class="space-y-3">
+          {faqs.map((f) => (
+            <details class="rounded-lg border border-gray-200 bg-white p-4">
+              <summary class="font-semibold text-gray-900 cursor-pointer">{f.question}</summary>
+              <p class="mt-2 text-sm text-gray-700 leading-relaxed">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="mt-10">
+        <LearnBuyCard handle="sujata-sea-buckthorn-capsules" placement="learn-sea-buckthorn-mr" />
+      </div>
+
+      <div class="mt-10">
+        <LearnRelatedGuides currentPath="/learn/sea-buckthorn-in-marathi" />
+      </div>
+
+      <p class="mt-8 text-xs text-gray-500">
+        अन्न सप्लिमेंट (Food Supplement), औषध नाही. FSSAI Central License {SEA_BUCKTHORN_LABEL.brandFssai}.
+      </p>
+    </div>
+  </main>
+  <StoreFooter />
+</StoreLayout>

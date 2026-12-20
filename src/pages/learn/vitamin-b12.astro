@@ -1,0 +1,178 @@
+---
+// /learn/vitamin-b12 — English ingredient hub for Plant-Based Vitamin B12 Capsules (sujata-plant-based-vitamin-b12).
+// Quotes live Shopify prices and compliant nutritional facts (no disease cure/treatment claims).
+import StoreLayout from '../../layouts/StoreLayout.astro';
+import StoreHeader from '../../components/StoreHeader.astro';
+import StoreFooter from '../../components/StoreFooter.astro';
+import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import { getCatalogProducts, formatINR } from '../../lib/catalog';
+import { EDITORIAL_TEAM, SITE_URL, editorialAuthorSchema } from '../../config/editorial.mjs';
+import { guidesFor } from '../../config/learn-registry.mjs';
+
+const pageTitle = 'Plant-Based Vitamin B12 Capsules in India: Guide & Price';
+const pageDescription = 'Complete guide to vegetarian Vitamin B12 supplements in India: why Indian vegetarians need B12, how to take 90 vegan capsules, and live price per day (₹649).';
+const reviewedOn = '2026-12-20';
+
+const catalog = await getCatalogProducts(['sujata-plant-based-vitamin-b12']);
+const b12Product = catalog['sujata-plant-based-vitamin-b12'];
+const firstVariant = b12Product?.variants?.[0];
+const livePrice = firstVariant ? formatINR(firstVariant.price) : '₹649';
+const perDay = firstVariant ? formatINR(Math.round((firstVariant.price / 90) * 10) / 10) : '₹7.2';
+
+const faqs = [
+  {
+    question: 'Why do vegetarians in India often look for a Vitamin B12 supplement?',
+    answer: 'Vitamin B12 (cobalamin) is naturally abundant mainly in animal-derived foods like meat, fish, and eggs, with small amounts in dairy. Because Indian vegetarian and vegan diets rely primarily on plant foods, many adults use a daily plant-based Vitamin B12 supplement to help meet their recommended daily intake.'
+  },
+  {
+    question: 'What is the role of Vitamin B12 in the body?',
+    answer: 'Vitamin B12 is an essential water-soluble vitamin that contributes to normal energy-yielding metabolism, red blood cell formation, and normal nervous system function.'
+  },
+  {
+    question: 'Is Sujata Plant-Based Vitamin B12 100% vegetarian?',
+    answer: 'Yes. Sujata Plant-Based Vitamin B12 comes in 90 vegan (vegetarian) capsules per bottle, formulated without gelatin or animal-derived shell ingredients.'
+  },
+  {
+    question: 'How long does one bottle of 90 capsules last and what is the cost per day?',
+    answer: `At 1 capsule per day, a 90-capsule bottle lasts 90 days (3 full months). At the current price of ${livePrice}, that works out to about ${perDay} per day—with an extra 10% instant discount on UPI checkout and Free COD across India.`
+  },
+  {
+    question: 'Can Vitamin B12 be taken alongside Spirulina?',
+    answer: 'Yes. In fact, many vegetarians pair them: spirulina provides concentrated plant protein (62.39% in our NABL report) and iron, while a dedicated Vitamin B12 supplement provides reliable bioavailable B12 (since the B12-like compounds in algae alone are mostly inactive analogues in humans).'
+  }
+];
+
+const guides = guidesFor('vitamin-b12');
+const url = `${SITE_URL}/learn/vitamin-b12`;
+
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: pageTitle,
+    description: pageDescription,
+    inLanguage: 'en-IN',
+    dateModified: reviewedOn,
+    author: editorialAuthorSchema(),
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    mainEntityOfPage: url,
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Learn', item: `${SITE_URL}/learn` },
+      { '@type': 'ListItem', position: 3, name: 'Plant-Based Vitamin B12', item: url },
+    ],
+  },
+];
+---
+<StoreLayout title={pageTitle} description={pageDescription} image="/products/sujata-plant-based-b12-bottle.png" extraSchema={schema}>
+  <StoreHeader />
+  <main class="bg-[#FAF9F6] text-[#1F2937] py-12 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <nav class="text-xs text-gray-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:underline">Home</a> › <a href="/learn" class="hover:underline">Learn</a> › <span>Plant-Based Vitamin B12</span>
+      </nav>
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 font-serif leading-tight">
+        Plant-Based Vitamin B12 Capsules in India: Benefits, Dosage &amp; Cost per Day
+      </h1>
+
+      {/* AEO Quick Answer Box */}
+      <div class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Quick Answer</p>
+        <p class="text-sm sm:text-base text-gray-800 leading-relaxed">
+          <strong>Vitamin B12</strong> supports normal energy metabolism, red blood cell formation, and nervous system health—nutrients often limited in Indian vegetarian diets. Sujata Plant-Based Vitamin B12 provides <strong>90 vegan capsules</strong> (a 3-month supply at 1 capsule/day) for <strong>{livePrice}</strong> (around <strong>{perDay}/day</strong>) with Free COD across India.
+        </p>
+      </div>
+
+      <p class="mt-5 text-sm text-gray-500">
+        Reviewed by {EDITORIAL_TEAM.name}, {EDITORIAL_TEAM.role} · {reviewedOn}
+      </p>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-3">Why Plant-Based Vitamin B12 Matters for Indian Diets</h2>
+        <p class="text-gray-700 leading-relaxed">
+          Unlike many vitamins found in fruits and vegetables, active Vitamin B12 is scarce in plant foods. Even people who consume milk or curd regularly may fall short if dairy intake is modest or absorption varies with age. A dedicated vegan B12 capsule offers a simple, measured daily intake without gelatin.
+        </p>
+        <ul class="mt-4 space-y-2 text-sm sm:text-base text-gray-700 list-disc pl-5">
+          <li><strong>Supports Daily Energy Metabolism:</strong> Helps your body convert food into usable cellular energy.</li>
+          <li><strong>Red Blood Cell &amp; Nerve Support:</strong> Contributes to normal red blood cell formation and healthy nerve function.</li>
+          <li><strong>100% Vegan Capsule Shell:</strong> Zero animal gelatin, suitable for strict vegetarians and vegans.</li>
+          <li><strong>90-Day Supply in One Bottle:</strong> Convenient 1-capsule daily routine after breakfast or lunch.</li>
+        </ul>
+      </section>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-3">Spirulina vs. Vitamin B12: Why You Shouldn't Confuse Them</h2>
+        <p class="text-gray-700 leading-relaxed">
+          Many blogs claim spirulina is a complete Vitamin B12 source. In reality, most B12 compounds in spirulina are <em>pseudovitamin B12</em>—an inactive analogue that does not replace true bioavailable Vitamin B12 in humans. Read our science breakdown: <a href="/learn/spirulina-vitamin-b12" class="text-emerald-800 underline">Does spirulina contain vitamin B12?</a>
+        </p>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full text-sm border border-gray-200 bg-white">
+            <thead class="bg-gray-50 text-left">
+              <tr>
+                <th class="p-3">Pack Details</th>
+                <th class="p-3">Count</th>
+                <th class="p-3">Live Price</th>
+                <th class="p-3">Duration (1/day)</th>
+                <th class="p-3">Cost / Day</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-gray-200">
+                <td class="p-3 font-medium">Sujata Plant-Based Vitamin B12</td>
+                <td class="p-3">90 Vegan Capsules</td>
+                <td class="p-3 font-semibold">{livePrice}</td>
+                <td class="p-3">90 Days (3 Months)</td>
+                <td class="p-3 font-semibold text-emerald-800">{perDay}/day</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          {faqs.map((f) => (
+            <details class="rounded-lg border border-gray-200 bg-white p-4">
+              <summary class="font-semibold text-gray-900 cursor-pointer">{f.question}</summary>
+              <p class="mt-2 text-sm text-gray-700 leading-relaxed">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="mt-10">
+        <LearnBuyCard handle="sujata-plant-based-vitamin-b12" placement="learn-vitamin-b12-hub" />
+      </div>
+
+      {guides.length > 0 && (
+        <section class="mt-10">
+          <h2 class="text-lg font-bold text-gray-900 mb-3">Related Guides</h2>
+          <ul class="space-y-2">
+            {guides.map((g) => (
+              <li><a href={g.path} lang={g.lang} class="block rounded-lg border border-gray-200 bg-white px-4 py-3 text-emerald-900 hover:bg-emerald-50">{g.title}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <p class="mt-8 text-xs text-gray-500">
+        Food supplement, not a medicine. Not intended to diagnose, treat, cure or prevent any disease. FSSAI Central License 11526999001381.
+      </p>
+    </div>
+  </main>
+  <StoreFooter />
+</StoreLayout>

@@ -4,6 +4,8 @@
 export const INGREDIENT_HUBS = [
   { id: 'spirulina', path: '/learn/spirulina', name: 'Spirulina', hiName: 'स्पिरुलिना', mrName: 'स्पिरुलिना' },
   { id: 'sea-buckthorn', path: '/learn/sea-buckthorn', name: 'Sea buckthorn', hiName: 'सी बकथॉर्न', mrName: 'सी बकथॉर्न' },
+  { id: 'moringa', path: '/learn/moringa', name: 'Moringa', hiName: 'मोरिंगा (सहजन)', mrName: 'मोरिंगा (शेवगा)' },
+  { id: 'vitamin-b12', path: '/learn/vitamin-b12', name: 'Vitamin B12', hiName: 'विटामिन B12', mrName: 'व्हिटॅमिन B12' },
 ];
 
 export const LEARN_GUIDES = [
@@ -25,6 +27,9 @@ export const LEARN_GUIDES = [
   { path: '/learn/sea-buckthorn-juice-vs-capsules-vs-oil', title: 'Sea buckthorn juice vs capsules vs oil', ingredient: 'sea-buckthorn', lang: 'en' },
   { path: '/learn/spirulina-and-sea-buckthorn-together', title: 'Spirulina and sea buckthorn together: dose and schedule', ingredient: 'sea-buckthorn', lang: 'en' },
   { path: '/learn/sea-buckthorn-in-hindi', title: 'सी बकथॉर्न क्या है? (हिंदी)', ingredient: 'sea-buckthorn', lang: 'hi' },
+  { path: '/learn/sea-buckthorn-in-marathi', title: 'सी बकथॉर्न म्हणजे काय? (मराठी)', ingredient: 'sea-buckthorn', lang: 'mr' },
+  { path: '/learn/moringa', title: 'Moringa powder benefits, uses and price in India', ingredient: 'moringa', lang: 'en' },
+  { path: '/learn/vitamin-b12', title: 'Plant-based Vitamin B12 capsules in India: guide and price', ingredient: 'vitamin-b12', lang: 'en' },
   { path: '/learn/how-to-choose-supplement-brand-india-2026', title: 'How to choose a supplement brand in India', ingredient: 'general', lang: 'en' },
 ];
 

@@ -1,0 +1,218 @@
+---
+// /learn/moringa — English ingredient hub for Moringa Leaf Powder (sujata-moringa-powder).
+// Quotes only live Shopify prices and transparent label/botanical facts (no unverified lab numbers).
+import StoreLayout from '../../layouts/StoreLayout.astro';
+import StoreHeader from '../../components/StoreHeader.astro';
+import StoreFooter from '../../components/StoreFooter.astro';
+import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import { getCatalogProducts, formatINR } from '../../lib/catalog';
+import { EDITORIAL_TEAM, SITE_URL, editorialAuthorSchema } from '../../config/editorial.mjs';
+import { guidesFor } from '../../config/learn-registry.mjs';
+import { alternatesFor } from '../../config/hreflang.mjs';
+
+const pageTitle = 'Moringa Powder Benefits, Uses & Price in India | Sujata';
+const pageDescription = 'Moringa oleifera leaf powder explained: nutritional profile, how to take it daily, comparison with spirulina, and live price per serving in India (₹249/100g).';
+const reviewedOn = '2026-12-20';
+
+const catalog = await getCatalogProducts(['sujata-moringa-powder']);
+const moringaProduct = catalog['sujata-moringa-powder'];
+const firstVariant = moringaProduct?.variants?.[0];
+const livePrice = firstVariant ? formatINR(firstVariant.price) : '₹249';
+const perServing3g = firstVariant ? formatINR(Math.round((firstVariant.price / 33) * 10) / 10) : '₹7.5';
+
+const faqs = [
+  {
+    question: 'What is moringa powder and how is it made?',
+    answer: 'Moringa powder is made by shade-drying and finely milling the leaves of Moringa oleifera (drumstick / sahjan / shevga tree). Shade-drying helps preserve the natural green chlorophyll, plant protein, fibre, and micronutrients without synthetic additives.'
+  },
+  {
+    question: 'What are the daily nutritional benefits of moringa leaf powder?',
+    answer: 'Moringa leaves are a nutrient-dense green food rich in plant-based protein, dietary fibre, calcium, iron, potassium, and vitamins A and C. Adding a 3 g–5 g serving to your daily diet supports general nutrition, daily energy, and digestive fibre intake as part of a balanced meal.'
+  },
+  {
+    question: 'How to take moringa powder daily?',
+    answer: 'Mix 1/2 to 1 teaspoon (about 3 g to 5 g) of moringa leaf powder into lukewarm water, buttermilk, smoothies, dal, or green juice once a day—preferably in the morning or with lunch. Start with 1/2 teaspoon for the first week to let your digestion adjust.'
+  },
+  {
+    question: 'Moringa powder vs Spirulina: which should you choose?',
+    answer: 'Moringa leaf powder is a mild, leafy green food (₹249 for 100 g) suited for mixing into smoothies, rotis, or warm water for daily fibre and micronutrients. Spirulina is a 62.39% protein microalga (NABL tested) suited for concentrated plant protein and iron in convenient 500 mg tablets or capsules. Many people alternate or combine them.'
+  },
+  {
+    question: 'Who should consult a doctor before taking moringa powder?',
+    answer: 'Moringa powder is a food supplement, not a medicine. If you are pregnant, breastfeeding, or taking regular prescription medication for blood sugar or blood pressure, consult your doctor before adding concentrated herbal powders to your routine.'
+  }
+];
+
+const guides = guidesFor('moringa');
+const languageLinks = alternatesFor('/learn/moringa').filter((a) => a.lang === 'hi-IN' || a.lang === 'mr-IN');
+
+const url = `${SITE_URL}/learn/moringa`;
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: pageTitle,
+    description: pageDescription,
+    inLanguage: 'en-IN',
+    dateModified: reviewedOn,
+    author: editorialAuthorSchema(),
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    mainEntityOfPage: url,
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Learn', item: `${SITE_URL}/learn` },
+      { '@type': 'ListItem', position: 3, name: 'Moringa Powder', item: url },
+    ],
+  },
+];
+---
+<StoreLayout title={pageTitle} description={pageDescription} image="/products/sujata-moringa-powder-pouch.jpg" extraSchema={schema}>
+  <StoreHeader />
+  <main class="bg-[#FAF9F6] text-[#1F2937] py-12 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <nav class="text-xs text-gray-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:underline">Home</a> › <a href="/learn" class="hover:underline">Learn</a> › <span>Moringa Powder</span>
+      </nav>
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 font-serif leading-tight">
+        Moringa Powder (<em>Moringa oleifera</em>): Benefits, How to Use &amp; Price in India
+      </h1>
+
+      {/* AEO Quick Answer Box */}
+      <div class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Quick Answer</p>
+        <p class="text-sm sm:text-base text-gray-800 leading-relaxed">
+          <strong>Moringa leaf powder</strong> (made from dried <em>Moringa oleifera</em> / sahjan / drumstick leaves) is a traditional Indian plant superfood rich in natural fibre, plant protein, calcium, iron, and vitamins A &amp; C. A 100 g pouch of Sujata Natural Moringa Leaf Powder costs <strong>{livePrice}</strong> (about <strong>{perServing3g} per 3 g serving</strong>) with Free COD across India.
+        </p>
+      </div>
+
+      {languageLinks.length > 0 && (
+        <p class="mt-3 text-sm text-gray-600">
+          Read in{' '}
+          {languageLinks.map((a, i) => (
+            <>{i > 0 && ' · '}<a href={a.path} lang={a.lang} class="text-emerald-800 underline">{a.lang === 'hi-IN' ? 'हिंदी' : 'मराठी'}</a></>
+          ))}
+        </p>
+      )}
+
+      <p class="mt-5 text-sm text-gray-500">
+        Reviewed by {EDITORIAL_TEAM.name}, {EDITORIAL_TEAM.role} · {reviewedOn}
+      </p>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-3">Why Moringa Leaf Powder Is a Daily Nutrition Staple</h2>
+        <p class="text-gray-700 leading-relaxed">
+          In India, moringa (known as <em>Sahjan</em> in Hindi and <em>Shevga</em> in Marathi) has been part of home kitchens for generations. Shade-drying the fresh leaves concentrates their natural green nutrients without added sugar, fillers, or preservatives.
+        </p>
+        <ul class="mt-4 space-y-2 text-sm sm:text-base text-gray-700 list-disc pl-5">
+          <li><strong>Plant Protein &amp; Amino Acids:</strong> Supports daily vegetarian protein intake alongside regular meals.</li>
+          <li><strong>Dietary Fibre:</strong> Naturally supports digestive regularity and lighter meals.</li>
+          <li><strong>Minerals &amp; Vitamins:</strong> Contains naturally occurring iron, calcium, potassium, and antioxidant polyphenols (quercetin and chlorogenic acid).</li>
+          <li><strong>Zero Additives:</strong> 100% single-ingredient shade-dried leaf powder—no binders, artificial colours, or flavours.</li>
+        </ul>
+      </section>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-3">Moringa Powder vs. Spirulina: Quick Comparison</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border border-gray-200 bg-white">
+            <thead class="bg-gray-50 text-left">
+              <tr>
+                <th class="p-3">Feature</th>
+                <th class="p-3">Moringa Leaf Powder</th>
+                <th class="p-3">Spirulina (500 mg Tabs/Caps)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-gray-200">
+                <td class="p-3 font-medium">Source</td>
+                <td class="p-3">Shade-dried <em>Moringa oleifera</em> leaves</td>
+                <td class="p-3">Blue-green microalga (<em>Arthrospira platensis</em>)</td>
+              </tr>
+              <tr class="border-t border-gray-200">
+                <td class="p-3 font-medium">Best Used For</td>
+                <td class="p-3">Daily green fibre, smoothies, kitchen recipes</td>
+                <td class="p-3">Concentrated plant protein (62.39% NABL tested) &amp; iron</td>
+              </tr>
+              <tr class="border-t border-gray-200">
+                <td class="p-3 font-medium">Format &amp; Taste</td>
+                <td class="p-3">100 g fine green powder (earthy/herbal taste)</td>
+                <td class="p-3">Odourless veg capsules or easy-to-swallow tablets</td>
+              </tr>
+              <tr class="border-t border-gray-200">
+                <td class="p-3 font-medium">Sujata Live Price</td>
+                <td class="p-3 font-semibold">{livePrice} (100 g pouch)</td>
+                <td class="p-3 font-semibold">From ₹499 (60 caps) / ₹550 (120 tabs)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3 text-xs text-gray-500">
+          See our detailed breakdown: <a href="/learn/spirulina-vs-moringa" class="text-emerald-800 underline">Spirulina vs Moringa: dose and cost</a>.
+        </p>
+      </section>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-3">How to Take Moringa Powder Daily</h2>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div class="rounded-lg border border-gray-200 bg-white p-4">
+            <p class="text-xs font-bold uppercase text-emerald-800">Step 1 · Measure</p>
+            <p class="mt-1 text-sm text-gray-700">Take 1/2 to 1 teaspoon (3 g–5 g) once daily.</p>
+          </div>
+          <div class="rounded-lg border border-gray-200 bg-white p-4">
+            <p class="text-xs font-bold uppercase text-emerald-800">Step 2 · Mix</p>
+            <p class="mt-1 text-sm text-gray-700">Stir into lukewarm water with lemon, buttermilk, dal, or smoothies.</p>
+          </div>
+          <div class="rounded-lg border border-gray-200 bg-white p-4">
+            <p class="text-xs font-bold uppercase text-emerald-800">Step 3 · Timing</p>
+            <p class="mt-1 text-sm text-gray-700">Take in the morning or after breakfast/lunch for steady daily nutrition.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          {faqs.map((f) => (
+            <details class="rounded-lg border border-gray-200 bg-white p-4">
+              <summary class="font-semibold text-gray-900 cursor-pointer">{f.question}</summary>
+              <p class="mt-2 text-sm text-gray-700 leading-relaxed">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="mt-10">
+        <LearnBuyCard handle="sujata-moringa-powder" placement="learn-moringa-hub" />
+      </div>
+
+      {guides.length > 0 && (
+        <section class="mt-10">
+          <h2 class="text-lg font-bold text-gray-900 mb-3">Related Moringa &amp; Superfood Guides</h2>
+          <ul class="space-y-2">
+            {guides.map((g) => (
+              <li><a href={g.path} lang={g.lang} class="block rounded-lg border border-gray-200 bg-white px-4 py-3 text-emerald-900 hover:bg-emerald-50">{g.title}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <p class="mt-8 text-xs text-gray-500">
+        Food supplement, not a medicine. Not intended to diagnose, treat, cure or prevent any disease. FSSAI Central License 11526999001381.
+      </p>
+    </div>
+  </main>
+  <StoreFooter />
+</StoreLayout>
