@@ -1,0 +1,112 @@
+---
+// /learn/sea-buckthorn-juice-benefits-vs-capsules — Targets "sea buckthorn juice benefits" (40,500/mo, KD 5) & "sea buckthorn juice price" (8,100/mo, KD 0).
+import StoreLayout from '../../layouts/StoreLayout.astro';
+import StoreHeader from '../../components/StoreHeader.astro';
+import StoreFooter from '../../components/StoreFooter.astro';
+import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
+import { getCatalogProducts, formatINR } from '../../lib/catalog';
+import { SEA_BUCKTHORN_LABEL } from '../../config/lab-reports.mjs';
+import { EDITORIAL_TEAM, SITE_URL, editorialAuthorSchema } from '../../config/editorial.mjs';
+
+const pageTitle = 'Sea Buckthorn Juice Benefits vs 500 mg Capsules: Price & Nutrition (2026)';
+const pageDescription = 'Comparing sea buckthorn juice benefits & price in India with 500 mg vegetarian extract capsules (0g sugar, Omega 3, 6, 9 + Vit C, E & A, ₹649 for 30 days).';
+const reviewedOn = '2026-12-20';
+
+const catalog = await getCatalogProducts(['sujata-sea-buckthorn-capsules']);
+const sbVar = catalog['sujata-sea-buckthorn-capsules']?.variants?.[0];
+const livePrice = sbVar ? formatINR(sbVar.price) : '₹649';
+
+const faqs = [
+  {
+    question: 'Why do many buyers switch from sea buckthorn juice to 500 mg capsules?',
+    answer: 'Sea buckthorn juice is naturally very sour and often requires dilution, refrigeration after opening, or added sweeteners/preservatives. Standardized 500 mg extract powder capsules have 0 g sugar, no refrigeration needed, and exact daily dosing.'
+  },
+  {
+    question: 'How does sea buckthorn juice price compare to capsules in India?',
+    answer: `A 300–500 ml bottle of sea buckthorn juice typically lasts 15–20 days, whereas a 60-capsule bottle of Sujata Sea Buckthorn 500 mg Extract lasts a full 30 days at ${livePrice} (with 10% extra off on UPI).`
+  },
+  {
+    question: 'Do capsules still provide Omega 3, 6, 9 and Vitamin C?',
+    answer: 'Yes. According to the Sujata bottle label, each 0.5 g capsule provides 500 mg Hippophae rhamnoides extract with Omega 3, 6 & 9 fatty acids plus Vitamins C, E, and A.'
+  }
+];
+
+const url = `${SITE_URL}/learn/sea-buckthorn-juice-benefits-vs-capsules`;
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: pageTitle,
+    description: pageDescription,
+    inLanguage: 'en-IN',
+    dateModified: reviewedOn,
+    author: editorialAuthorSchema(),
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    mainEntityOfPage: url,
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Learn', item: `${SITE_URL}/learn` },
+      { '@type': 'ListItem', position: 3, name: 'Sea Buckthorn Juice Benefits vs Capsules', item: url },
+    ],
+  },
+];
+---
+<StoreLayout title={pageTitle} description={pageDescription} image="/products/sujata-sea-buckthorn-capsules-bottle.jpg" extraSchema={schema}>
+  <StoreHeader />
+  <main class="bg-[#FAF9F6] text-[#1F2937] py-12 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <nav class="text-xs text-gray-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:underline">Home</a> › <a href="/learn" class="hover:underline">Learn</a> › <span>Sea Buckthorn Juice Benefits vs Capsules</span>
+      </nav>
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 font-serif leading-tight">
+        Sea Buckthorn Juice Benefits vs 500 mg Capsules: Which Is Better in India?
+      </h1>
+
+      <div class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Quick Answer</p>
+        <p class="text-sm sm:text-base text-gray-800 leading-relaxed">
+          Both <strong>sea buckthorn juice</strong> and <strong>500 mg extract capsules</strong> deliver Omega fatty acids and antioxidant vitamins C &amp; E. Capsules remove the sour taste, added sugar, and refrigeration hassle—giving a 30-day supply for <strong>{livePrice}</strong>.
+        </p>
+      </div>
+
+      <p class="mt-5 text-sm text-gray-500">
+        Reviewed by {EDITORIAL_TEAM.name}, {EDITORIAL_TEAM.role} · {reviewedOn}
+      </p>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          {faqs.map((f) => (
+            <details class="rounded-lg border border-gray-200 bg-white p-4">
+              <summary class="font-semibold text-gray-900 cursor-pointer">{f.question}</summary>
+              <p class="mt-2 text-sm text-gray-700 leading-relaxed">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="mt-10">
+        <LearnBuyCard handle="sujata-sea-buckthorn-capsules" placement="learn-sb-juice-vs-caps" />
+      </div>
+
+      <div class="mt-10">
+        <LearnRelatedGuides currentPath="/learn/sea-buckthorn-juice-benefits-vs-capsules" />
+      </div>
+
+      <p class="mt-8 text-xs text-gray-500">
+        Food supplement, not a medicine. Not intended to diagnose, treat, cure or prevent any disease. FSSAI Central License {SEA_BUCKTHORN_LABEL.brandFssai}.
+      </p>
+    </div>
+  </main>
+  <StoreFooter />
+</StoreLayout>

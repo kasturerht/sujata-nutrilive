@@ -6,6 +6,7 @@ export const INGREDIENT_HUBS = [
   { id: 'sea-buckthorn', path: '/learn/sea-buckthorn', name: 'Sea buckthorn', hiName: 'सी बकथॉर्न', mrName: 'सी बकथॉर्न' },
   { id: 'moringa', path: '/learn/moringa', name: 'Moringa', hiName: 'मोरिंगा (सहजन)', mrName: 'मोरिंगा (शेवगा)' },
   { id: 'vitamin-b12', path: '/learn/vitamin-b12', name: 'Vitamin B12', hiName: 'विटामिन B12', mrName: 'व्हिटॅमिन B12' },
+  { id: 'shilajit', path: '/learn/shilajit', name: 'Shilajit', hiName: 'शिलाजीत', mrName: 'शिलाजीत' },
 ];
 
 export const LEARN_GUIDES = [
@@ -17,12 +18,15 @@ export const LEARN_GUIDES = [
   { path: '/learn/spirulina-benefits-for-women', title: 'Spirulina for women: iron and protein', ingredient: 'spirulina', lang: 'en' },
   { path: '/learn/spirulina-protein-per-capsule', title: 'Protein per spirulina capsule and tablet', ingredient: 'spirulina', lang: 'en' },
   { path: '/learn/spirulina-benefits-and-protein-per-100g', title: 'Spirulina benefits and protein per 100g (NABL lab report)', ingredient: 'spirulina', lang: 'en' },
+  { path: '/learn/spirulina-powder-uses-and-benefits', title: 'Spirulina powder uses, benefits and daily routine', ingredient: 'spirulina', lang: 'en' },
+  { path: '/learn/spirulina-for-hair-and-skin', title: 'Spirulina for hair and skin nutrition', ingredient: 'spirulina', lang: 'en' },
   { path: '/learn/spirulina-side-effects', title: 'Spirulina side effects and safe daily amount', ingredient: 'spirulina', lang: 'en' },
   { path: '/learn/spirulina-vs-moringa', title: 'Spirulina vs moringa: dose and cost', ingredient: 'spirulina', lang: 'en' },
   { path: '/learn/spirulina-vitamin-b12', title: 'Does spirulina contain vitamin B12?', ingredient: 'spirulina', lang: 'en' },
   { path: '/learn/spirulina-in-hindi', title: 'स्पिरुलिना क्या है? (हिंदी)', ingredient: 'spirulina', lang: 'hi' },
   { path: '/learn/spirulina-in-marathi', title: 'स्पिरुलिना म्हणजे काय? (मराठी)', ingredient: 'spirulina', lang: 'mr' },
   { path: '/learn/spirulina-side-effects-in-marathi', title: 'स्पिरुलिनाचे दुष्परिणाम (मराठी)', ingredient: 'spirulina', lang: 'mr' },
+  { path: '/learn/spirulina-side-effects-in-hindi', title: 'स्पिरुलिना के नुकसान और सावधानियां (हिंदी)', ingredient: 'spirulina', lang: 'hi' },
   { path: '/learn/sea-buckthorn-capsules-buyers-guide', title: 'Sea buckthorn capsules: uses, dosage and price', ingredient: 'sea-buckthorn', lang: 'en' },
   { path: '/learn/which-company-sea-buckthorn-is-best', title: 'Which company sea buckthorn is best in India?', ingredient: 'sea-buckthorn', lang: 'en' },
   { path: '/learn/sea-buckthorn-juice-vs-capsules-vs-oil', title: 'Sea buckthorn juice vs capsules vs oil', ingredient: 'sea-buckthorn', lang: 'en' },
@@ -32,12 +36,19 @@ export const LEARN_GUIDES = [
   { path: '/learn/sea-buckthorn-benefits-for-skin', title: 'Sea buckthorn for skin and daily nutrition', ingredient: 'sea-buckthorn', lang: 'en' },
   { path: '/learn/sea-buckthorn-benefits-uses', title: 'Sea buckthorn benefits and daily uses', ingredient: 'sea-buckthorn', lang: 'en' },
   { path: '/learn/sea-buckthorn-side-effects', title: 'Sea buckthorn side effects and safe daily dosage', ingredient: 'sea-buckthorn', lang: 'en' },
+  { path: '/learn/sea-buckthorn-juice-benefits-vs-capsules', title: 'Sea buckthorn juice benefits vs 500 mg capsules', ingredient: 'sea-buckthorn', lang: 'en' },
   { path: '/learn/moringa', title: 'Moringa powder benefits, uses and price in India', ingredient: 'moringa', lang: 'en' },
   { path: '/learn/moringa-powder-in-hindi', title: 'मोरिंगा पाउडर के फायदे और उपयोग (हिंदी)', ingredient: 'moringa', lang: 'hi' },
   { path: '/learn/moringa-powder-in-marathi', title: 'मोरिंगा पावडरचे फायदे आणि उपयोग (मराठी)', ingredient: 'moringa', lang: 'mr' },
+  { path: '/learn/moringa-powder-side-effects-and-dosage', title: 'Moringa powder dosage and side effects', ingredient: 'moringa', lang: 'en' },
   { path: '/learn/vitamin-b12', title: 'Plant-based Vitamin B12 capsules in India: guide and price', ingredient: 'vitamin-b12', lang: 'en' },
   { path: '/learn/vitamin-b12-in-hindi', title: 'शाकाहारी विटामिन B12 कैप्सूल (हिंदी)', ingredient: 'vitamin-b12', lang: 'hi' },
   { path: '/learn/vitamin-b12-in-marathi', title: 'शाकाहारी व्हिटॅमिन B12 कॅप्सूल (मराठी)', ingredient: 'vitamin-b12', lang: 'mr' },
+  { path: '/learn/vitamin-b12-capsules-benefits-and-dosage', title: 'Vitamin B12 capsules benefits, dosage and price', ingredient: 'vitamin-b12', lang: 'en' },
+  { path: '/learn/shilajit', title: 'Pure Himalayan Shilajit capsules in India: guide and price', ingredient: 'shilajit', lang: 'en' },
+  { path: '/learn/shilajit-in-hindi', title: 'शुद्ध हिमालयन शिलाजीत कैप्सूल (हिंदी)', ingredient: 'shilajit', lang: 'hi' },
+  { path: '/learn/shilajit-in-marathi', title: 'शुद्ध हिमालयन शिलाजीत कॅप्सूल (मराठी)', ingredient: 'shilajit', lang: 'mr' },
+  { path: '/learn/shilajit-capsules-benefits-and-price', title: 'Shilajit capsules benefits, purity checklist and price', ingredient: 'shilajit', lang: 'en' },
   { path: '/learn/how-to-choose-supplement-brand-india-2026', title: 'How to choose a supplement brand in India', ingredient: 'general', lang: 'en' },
 ];
 

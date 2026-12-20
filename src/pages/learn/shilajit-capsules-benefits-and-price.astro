@@ -1,0 +1,107 @@
+---
+// /learn/shilajit-capsules-benefits-and-price — Commercial-intent buyer guide for Shilajit capsules in India.
+import StoreLayout from '../../layouts/StoreLayout.astro';
+import StoreHeader from '../../components/StoreHeader.astro';
+import StoreFooter from '../../components/StoreFooter.astro';
+import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
+import { getCatalogProducts, formatINR } from '../../lib/catalog';
+import { EDITORIAL_TEAM, SITE_URL, editorialAuthorSchema } from '../../config/editorial.mjs';
+
+const pageTitle = 'Shilajit Capsules Benefits, Purity Checklist & Price in India (2026)';
+const pageDescription = 'Compare Shilajit capsules vs resin in India: how to verify FSSAI license, standardized extract dosage, and live Sujata Pure Himalayan Shilajit price.';
+const reviewedOn = '2026-12-20';
+
+const catalog = await getCatalogProducts(['sujata-pure-himalayan-shilajit']);
+const firstVar = catalog['sujata-pure-himalayan-shilajit']?.variants?.[0];
+const livePrice = firstVar ? formatINR(firstVar.price) : '₹799';
+
+const faqs = [
+  {
+    question: 'What should I check before buying Shilajit capsules in India?',
+    answer: 'Always verify a valid FSSAI license number, clear manufacturer and marketer details, vegetarian capsule shell disclosure, and realistic pricing without exaggerated medical claims.'
+  },
+  {
+    question: 'How much do Pure Himalayan Shilajit capsules cost in India?',
+    answer: `Sujata Pure Himalayan Shilajit Capsules cost ${livePrice} directly on sujatanutrilive.com, with an extra 10% instant discount on UPI and Free Cash on Delivery across India.`
+  }
+];
+
+const url = `${SITE_URL}/learn/shilajit-capsules-benefits-and-price`;
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: pageTitle,
+    description: pageDescription,
+    inLanguage: 'en-IN',
+    dateModified: reviewedOn,
+    author: editorialAuthorSchema(),
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    mainEntityOfPage: url,
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Learn', item: `${SITE_URL}/learn` },
+      { '@type': 'ListItem', position: 3, name: 'Shilajit Capsules Benefits & Price', item: url },
+    ],
+  },
+];
+---
+<StoreLayout title={pageTitle} description={pageDescription} extraSchema={schema}>
+  <StoreHeader />
+  <main class="bg-[#FAF9F6] text-[#1F2937] py-12 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <nav class="text-xs text-gray-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:underline">Home</a> › <a href="/learn" class="hover:underline">Learn</a> › <span>Shilajit Capsules Benefits &amp; Price</span>
+      </nav>
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 font-serif leading-tight">
+        Shilajit Capsules Benefits, Purity Checklist &amp; Price in India
+      </h1>
+
+      <div class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Quick Answer</p>
+        <p class="text-sm sm:text-base text-gray-800 leading-relaxed">
+          Standardized <strong>Shilajit capsules</strong> offer measured fulvic acid and mineral nutrition without the bitter taste or mess of raw resin. Sujata Pure Himalayan Shilajit Capsules cost <strong>{livePrice}</strong> with a 90-day satisfaction return policy on direct orders.
+        </p>
+      </div>
+
+      <p class="mt-5 text-sm text-gray-500">
+        Reviewed by {EDITORIAL_TEAM.name}, {EDITORIAL_TEAM.role} · {reviewedOn}
+      </p>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          {faqs.map((f) => (
+            <details class="rounded-lg border border-gray-200 bg-white p-4">
+              <summary class="font-semibold text-gray-900 cursor-pointer">{f.question}</summary>
+              <p class="mt-2 text-sm text-gray-700 leading-relaxed">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="mt-10">
+        <LearnBuyCard handle="sujata-pure-himalayan-shilajit" placement="learn-shilajit-price" />
+      </div>
+
+      <div class="mt-10">
+        <LearnRelatedGuides currentPath="/learn/shilajit-capsules-benefits-and-price" />
+      </div>
+
+      <p class="mt-8 text-xs text-gray-500">
+        Food supplement, not a medicine. Not intended to diagnose, treat, cure or prevent any disease. FSSAI Central License {EDITORIAL_TEAM.fssaiRegistration}.
+      </p>
+    </div>
+  </main>
+  <StoreFooter />
+</StoreLayout>

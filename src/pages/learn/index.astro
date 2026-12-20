@@ -41,6 +41,14 @@ const schema = [
       </p>
       <p class="mt-2 text-xs text-gray-500">Prepared by the {EDITORIAL_TEAM.name} · FSSAI Central License {EDITORIAL_TEAM.fssaiRegistration}</p>
 
+      <div class="mt-6 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <p class="font-semibold text-gray-900">Daily Supplement Cost &amp; Dosage Calculator</p>
+          <p class="text-xs text-gray-600">Compare ₹/day cost and 10% UPI savings across Spirulina, Sea Buckthorn, Moringa, B12 &amp; Shilajit.</p>
+        </div>
+        <a href="/supplement-calculator" class="shrink-0 rounded-lg bg-emerald-800 text-white px-4 py-2 text-sm font-medium hover:bg-emerald-900">Open Calculator →</a>
+      </div>
+
       {INGREDIENT_HUBS.map((hub) => (
         <section class="mt-12">
           <h2 class="text-2xl font-bold text-gray-900"><a href={hub.path} class="hover:underline">{hub.name}</a></h2>

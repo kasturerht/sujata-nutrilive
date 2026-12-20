@@ -1,0 +1,107 @@
+---
+// /learn/spirulina-side-effects-in-hindi — Hindi guide completing en/hi/mr hreflang cluster for spirulina-side-effects.
+import StoreLayout from '../../layouts/StoreLayout.astro';
+import StoreHeader from '../../components/StoreHeader.astro';
+import StoreFooter from '../../components/StoreFooter.astro';
+import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
+import { BRAND_CONFIG } from '../../config/brand';
+import { SITE_URL } from '../../config/editorial.mjs';
+
+const pageTitle = 'Spirulina Side Effects in Hindi: स्पिरुलिना के नुकसान, सावधानियां और सही खुराक';
+const pageDescription = 'Spirulina Side Effects in Hindi: क्या स्पिरुलिना लेने के कोई नुकसान हैं? सही दैनिक खुराक (1–2g), किसे डॉक्टर से पूछना चाहिए और सुरक्षित उपयोग की पूरी जानकारी।';
+const pageUrl = `${SITE_URL}/learn/spirulina-side-effects-in-hindi`;
+
+const faqs = [
+  {
+    question: 'क्या स्पिरुलिना के कोई साइड इफेक्ट्स होते हैं?',
+    answer: 'स्वस्थ वयस्कों के लिए सही मात्रा (लेबल के अनुसार 1–2 ग्राम प्रतिदिन) में स्पिरुलिना आमतौर पर सुरक्षित मानी जाती है। शुरुआत में कुछ लोगों को हल्की गैस या पेट में भारीपन महसूस हो सकता है, जो भोजन के बाद और पर्याप्त पानी के साथ लेने से कम हो जाता है।'
+  },
+  {
+    question: 'स्पिरुलिना किसे नहीं लेना चाहिए या डॉक्टर की सलाह कब लें?',
+    answer: 'गर्भवती महिलाओं, स्तनपान कराने वाली माताओं, ऑटो-इम्यून स्थिति वाले लोगों, फिनाइलकीटोन्यूरिया (PKU) या नियमित दवा लेने वाले व्यक्तियों को उपयोग से पहले डॉक्टर की सलाह लेनी चाहिए।'
+  },
+  {
+    question: 'स्पिरुलिना की सुरक्षित दैनिक खुराक कितनी है?',
+    answer: 'सुजाता स्पिरुलिना 500 mg टैबलेट या कैप्सूल के लेबल के अनुसार दिन में 1 से 2 बार भोजन के बाद पानी के साथ 1–2 टैबलेट/कैप्सूल ली जाती हैं।'
+  }
+];
+
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${pageUrl}#article`,
+    headline: pageTitle,
+    description: pageDescription,
+    inLanguage: 'hi-IN',
+    mainEntityOfPage: pageUrl,
+    datePublished: '2026-12-20T09:00:00+05:30',
+    dateModified: '2026-12-20T09:00:00+05:30',
+    author: { '@type': 'Organization', name: 'Sujata Nutrilive Nutrition Research Team', url: SITE_URL },
+    publisher: { '@type': 'Organization', name: BRAND_CONFIG.brandName, logo: { '@type': 'ImageObject', url: `${SITE_URL}/sujata-logo-transparent.png` } }
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } }))
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Learn', item: `${SITE_URL}/learn` },
+      { '@type': 'ListItem', position: 3, name: 'Spirulina Side Effects in Hindi', item: pageUrl }
+    ]
+  }
+];
+---
+<StoreLayout title={pageTitle} description={pageDescription} image="/products/sujata-spirulina-tablets-bottle.jpg" lang="hi" extraSchema={schema}>
+  <StoreHeader />
+  <main class="bg-[#FAF9F6] text-[#1F2937] py-12 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <nav class="text-xs text-gray-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:underline">Home</a> › <a href="/learn" class="hover:underline">Learn</a> › <span>Spirulina Side Effects in Hindi</span>
+      </nav>
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 font-serif leading-tight">
+        Spirulina Side Effects in Hindi: स्पिरुलिना के नुकसान, सावधानियां और सही खुराक
+      </h1>
+
+      <div class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">संक्षिप्त उत्तर (Quick Answer)</p>
+        <p class="text-sm sm:text-base text-gray-800 leading-relaxed">
+          NABL-प्रमाणित शुद्ध <strong>स्पिरुलिना</strong> (62.39% प्रोटीन) लेबल पर बताई गई मात्रा (1–2 ग्राम प्रतिदिन) में लेने पर सामान्यतः सुरक्षित है। भोजन के बाद पानी के साथ लेने से पेट की हल्की संवेदनशीलता से बचा जा सकता है।
+        </p>
+      </div>
+
+      <p class="mt-3 text-sm text-gray-600">
+        Read in <a href="/learn/spirulina-side-effects" lang="en-IN" class="text-emerald-800 underline">English</a> · <a href="/learn/spirulina-side-effects-in-marathi" lang="mr-IN" class="text-emerald-800 underline">मराठी</a>
+      </p>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">अक्सर पूछे जाने वाले प्रश्न (FAQs)</h2>
+        <div class="space-y-3">
+          {faqs.map((f) => (
+            <details class="rounded-lg border border-gray-200 bg-white p-4">
+              <summary class="font-semibold text-gray-900 cursor-pointer">{f.question}</summary>
+              <p class="mt-2 text-sm text-gray-700 leading-relaxed">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="mt-10">
+        <LearnBuyCard handle="sujata-spirulina-tablets" placement="learn-spirulina-se-hi" />
+      </div>
+
+      <div class="mt-10">
+        <LearnRelatedGuides currentPath="/learn/spirulina-side-effects-in-hindi" />
+      </div>
+
+      <p class="mt-8 text-xs text-gray-500">
+        यह एक फूड सप्लिमेंट है, कोई दवा नहीं है। FSSAI Central License 11526999001381.
+      </p>
+    </div>
+  </main>
+  <StoreFooter />
+</StoreLayout>

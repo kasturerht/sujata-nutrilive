@@ -1,0 +1,124 @@
+---
+// /learn/spirulina-powder-uses-and-benefits — High-volume guide targeting "spirulina powder" (40,500/mo, KD 6).
+import StoreLayout from '../../layouts/StoreLayout.astro';
+import StoreHeader from '../../components/StoreHeader.astro';
+import StoreFooter from '../../components/StoreFooter.astro';
+import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
+import { getCatalogProducts, formatINR } from '../../lib/catalog';
+import { NABL_REPORTS } from '../../config/lab-reports.mjs';
+import { EDITORIAL_TEAM, SITE_URL, editorialAuthorSchema } from '../../config/editorial.mjs';
+
+const report = NABL_REPORTS['LAL-NN-131125023'];
+const pageTitle = 'Spirulina Powder Uses, Benefits & How to Take Daily in India (2026)';
+const pageDescription = 'Complete guide to spirulina algae powder uses, NABL-verified 62.39% protein & 290.89 mg/kg iron, how to mix in smoothies/water, and tablet vs capsule comparison.';
+const reviewedOn = '2026-12-20';
+
+const catalog = await getCatalogProducts(['sujata-spirulina-tablets', 'sujata-spirulina-capsules']);
+const tabVar = catalog['sujata-spirulina-tablets']?.variants?.[0];
+const capVar = catalog['sujata-spirulina-capsules']?.variants?.[0];
+const tabPrice = tabVar ? formatINR(tabVar.price) : '₹550';
+const capPrice = capVar ? formatINR(capVar.price) : '₹499';
+
+const faqs = [
+  {
+    question: 'How do you use spirulina powder every day?',
+    answer: 'Most people stir 1 to 2 grams (about half a teaspoon) of spirulina algae powder into water, lemon juice, buttermilk, or a fruit smoothie once daily. If you dislike the earthy algae taste, compressed 500 mg tablets or vegetarian capsules provide the exact same powder without any taste.'
+  },
+  {
+    question: 'What is the protein and iron content of Sujata Spirulina powder?',
+    answer: 'Per NABL-accredited lab report LAL-NN-131125023 (Lilaba Analytical Laboratories LLP), Sujata spirulina powder contains 62.39% protein, 290.89 mg/kg iron, 1,407.91 mg/kg calcium, and 13,972.57 mg/kg potassium.'
+  },
+  {
+    question: 'Should I buy loose spirulina powder, tablets, or capsules?',
+    answer: `Loose powder is great for smoothies, whereas 500 mg tablets (${tabPrice} for 120 tablets) and vegetarian capsules (${capPrice} for 60 capsules) offer exact measured dosing, zero taste, and longer freshness in humid Indian weather.`
+  }
+];
+
+const url = `${SITE_URL}/learn/spirulina-powder-uses-and-benefits`;
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: pageTitle,
+    description: pageDescription,
+    inLanguage: 'en-IN',
+    dateModified: reviewedOn,
+    author: editorialAuthorSchema(),
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    mainEntityOfPage: url,
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Learn', item: `${SITE_URL}/learn` },
+      { '@type': 'ListItem', position: 3, name: 'Spirulina Powder Uses & Benefits', item: url },
+    ],
+  },
+];
+---
+<StoreLayout title={pageTitle} description={pageDescription} image="/products/sujata-spirulina-tablets-bottle.jpg" extraSchema={schema}>
+  <StoreHeader />
+  <main class="bg-[#FAF9F6] text-[#1F2937] py-12 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <nav class="text-xs text-gray-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:underline">Home</a> › <a href="/learn" class="hover:underline">Learn</a> › <span>Spirulina Powder Uses &amp; Benefits</span>
+      </nav>
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 font-serif leading-tight">
+        Spirulina Powder Uses, Benefits &amp; Daily Routine in India
+      </h1>
+
+      <div class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Quick Answer</p>
+        <p class="text-sm sm:text-base text-gray-800 leading-relaxed">
+          <strong>Spirulina algae powder</strong> is a concentrated blue-green microalga containing <strong>62.39% protein</strong> and <strong>290.89 mg/kg iron</strong> (NABL report LAL-NN-131125023). You can mix 1–2 g in smoothies or choose taste-free 500 mg compressed tablets ({tabPrice}) or veg capsules ({capPrice}).
+        </p>
+      </div>
+
+      <p class="mt-5 text-sm text-gray-500">
+        Reviewed by {EDITORIAL_TEAM.name}, {EDITORIAL_TEAM.role} · {reviewedOn} · <a href={report.pdf} class="text-emerald-800 underline">NABL Report PDF</a>
+      </p>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-3">Best Ways to Use Spirulina Powder</h2>
+        <ul class="space-y-2 text-sm sm:text-base text-gray-700 list-disc pl-5">
+          <li><strong>Morning Smoothie or Nimbu Pani:</strong> Blend 1 g powder with banana, lemon, or coconut water to balance the natural earthy flavour.</li>
+          <li><strong>Measured 500 mg Tablets ({tabPrice}):</strong> Pure compressed spirulina powder with zero excipients—easy to swallow with water after meals.</li>
+          <li><strong>Vegetarian Capsules ({capPrice}):</strong> 100% plant-based HPMC shell for zero smell and zero taste.</li>
+        </ul>
+      </section>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          {faqs.map((f) => (
+            <details class="rounded-lg border border-gray-200 bg-white p-4">
+              <summary class="font-semibold text-gray-900 cursor-pointer">{f.question}</summary>
+              <p class="mt-2 text-sm text-gray-700 leading-relaxed">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="mt-10">
+        <LearnBuyCard handle="sujata-spirulina-tablets" placement="learn-spirulina-powder" />
+      </div>
+
+      <div class="mt-10">
+        <LearnRelatedGuides currentPath="/learn/spirulina-powder-uses-and-benefits" />
+      </div>
+
+      <p class="mt-8 text-xs text-gray-500">
+        Food supplement, not a medicine. Not intended to diagnose, treat, cure or prevent any disease. FSSAI Central License {EDITORIAL_TEAM.fssaiRegistration}.
+      </p>
+    </div>
+  </main>
+  <StoreFooter />
+</StoreLayout>

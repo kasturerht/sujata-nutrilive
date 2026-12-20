@@ -1,0 +1,115 @@
+---
+// /learn/moringa-powder-side-effects-and-dosage — High-volume guide targeting "moringa powder" (201,000/mo, KD 3).
+import StoreLayout from '../../layouts/StoreLayout.astro';
+import StoreHeader from '../../components/StoreHeader.astro';
+import StoreFooter from '../../components/StoreFooter.astro';
+import LearnBuyCard from '../../components/LearnBuyCard.astro';
+import LearnRelatedGuides from '../../components/LearnRelatedGuides.astro';
+import { getCatalogProducts, formatINR } from '../../lib/catalog';
+import { EDITORIAL_TEAM, SITE_URL, editorialAuthorSchema } from '../../config/editorial.mjs';
+
+const pageTitle = 'Moringa Powder Dosage, Side Effects & How to Take Daily (2026)';
+const pageDescription = 'How much moringa leaf powder to take daily (3–5g), possible mild digestive side effects if taken too fast, and pure 100g pouch price ₹249.';
+const reviewedOn = '2026-12-20';
+
+const catalog = await getCatalogProducts(['sujata-moringa-powder']);
+const firstVar = catalog['sujata-moringa-powder']?.variants?.[0];
+const livePrice = firstVar ? formatINR(firstVar.price) : '₹249';
+
+const faqs = [
+  {
+    question: 'What is the ideal daily dosage of moringa leaf powder?',
+    answer: 'Most adults start with half a teaspoon (about 2–3 g) once daily with buttermilk, warm water, or dal/soup after breakfast or lunch, gradually increasing to 1 full teaspoon (3–5 g) per day.'
+  },
+  {
+    question: 'Does moringa powder have any side effects?',
+    answer: 'Moringa leaves are a traditional Indian food (drumstick/sahjan/shevga leaves). Taking a very large amount on day one may cause mild loose stools or stomach cramping due to natural dietary fibre. Starting with half a teaspoon after meals avoids this.'
+  },
+  {
+    question: 'Who should consult a doctor before taking moringa powder?',
+    answer: 'Pregnant women (especially avoiding moringa root/bark, though leaf powder is culinary—still confirm with your doctor), nursing mothers, and people on blood-pressure or blood-sugar medicines should consult their physician.'
+  },
+  {
+    question: 'What is the price of Sujata Moringa Leaf Powder (100g)?',
+    answer: `Sujata Natural Moringa Leaf Powder (100g pouch) costs ${livePrice} (MRP ₹299), with 10% extra discount on UPI and Free COD across India.`
+  }
+];
+
+const url = `${SITE_URL}/learn/moringa-powder-side-effects-and-dosage`;
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: pageTitle,
+    description: pageDescription,
+    inLanguage: 'en-IN',
+    dateModified: reviewedOn,
+    author: editorialAuthorSchema(),
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    mainEntityOfPage: url,
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Learn', item: `${SITE_URL}/learn` },
+      { '@type': 'ListItem', position: 3, name: 'Moringa Powder Dosage & Side Effects', item: url },
+    ],
+  },
+];
+---
+<StoreLayout title={pageTitle} description={pageDescription} image="/products/sujata-moringa-powder-pouch.jpg" extraSchema={schema}>
+  <StoreHeader />
+  <main class="bg-[#FAF9F6] text-[#1F2937] py-12 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <nav class="text-xs text-gray-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:underline">Home</a> › <a href="/learn" class="hover:underline">Learn</a> › <span>Moringa Powder Dosage &amp; Side Effects</span>
+      </nav>
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 font-serif leading-tight">
+        Moringa Powder Dosage, Side Effects &amp; Safe Daily Routine
+      </h1>
+
+      <div class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Quick Answer</p>
+        <p class="text-sm sm:text-base text-gray-800 leading-relaxed">
+          Start with <strong>½ teaspoon (2–3 g)</strong> of pure <strong>moringa leaf powder</strong> after meals and work up to <strong>1 teaspoon (3–5 g) daily</strong>. A 100 g pouch of Sujata Moringa Leaf Powder lasts ~33 days and costs <strong>{livePrice}</strong>.
+        </p>
+      </div>
+
+      <p class="mt-5 text-sm text-gray-500">
+        Reviewed by {EDITORIAL_TEAM.name}, {EDITORIAL_TEAM.role} · {reviewedOn}
+      </p>
+
+      <section class="mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          {faqs.map((f) => (
+            <details class="rounded-lg border border-gray-200 bg-white p-4">
+              <summary class="font-semibold text-gray-900 cursor-pointer">{f.question}</summary>
+              <p class="mt-2 text-sm text-gray-700 leading-relaxed">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="mt-10">
+        <LearnBuyCard handle="sujata-moringa-powder" placement="learn-moringa-dosage" />
+      </div>
+
+      <div class="mt-10">
+        <LearnRelatedGuides currentPath="/learn/moringa-powder-side-effects-and-dosage" />
+      </div>
+
+      <p class="mt-8 text-xs text-gray-500">
+        Food supplement, not a medicine. Not intended to diagnose, treat, cure or prevent any disease. FSSAI Central License {EDITORIAL_TEAM.fssaiRegistration}.
+      </p>
+    </div>
+  </main>
+  <StoreFooter />
+</StoreLayout>
