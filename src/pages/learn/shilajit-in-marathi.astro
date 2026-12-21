@@ -9,8 +9,8 @@ import { getCatalogProducts, formatINR } from '../../lib/catalog';
 import { BRAND_CONFIG } from '../../config/brand';
 import { SITE_URL } from '../../config/editorial.mjs';
 
-const pageTitle = 'Shilajit in Marathi: शुद्ध हिमालयन शिलाजीत कॅप्सूल, फायदे व किंमत';
-const pageDescription = 'Shilajit in Marathi: हिमालयन शिलाजीत म्हणजे काय, फुल्विक अॅसिड व खनिजे, घेण्याची पद्धत आणि किंमत. Free COD आणि UPI वर १०% सूट.';
+const pageTitle = 'Shilajit in Marathi: सुजाता शिलाजीत कॅप्सूल, फायदे व किंमत';
+const pageDescription = 'Shilajit in Marathi: शिलाजीत म्हणजे काय, फुल्विक अॅसिड व खनिजे, घेण्याची पद्धत आणि किंमत. Free COD आणि UPI वर १०% सूट.';
 const pageUrl = `${SITE_URL}/learn/shilajit-in-marathi`;
 
 const catalog = await getCatalogProducts(['sujata-pure-himalayan-shilajit']);
@@ -20,15 +20,15 @@ const livePrice = firstVar ? formatINR(firstVar.price) : '₹799';
 const faqs = [
   {
     question: 'शिलाजीत म्हणजे काय? (What is Shilajit in Marathi?)',
-    answer: 'शिलाजीत हा हिमालयातील पर्वतरांगांमधून मिळणारा पारंपरिक खनिज-समृद्ध नैसर्गिक घटक आहे, ज्यामध्ये फुल्विक अॅसिड आणि विविध सूक्ष्म खनिजे असतात. दैनंदिन उत्साह आणि सक्रिय जीवनशैलीसाठी याचा वापर केला जातो.'
+    answer: 'शिलाजीत हा खडकांमधून मिळणारा पारंपरिक खनिज-समृद्ध नैसर्गिक घटक आहे, ज्यामध्ये फुल्विक अॅसिड आणि विविध सूक्ष्म खनिजे असतात. दैनंदिन उत्साह आणि सक्रिय जीवनशैलीसाठी याचा वापर केला जातो.'
   },
   {
     question: 'शिलाजीत कॅप्सूल कशी आणि केव्हा घ्यावी?',
     answer: 'बाटलीवरील लेबलनुसार जेवणानंतर कोमट पाण्यासोबत किंवा दुधासोबत कॅप्सूल घेतली जाते. नियमित औषधे सुरू असल्यास डॉक्टरांचा सल्ला घ्यावा.'
   },
   {
-    question: 'सुजाता शुद्ध हिमालयन शिलाजीत कॅप्सूलची किंमत किती आहे?',
-    answer: `सुजाता प्युअर हिमालयन शिलाजीत कॅप्सूलची किंमत ${livePrice} आहे. UPI पेमेंटवर १०% अतिरिक्त सूट आणि संपूर्ण भारतात Free Cash on Delivery उपलब्ध आहे.`
+    question: 'सुजाता शिलाजीत कॅप्सूलची किंमत किती आहे?',
+    answer: `सुजाता शिलाजीत कॅप्सूलची किंमत ${livePrice} आहे. UPI पेमेंटवर १०% अतिरिक्त सूट आणि संपूर्ण भारतात Free Cash on Delivery उपलब्ध आहे.`
   }
 ];
 
@@ -69,13 +69,13 @@ const schema = [
       </nav>
 
       <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 font-serif leading-tight">
-        Shilajit in Marathi: शुद्ध हिमालयन शिलाजीत कॅप्सूल, फायदे व किंमत
+        Shilajit in Marathi: सुजाता शिलाजीत कॅप्सूल, फायदे व किंमत
       </h1>
 
       <div class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
         <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">थोडक्यात उत्तर (Quick Answer)</p>
         <p class="text-sm sm:text-base text-gray-800 leading-relaxed">
-          <strong>शुद्ध हिमालयन शिलाजीत</strong> हे फुल्विक अॅसिड आणि नैसर्गिक खनिजांनी समृद्ध पारंपरिक सप्लिमेंट आहे. सुजाता प्युअर हिमालयन शिलाजीत कॅप्सूल फक्त <strong>{livePrice}</strong> मध्ये Free COD सह उपलब्ध आहेत.
+          <strong>शिलाजीत</strong> हे फुल्विक अॅसिड आणि नैसर्गिक खनिजांनी समृद्ध पारंपरिक सप्लिमेंट आहे. सुजाता शिलाजीत कॅप्सूल फक्त <strong>{livePrice}</strong> मध्ये Free COD सह उपलब्ध आहेत.
         </p>
       </div>
 

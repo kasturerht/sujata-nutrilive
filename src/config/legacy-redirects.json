@@ -185,6 +185,21 @@
       "source": "/learn/sea-buckthorn-benefits-for-skin-in-hindi",
       "destination": "/learn/sea-buckthorn-in-hindi",
       "reason": "02-12-2026 compliance: skin-disease claims (melasma, pigmentation); merged into the Hindi guide (no measurable GSC impressions)"
+    },
+    {
+      "source": "/learn/sea-buckthorn-juice-benefits-vs-capsules",
+      "destination": "/learn/sea-buckthorn-juice-vs-capsules-vs-oil",
+      "reason": "21-12-2026 deduplication: merged into existing canonical format-comparison guide to avoid keyword cannibalization"
+    },
+    {
+      "source": "/learn/spirulina-and-sea-buckthorn-combo-guide",
+      "destination": "/learn/spirulina-and-sea-buckthorn-together",
+      "reason": "21-12-2026 deduplication: merged into existing canonical combo guide to avoid keyword cannibalization"
+    },
+    {
+      "source": "/learn/spirulina-benefits-and-protein-per-100g",
+      "destination": "/learn/spirulina-protein-per-capsule",
+      "reason": "21-12-2026 deduplication: merged into existing canonical NABL protein guide to avoid keyword cannibalization"
     }
   ]
 }

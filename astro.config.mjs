@@ -102,7 +102,6 @@ export default defineConfig({
         `${siteUrl}/learn/sea-buckthorn-benefits-for-skin`,
         `${siteUrl}/learn/sea-buckthorn-benefits-uses`,
         `${siteUrl}/learn/sea-buckthorn-side-effects`,
-        `${siteUrl}/learn/spirulina-benefits-and-protein-per-100g`,
         `${siteUrl}/learn/vitamin-b12-in-marathi`,
         `${siteUrl}/supplement-calculator`,
         `${siteUrl}/learn/shilajit`,
@@ -114,10 +113,8 @@ export default defineConfig({
         `${siteUrl}/learn/spirulina-side-effects-in-hindi`,
         `${siteUrl}/learn/moringa-powder-side-effects-and-dosage`,
         `${siteUrl}/learn/vitamin-b12-capsules-benefits-and-dosage`,
-        `${siteUrl}/learn/sea-buckthorn-juice-benefits-vs-capsules`,
         `${siteUrl}/faq`,
         `${siteUrl}/reviews`,
-        `${siteUrl}/learn/spirulina-and-sea-buckthorn-combo-guide`,
         `${siteUrl}/learn/spirulina-skincare-and-haircare-guide`,
         // 🌟 All 16 Active Shopify Products for Google Shopping & GSC Indexing
         `${siteUrl}/product/sujata-spirulina-tablets`,

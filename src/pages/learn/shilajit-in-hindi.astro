@@ -9,8 +9,8 @@ import { getCatalogProducts, formatINR } from '../../lib/catalog';
 import { BRAND_CONFIG } from '../../config/brand';
 import { SITE_URL } from '../../config/editorial.mjs';
 
-const pageTitle = 'Shilajit in Hindi: शुद्ध हिमालयन शिलाजीत कैप्सूल, फायदे और कीमत';
-const pageDescription = 'Shilajit in Hindi: हिमालयन शिलाजीत क्या है, इसके पोषक तत्व (फुल्विक एसिड और खनिज), रोज़ाना सेवन की विधि और कीमत। Free COD और UPI पर 10% छूट।';
+const pageTitle = 'Shilajit in Hindi: सुजाता शिलाजीत कैप्सूल, फायदे और कीमत';
+const pageDescription = 'Shilajit in Hindi: शिलाजीत क्या है, इसके पोषक तत्व (फुल्विक एसिड और खनिज), रोज़ाना सेवन की विधि और कीमत। Free COD और UPI पर 10% छूट।';
 const pageUrl = `${SITE_URL}/learn/shilajit-in-hindi`;
 
 const catalog = await getCatalogProducts(['sujata-pure-himalayan-shilajit']);
@@ -20,7 +20,7 @@ const livePrice = firstVar ? formatINR(firstVar.price) : '₹799';
 const faqs = [
   {
     question: 'शिलाजीत क्या होता है? (What is Shilajit in Hindi?)',
-    answer: 'शिलाजीत हिमालय की चट्टानों से प्राप्त एक पारंपरिक खनिज-समृद्ध प्राकृतिक तत्व है जिसमें फुल्विक एसिड (Fulvic Acid) और ट्रेस मिनरल्स पाए जाते हैं। इसका उपयोग दैनिक ऊर्जा, स्टैमिना और सक्रिय जीवनशैली के लिए किया जाता है।'
+    answer: 'शिलाजीत चट्टानों से प्राप्त एक पारंपरिक खनिज-समृद्ध प्राकृतिक तत्व है जिसमें फुल्विक एसिड (Fulvic Acid) और ट्रेस मिनरल्स पाए जाते हैं। इसका उपयोग दैनिक ऊर्जा, स्टैमिना और सक्रिय जीवनशैली के लिए किया जाता है।'
   },
   {
     question: 'शिलाजीत कैप्सूल कैसे और कब लेना चाहिए?',
@@ -31,8 +31,8 @@ const faqs = [
     answer: 'रेजिन को चम्मच से मापकर घोलना पड़ता है और उसका स्वाद कड़वा हो सकता है। शाकाहारी कैप्सूल में पहले से मापी हुई मात्रा मिलती है और यात्रा के दौरान साथ रखना आसान होता है।'
   },
   {
-    question: 'सुजाता प्योर हिमालयन शिलाजीत कैप्सूल की कीमत क्या है?',
-    answer: `सुजाता प्योर हिमालयन शिलाजीत कैप्सूल की कीमत ${livePrice} है। UPI पेमेंट पर 10% अतिरिक्त छूट और पूरे भारत में Free Cash on Delivery उपलब्ध है।`
+    question: 'सुजाता शिलाजीत कैप्सूल की कीमत क्या है?',
+    answer: `सुजाता शिलाजीत कैप्सूल की कीमत ${livePrice} है। UPI पेमेंट पर 10% अतिरिक्त छूट और पूरे भारत में Free Cash on Delivery उपलब्ध है।`
   }
 ];
 
@@ -73,13 +73,13 @@ const schema = [
       </nav>
 
       <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 font-serif leading-tight">
-        Shilajit in Hindi: शुद्ध हिमालयन शिलाजीत कैप्सूल, फायदे और कीमत
+        Shilajit in Hindi: सुजाता शिलाजीत कैप्सूल, फायदे और कीमत
       </h1>
 
       <div class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
         <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">संक्षिप्त उत्तर (Quick Answer)</p>
         <p class="text-sm sm:text-base text-gray-800 leading-relaxed">
-          <strong>शुद्ध हिमालयन शिलाजीत</strong> प्राकृतिक फुल्विक एसिड और खनिजों का स्रोत है जिसे भारत में दैनिक ऊर्जा और स्फूर्ति बनाए रखने के लिए उपयोग किया जाता है। सुजाता प्योर हिमालयन शिलाजीत कैप्सूल <strong>{livePrice}</strong> में उपलब्ध हैं।
+          <strong>शिलाजीत</strong> प्राकृतिक फुल्विक एसिड और खनिजों का स्रोत है जिसे भारत में दैनिक ऊर्जा और स्फूर्ति बनाए रखने के लिए उपयोग किया जाता है। सुजाता शिलाजीत कैप्सूल <strong>{livePrice}</strong> में उपलब्ध हैं।
         </p>
       </div>
 
