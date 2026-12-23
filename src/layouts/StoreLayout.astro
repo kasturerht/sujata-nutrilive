@@ -363,6 +363,16 @@ const unifiedSchemaGraph = {
           'security_storage': 'granted',
           'wait_for_update': 500
         });
+        gtag('js', new Date());
+        gtag('config', 'AW-18503078789');
+      }
+    </script>
+    <script is:inline>
+      if (!window.__SUJATA_STAFF__) {
+        var gadsScript = document.createElement('script');
+        gadsScript.async = true;
+        gadsScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18503078789';
+        document.head.appendChild(gadsScript);
       }
     </script>
     <!-- Google Tag Manager -->
@@ -990,6 +1000,20 @@ const unifiedSchemaGraph = {
               coupon: order.coupon || undefined,
               items: gaItems
             };
+
+            // (b-ads) Google Ads Purchase conversion (AW-18503078789/EK6qCK-Q6sodEIWn-vZE) — idempotent per order
+            var gadsKey = 'sujata_gads_sent_' + txId;
+            var gadsDone = false;
+            try { gadsDone = localStorage.getItem(gadsKey) === 'true'; } catch (e) {}
+            if (!gadsDone && typeof window.gtag === 'function') {
+              try { localStorage.setItem(gadsKey, 'true'); } catch (e) {}
+              window.gtag('event', 'conversion', {
+                'send_to': 'AW-18503078789/EK6qCK-Q6sodEIWn-vZE',
+                'value': value,
+                'currency': currency,
+                'transaction_id': txId
+              });
+            }
 
             // (b) GA4 direct path (only when the server is not the GA4 purchase source)
             if (sendGa4 && !serverPurchaseTracking && typeof window.gtag === 'function') {
