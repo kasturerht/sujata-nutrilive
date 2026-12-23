@@ -36,10 +36,15 @@ const storefrontToken = import.meta.env.PUBLIC_SHOPIFY_STOREFRONT_TOKEN || "7e0a
 const { handle: rawHandle } = Astro.params;
 const handle = rawHandle === 'sujata-daily-super-immunity-combo' ? 'sujata-spirulina-sea-buckthorn-combo-pack' : rawHandle;
 // Only spirulina has a NABL lab report (src/config/lab-reports.mjs); other products must not show a lab seal.
+const isCosmeticPdp = /(facewash|facepack|soap|cream|hair-oil|shampoo)/.test(handle || '');
 const hasNablReport = /spirulina/.test(handle || '');
 // The manufacturer's batch CoA SJT-2026-B08 (dossier page 2) covers spirulina capsules and powder only.
 const hasMfgCoa = /spirulina-(capsules|powder)|combo-pack/.test(handle || '');
-const labSeal = hasNablReport ? { icon: '🔬', title: 'Lab Tested', sub: 'NABL Report' } : { icon: '🛡️', title: 'FSSAI', sub: 'Central License' };
+const labSeal = hasNablReport
+  ? { icon: '🔬', title: 'Lab Tested', sub: 'NABL Report' }
+  : isCosmeticPdp
+    ? { icon: '🌿', title: 'Cosmetic', sub: 'Personal Care' }
+    : { icon: '🛡️', title: 'FSSAI', sub: 'Central License' };
 
 // Unlisted: Spirulina Powder (return date unconfirmed) -> permanent redirect to Tablets. vercel.json does
 // this at the edge too (src/config/legacy-redirects.json); this is the fallback. Relist = remove both.
@@ -277,8 +282,9 @@ function formatINR(val: string | number) {
   return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(num));
 }
 
-// Default to the 2-month pack where one exists (combo "2-Month Pack"; capsules "120 Capsules" = 60 days at 2/day).
+// Default to the 2-month pack where one exists (capsules "120 Capsules" = 60 days at 2/day); combo-pack defaults to 1-month (₹1,050).
 const defaultIdx = (() => {
+  if (handle === 'sujata-spirulina-sea-buckthorn-combo-pack') return 0;
   const i = variants.findIndex((v: any) => /\b2[- ]?Months?\b/i.test(v.title || ''));
   if (i >= 0) return i;
   if (handle === 'sujata-spirulina-capsules') return Math.max(0, variants.findIndex((v: any) => /^120\s*Capsules/i.test(v.title || '')));
@@ -1809,11 +1815,15 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
     const dailyServing = isTabletOrCap ? 2 : 1;
     daysSupply = (count > 0 && isTabletOrCap) ? Math.round(count / dailyServing) : 0;
     // Combos ("90 Spirulina Tablets + 60 Sea Buckthorn Capsules"): the pack lasts as long as its shortest bottle.
-    const comboCounts = [...(title || '').matchAll(/(\d+)\s*[A-Za-z ]*?(?:Tablets?|Capsules?)/gi)].map((m) => parseInt(m[1]));
-    if (/\+/.test(title || '') && comboCounts.length > 1) daysSupply = Math.round(Math.min(...comboCounts) / dailyServing);
-    
-    if (count > 0) {
-      const unit = isTabletOrCap ? (countMatch?.[2] || 'Caps') : (countMatch?.[2] || 'Units');
+    const comboMatches = [...(title || '').matchAll(/(\d+)\s*[A-Za-z ]*?(Tablets?|Capsules?)/gi)];
+    const comboCounts = comboMatches.map((m) => parseInt(m[1]));
+    if (/\+/.test(title || '') && comboMatches.length > 1) {
+      daysSupply = Math.round(Math.min(...comboCounts) / dailyServing);
+      shortLabel = comboMatches
+        .map((m) => `${m[1]} ${/tablet/i.test(m[2]) ? 'Tabs' : 'Caps'}`)
+        .join(' + ');
+    } else if (count > 0) {
+      const unit = isTabletOrCap ? (countMatch?.[2] || (/tablet/i.test(title) ? 'Tabs' : 'Caps')) : (countMatch?.[2] || 'Units');
       shortLabel = `${count} ${unit}`;
     } else {
       shortLabel = (title || '').split('(')[0].trim();
@@ -2190,7 +2200,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
                 <span class="text-gray-300">•</span>
                 <span class="text-emerald-800 font-bold flex items-center gap-1">
                   <svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                  {hasNablReport ? 'FSSAI Licensed · NABL Lab-Tested Spirulina' : 'FSSAI Central License'}
+                  {hasNablReport ? 'FSSAI Licensed · NABL Lab-Tested Spirulina' : isCosmeticPdp ? 'Personal Care · Paraben & Sulphate Free' : 'FSSAI Central License'}
                 </span>
               </div>
 
@@ -2500,7 +2510,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
             </div>
 
             <div class="mt-6 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3 text-[11px] text-gray-500 font-medium">
-              <span>🛡️ {hasNablReport ? 'Spirulina: NABL report LAL-NN-131125023 (protein, iron)' : `FSSAI Central License #${BRAND_CONFIG.fssaiNumber}`}</span>
+              <span>🛡️ {hasNablReport ? 'Spirulina: NABL report LAL-NN-131125023 (protein, iron)' : isCosmeticPdp ? 'External Personal Care Formulation' : `FSSAI Central License #${BRAND_CONFIG.fssaiNumber}`}</span>
               <span class="text-emerald-700 font-bold">100% Free Express Delivery Unlocked Across India</span>
             </div>
           </div>
@@ -2585,7 +2595,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
 
       <svg class="w-16 h-16 text-emerald-400/50 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
       <h3 class="text-lg sm:text-xl font-bold text-white font-['Playfair_Display'] mb-1">Batch Certificate & Dossier</h3>
-      <span class="text-emerald-300/80 text-xs uppercase tracking-widest">{hasNablReport ? '[ NABL REPORT + MANUFACTURER BATCH CoA ]' : '[ FSSAI CENTRAL LICENSE ]'}</span>
+      <span class="text-emerald-300/80 text-xs uppercase tracking-widest">{hasNablReport ? '[ NABL REPORT + MANUFACTURER BATCH CoA ]' : isCosmeticPdp ? '[ PERSONAL CARE FORMULATION ]' : '[ FSSAI CENTRAL LICENSE ]'}</span>
       
       {labReportUrl ? (
         <a href={labReportUrl} target="_blank" rel="noopener noreferrer" class="mt-6 px-8 py-3.5 bg-emerald-500 text-black text-xs font-bold uppercase tracking-widest rounded-full hover:bg-emerald-400 transition-colors z-20 relative shadow-lg touch-manipulation">

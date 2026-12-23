@@ -91,7 +91,6 @@ export default defineConfig({
         `${siteUrl}/learn/sea-buckthorn-capsules-buyers-guide`,
         // 🎯 2026 Commercial-Intent Assets (Buyer-Decision Pages)
         `${siteUrl}/learn/best-spirulina-brands-india-2026-comparison`,
-        `${siteUrl}/learn/pure-himalayan-sea-buckthorn-buying-guide`,
         `${siteUrl}/learn/how-to-choose-supplement-brand-india-2026`,
         `${siteUrl}/learn/moringa`,
         `${siteUrl}/learn/moringa-powder-in-hindi`,
