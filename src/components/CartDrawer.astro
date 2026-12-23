@@ -33,7 +33,9 @@ try {
         fetchedNoCod.push(node.handle);
       }
       const vs = (node.variants?.edges || []).map((v: any) => v.node);
-      vs.forEach((v: any) => { variantHandles[String(v.id).split('/').pop() as string] = node.handle; });
+      if (!/shilajit/i.test(node.handle || '')) {
+        vs.forEach((v: any) => { variantHandles[String(v.id).split('/').pop() as string] = node.handle; });
+      }
       for (const [key, src] of Object.entries(ADDON_SOURCES)) {
         if (node.handle !== src.handle) continue;
         const v = vs.find((x: any) => src.variant.test(x.title || '') && x.availableForSale);
