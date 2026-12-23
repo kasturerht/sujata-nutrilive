@@ -1850,8 +1850,8 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
   {/* UNIFIED LUXURY STORE HEADER */}
   <StoreHeader />
 
-  <main class="bg-[#FAF9F6] min-h-screen pt-24 md:pt-40 pb-28 md:pb-12 selection:bg-[#166534] selection:text-white">
-    <div class="max-w-[85rem] mx-auto px-3.5 sm:px-6 lg:px-12 relative z-10">
+  <main class="w-full overflow-x-hidden bg-[#FAF9F6] min-h-screen pt-24 md:pt-40 pb-32 md:pb-12 selection:bg-[#166534] selection:text-white">
+    <div class="w-full max-w-[85rem] mx-auto px-3.5 sm:px-6 lg:px-12 relative z-10">
 
       {/* Breadcrumb Navigation */}
       <nav class="flex items-center justify-between mb-2.5 sm:mb-4 md:mb-8">
@@ -1869,7 +1869,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         
         {/* Left column: gallery & quality seals */}
-        <div class="lg:col-span-6 lg:sticky lg:top-28 space-y-4">
+        <div class="lg:col-span-6 min-w-0 lg:sticky lg:top-28 space-y-4">
           <div id="premium-3d-track" class="relative w-full aspect-square max-h-[250px] sm:max-h-[360px] md:max-h-none md:aspect-square mx-auto bg-white rounded-2xl md:rounded-[2rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.03)] border border-black/[0.03] flex items-center justify-center cursor-none" style="perspective: 1500px;">
             <div id="ambient-glow" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75%] h-[75%] bg-emerald-800/10 rounded-full pointer-events-none transition-transform duration-150 ease-out will-change-transform blur-[100px]"></div>
             <div id="image-skeleton" class="absolute inset-0 bg-[#f8faf9] animate-pulse z-10 flex items-center justify-center transition-opacity duration-700">

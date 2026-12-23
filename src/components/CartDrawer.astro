@@ -614,12 +614,19 @@ try {
       const el = document.getElementById('checkout-loader');
       if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
     }
-    // Keep the loader until Razorpay's own sheet is on screen (max 8 s), so there is never a blank gap.
+    // Keep the loader until Razorpay's own sheet is on screen (max 8 s), then close CartDrawer & reset button so nothing obscures Razorpay.
     function hideLoaderWhenRazorpayVisible() {
       const started = Date.now();
       (function poll() {
         const frame = document.querySelector('iframe[src*="razorpay"]');
-        if ((frame && frame.getBoundingClientRect().height > 0) || Date.now() - started > 8000) { setTimeout(hideCheckoutLoader, 300); return; }
+        if ((frame && frame.getBoundingClientRect().height > 0) || Date.now() - started > 8000) {
+          setTimeout(() => {
+            hideCheckoutLoader();
+            if (typeof window.closeCartDrawer === 'function') window.closeCartDrawer();
+            resetCheckoutBtn();
+          }, 300);
+          return;
+        }
         setTimeout(poll, 100);
       })();
     }
