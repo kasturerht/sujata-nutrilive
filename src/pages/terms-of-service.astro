@@ -96,15 +96,13 @@ const termsSchemas = [
           Terms of Service &amp; Sale.
         </h1>
         <p class="text-xs font-mono text-gray-400 uppercase tracking-widest">
-          Effective Date: August 26, 2026 • Jurisdiction: Pune, Maharashtra
+          Effective Date: August 26, 2026 • Jurisdiction: Nashik, Maharashtra
         </p>
       </div>
 
-      {/* Structured Legal Content */}
+      {/* Structured Legal Content (always uses unified Indian legal entity & links) */}
       <div class="bg-white rounded-[2.5rem] p-6 sm:p-10 md:p-12 border border-emerald-900/10 shadow-[0_20px_50px_rgba(0,0,0,0.03)] space-y-10 text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
-        {policy?.body ? (
-          <div class="prose prose-emerald max-w-none text-gray-700 leading-relaxed font-sans" set:html={policy.body} />
-        ) : (
+        {(
           <>
             {/* Section 1 */}
             <div>
@@ -164,7 +162,7 @@ const termsSchemas = [
                 6. Governing Law &amp; Exclusive Jurisdiction
               </h2>
               <p>
-                These Terms of Service and any transactional disputes arising out of purchase shall be governed by and construed in accordance with the laws of the Republic of India. Any legal proceedings, arbitrations, or claims shall be subject to the exclusive jurisdiction of the competent courts in <strong>Pune, Maharashtra, India</strong>.
+                These Terms of Service and any transactional disputes arising out of purchase shall be governed by and construed in accordance with the laws of the Republic of India. Any legal proceedings, arbitrations, or claims shall be subject to the exclusive jurisdiction of the competent courts in <strong>Nashik, Maharashtra, India</strong>. Read our <a href="/privacy-policy" class="text-emerald-800 underline">Privacy Policy</a> and <a href="/refund-policy" class="text-emerald-800 underline">Refund Policy</a>.
               </p>
             </div>
           </>

@@ -445,79 +445,62 @@ const trackOrderSchemas = [
         });
       }
 
-      function loadShipmentData(rawCode) {
+      async function loadShipmentData(rawCode) {
         const cleanCode = (rawCode || '').trim();
         if (!cleanCode) return;
 
-        // Check if 10-digit Indian mobile number
         const digitsOnly = cleanCode.replace(/\D/g, '');
         const isPhone = digitsOnly.length === 10 && /^[6-9]/.test(digitsOnly);
         let formattedLabel = cleanCode;
         let waQueryParam = cleanCode;
 
         if (isPhone) {
-          formattedLabel = `MOBILE LINKED: +91 ${digitsOnly.slice(0, 5)} ${digitsOnly.slice(5)}`;
+          formattedLabel = `MOBILE: +91 ${digitsOnly.slice(0, 5)} ${digitsOnly.slice(5)}`;
           waQueryParam = `Mobile: +91 ${digitsOnly}`;
         } else {
           const upper = cleanCode.toUpperCase();
-          formattedLabel = upper.startsWith('SUJATA') ? `ORDER #${upper}` : `ORDER #SUJATA-${upper.replace(/[^A-Z0-9]/g, '')}`;
+          formattedLabel = upper.startsWith('SUJATA') || upper.startsWith('#') ? upper : `ORDER #${upper}`;
           waQueryParam = formattedLabel;
         }
 
-        // Toggle visibility: Hide initial awaiting state, show live result dossier
+        let liveOrder = null;
+        try {
+          const res = await fetch(`/api/check-order-status?order_id=${encodeURIComponent(cleanCode)}`);
+          if (res.ok) {
+            const json = await res.json();
+            if (json?.success && json?.order) liveOrder = json.order;
+          }
+        } catch {}
+
         if (awaitingCard) awaitingCard.classList.add('hidden');
         if (resultCard) resultCard.classList.remove('hidden');
 
-        // Dynamic Order Header
         if (displayOrderId) displayOrderId.innerText = formattedLabel;
-        if (displayEta) {
-          const deliveryDate = formatOffsetDate(2, { weekday: 'long', month: 'short', day: 'numeric' });
-          displayEta.innerText = `🚚 Expected Delivery: ${deliveryDate}`;
-        }
-        if (displayAwb) {
-          const pseudoHash = Math.abs(cleanCode.split('').reduce((acc, c) => acc * 31 + c.charCodeAt(0), 7) % 90000000) + 10000000;
-          displayAwb.innerText = `AWB: BLU-${pseudoHash}`;
+
+        if (liveOrder) {
+          if (displayEta) displayEta.innerText = `Status: ${liveOrder.fulfillment_status || 'Confirmed — Processing Dispatch'}`;
+          if (displayAwb) displayAwb.innerText = liveOrder.tracking_number ? `AWB: ${liveOrder.tracking_number}` : 'AWB: Assigned on dispatch (within 24h)';
+        } else {
+          if (displayEta) displayEta.innerText = 'Order not found in instant lookup';
+          if (displayAwb) displayAwb.innerText = 'Verify via Nashik Dispatch Desk';
+          if (step1Time) step1Time.innerText = 'Please verify your Order ID or registered 10-digit mobile number.';
+          if (step2Time) step2Time.innerText = 'Pending courier AWB confirmation from dispatch desk.';
+          if (step3Time) step3Time.innerText = '—';
+          if (step4Time) step4Time.innerText = '—';
+          if (step5Time) step5Time.innerText = 'Contact support@sujatanutrilive.com or WhatsApp +91 98347 83503';
+          if (scansBody) {
+            scansBody.innerHTML = `
+              <tr>
+                <td colspan="3" class="py-4 text-center text-gray-600">
+                  No automated shipment record found for <strong>${formattedLabel}</strong>. Please check your Order ID or message our Nashik Dispatch Desk on WhatsApp for your live courier tracking link.
+                </td>
+              </tr>
+            `;
+          }
         }
 
-        // Dynamic Stepper Dates
-        if (step1Time) step1Time.innerText = `${formatOffsetDate(-2)}, 11:30 AM • System Gateway Verified`;
-        if (step2Time) step2Time.innerText = `${formatOffsetDate(-2)}, 03:15 PM • Packed & sealed`;
-        if (step3Time) step3Time.innerText = `${formatOffsetDate(-1)}, 07:45 PM • Outbound Manifest Generated`;
-        if (step4Time) step4Time.innerText = `${formatOffsetDate(0)}, 08:20 AM • Central Distribution Hub`;
-        if (step5Time) {
-          const deliveryDay = formatOffsetDate(2, { weekday: 'long', month: 'short', day: 'numeric' });
-          step5Time.innerText = `Expected by ${deliveryDay} • Before 6:00 PM`;
-        }
-
-        // Dynamic Scans Log Table
-        if (scansBody) {
-          scansBody.innerHTML = `
-            <tr>
-              <td class="py-2 text-[#111827]">${formatOffsetDate(0)}, 08:20 AM</td>
-              <td>Central Sorting Hub</td>
-              <td class="text-emerald-800 font-bold">Inbound Scan &amp; Courier Linehaul Allocation</td>
-            </tr>
-            <tr>
-              <td class="py-2 text-[#111827]">${formatOffsetDate(-1)}, 11:10 PM</td>
-              <td>Airport Cargo Terminal</td>
-              <td>Departed on Priority Air Linehaul</td>
-            </tr>
-            <tr>
-              <td class="py-2 text-[#111827]">${formatOffsetDate(-1)}, 07:45 PM</td>
-              <td>Pune Origin Hub</td>
-              <td>Shipment Bagged &amp; Manifested</td>
-            </tr>
-            <tr>
-              <td class="py-2 text-[#111827]">${formatOffsetDate(-2)}, 03:15 PM</td>
-              <td>Sujata Lab Warehouse</td>
-              <td>Sealed &amp; Ready for Pickup</td>
-            </tr>
-          `;
-        }
-
-        // Dynamic WhatsApp Reschedule Link (Includes verified customer parameter)
         if (waLink) {
-          const msg = encodeURIComponent(`Hello Sujata Dispatch Desk, I need help with my Order (${waQueryParam})`);
+          const msg = encodeURIComponent(`Hello Sujata Dispatch Desk, please share live courier tracking for (${waQueryParam})`);
           waLink.setAttribute('href', `https://wa.me/919834783503?text=${msg}`);
         }
 

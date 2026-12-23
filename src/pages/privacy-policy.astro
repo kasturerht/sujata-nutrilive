@@ -114,11 +114,9 @@ const privacySchemas = [
         </div>
       </div>
 
-      {/* Structured Legal Content */}
+      {/* Structured Legal Content (unified Indian DPDP charter, zero Shopify agency Gmail leaks) */}
       <div class="bg-white rounded-[2.5rem] p-6 sm:p-10 md:p-12 border border-emerald-900/10 shadow-[0_20px_50px_rgba(0,0,0,0.03)] space-y-10 text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
-        {policy?.body ? (
-          <div class="prose prose-emerald max-w-none text-gray-700 leading-relaxed font-sans" set:html={policy.body} />
-        ) : (
+        {(
           <>
             {/* Section 1 */}
             <div>

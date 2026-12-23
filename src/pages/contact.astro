@@ -11,8 +11,8 @@ const storefrontToken = import.meta.env.PUBLIC_SHOPIFY_STOREFRONT_TOKEN || "7e0a
 // Micro-FAQ Questions
 const contactFaqs = [
   {
-    q: "Can I take Sujata Spirulina if I have Thyroid, Diabetes, or High BP?",
-    a: "Yes. Pure raw spirulina is a whole-food microalgae with zero synthetic hormones or stimulants. However, since it is naturally rich in iodine and non-heme iron, we recommend maintaining a 1-hour gap between your thyroid/prescription medication and your morning spirulina ritual."
+    q: "Should I check with my doctor if I have Thyroid, Diabetes, or High BP?",
+    a: "Yes. Sujata products are dietary food supplements, not medicines. If you have any pre-existing medical condition or take prescription medication, please consult your treating physician before starting any supplement."
   },
   {
     q: "How soon can I expect to feel measurable results?",
@@ -162,7 +162,7 @@ const contactSchemas = [
               WhatsApp Support
             </h3>
             <p class="text-xs text-gray-500 font-light leading-relaxed">
-              Chat directly with our certified Ayurvedic doctors for dosage, thyroid/diabetes queries, and routine advice.
+              Chat directly with our Nashik customer support team for pack selection, order tracking, or label-usage queries. (For medical conditions, please consult your doctor.)
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-emerald-800">
@@ -258,6 +258,8 @@ const contactSchemas = [
                   type="tel" 
                   id="contact-phone" 
                   maxlength="10" 
+                  pattern="[6-9][0-9]{9}"
+                  title="Please enter a valid 10-digit Indian mobile number"
                   placeholder="e.g. 9876543210" 
                   class="w-full bg-[#FAF9F6] border border-gray-200 focus:border-emerald-600 focus:bg-white rounded-xl py-3 px-4 text-xs font-medium text-black outline-none transition-all"
                   required
@@ -367,7 +369,7 @@ const contactSchemas = [
               For Doctors &amp; Wellness Clinics 🩺
             </h4>
             <p class="text-xs text-emerald-100/80 leading-relaxed font-light mb-4">
-              We partner with over 450+ certified integrative physicians and Ayurvedic clinics across India. Request samples and institutional clinical dossiers.
+              We work with wellness retailers, pharmacies, and health stores across India. Request product dossiers, FSSAI documentation, and wholesale pricing.
             </p>
             <a 
               href="mailto:partnerships@sujatanutrilive.com" 
