@@ -190,7 +190,7 @@ const trackOrderSchemas = [
               </h2>
             </div>
 
-            <div class="flex flex-col md:items-end">
+            <div class="flex flex-col md:items-end" id="tracking-courier-meta">
               <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-200/80">Courier Partner</span>
               <span class="text-xs font-bold text-white mt-0.5 flex items-center gap-1.5" id="display-courier-partner">
                 <span>BlueDart Express</span>
@@ -202,7 +202,7 @@ const trackOrderSchemas = [
         </div>
 
         {/* 5-Step Visual Stepper */}
-        <div class="mb-10">
+        <div class="mb-10" id="tracking-stepper-box">
           <h3 class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-6">Live Transit Milestones</h3>
           
           <div class="relative pl-6 sm:pl-8 space-y-8 before:absolute before:left-3 sm:before:left-4 before:top-2 before:bottom-2 before:w-0.5 before:bg-gray-200" id="stepper-container">
@@ -269,7 +269,7 @@ const trackOrderSchemas = [
         </div>
 
         {/* Detailed Chronological Transit Log Table */}
-        <div class="border-t border-gray-100 pt-6">
+        <div class="border-t border-gray-100 pt-6" id="tracking-scans-box">
           <h3 class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">Detailed Scans Log</h3>
           <div class="bg-gray-50 rounded-2xl p-4 overflow-x-auto">
             <table class="w-full text-left text-xs font-mono text-gray-600">
@@ -478,9 +478,15 @@ const trackOrderSchemas = [
         if (displayOrderId) displayOrderId.innerText = formattedLabel;
 
         if (liveOrder) {
+          document.getElementById('tracking-courier-meta')?.classList.remove('hidden');
+          document.getElementById('tracking-stepper-box')?.classList.remove('hidden');
+          document.getElementById('tracking-scans-box')?.classList.remove('hidden');
           if (displayEta) displayEta.innerText = `Status: ${liveOrder.fulfillment_status || 'Confirmed — Processing Dispatch'}`;
           if (displayAwb) displayAwb.innerText = liveOrder.tracking_number ? `AWB: ${liveOrder.tracking_number}` : 'AWB: Assigned on dispatch (within 24h)';
         } else {
+          document.getElementById('tracking-courier-meta')?.classList.add('hidden');
+          document.getElementById('tracking-stepper-box')?.classList.add('hidden');
+          document.getElementById('tracking-scans-box')?.classList.add('hidden');
           if (displayEta) displayEta.innerText = 'Order not found in instant lookup';
           if (displayAwb) displayAwb.innerText = 'Verify via Nashik Dispatch Desk';
           if (step1Time) step1Time.innerText = 'Please verify your Order ID or registered 10-digit mobile number.';

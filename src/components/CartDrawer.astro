@@ -622,7 +622,7 @@ try {
         if ((frame && frame.getBoundingClientRect().height > 0) || Date.now() - started > 8000) {
           setTimeout(() => {
             hideCheckoutLoader();
-            if (typeof window.closeCartDrawer === 'function') window.closeCartDrawer();
+            if (typeof window.closeSujataCart === 'function') window.closeSujataCart();
             resetCheckoutBtn();
           }, 300);
           return;

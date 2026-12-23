@@ -1850,7 +1850,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
   {/* UNIFIED LUXURY STORE HEADER */}
   <StoreHeader />
 
-  <main class="w-full overflow-x-hidden bg-[#FAF9F6] min-h-screen pt-24 md:pt-40 pb-32 md:pb-12 selection:bg-[#166534] selection:text-white">
+  <main class="w-full overflow-x-hidden bg-[#FAF9F6] min-h-screen pt-24 md:pt-28 lg:pt-32 pb-36 md:pb-12 selection:bg-[#166534] selection:text-white">
     <div class="w-full max-w-[85rem] mx-auto px-3.5 sm:px-6 lg:px-12 relative z-10">
 
       {/* Breadcrumb Navigation */}
@@ -1942,7 +1942,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
                 </div>
               )}
 
-              <h1 class="text-2xl sm:text-3xl font-black text-[#111827] font-['Playfair_Display'] tracking-tight mb-1.5">
+              <h1 id="pdp-main-title" data-base-title={product?.title || 'Sujata Formulation'} class="text-2xl sm:text-3xl font-black text-[#111827] font-['Playfair_Display'] tracking-tight mb-1.5">
                 {product?.title || 'Sujata Formulation'}
               </h1>
 
@@ -3189,7 +3189,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
         ev.preventDefault();
         const input = form.querySelector('input');
         const pin = (input?.value || '').replace(/\D/g, '');
-        if (!/^[1-9][0-9]{5}$/.test(pin)) { input?.setCustomValidity('Enter a valid 6-digit pincode'); input?.reportValidity(); return; }
+        if (!/^[1-8][0-9]{5}$/.test(pin) || /^(\d)\1{5}$/.test(pin)) { input?.setCustomValidity('Enter a valid 6-digit Indian pincode'); input?.reportValidity(); return; }
         input.setCustomValidity('');
         try { localStorage.setItem('sujata_pincode', pin); } catch (e) {}
         form.classList.add('hidden');
@@ -3307,6 +3307,14 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
         const paymentTabsContainer = document.getElementById('payment-option-tabs');
         const isNoCodTag = paymentTabsContainer?.getAttribute('data-no-cod') === 'true';
         const isEligibleForCod = !isNoCodTag;
+        const mainTitleEl = document.getElementById('pdp-main-title');
+        if (mainTitleEl && productState.variantTitle) {
+          const baseT = mainTitleEl.getAttribute('data-base-title') || '';
+          const vMatch = productState.variantTitle.match(/\b(60|90|120|180)\s*(Capsules|Tablets)\b/i);
+          if (vMatch && /\(\s*\d+\s*(Capsules|Tablets)/i.test(baseT)) {
+            mainTitleEl.textContent = baseT.replace(/\(\s*\d+\s*(Capsules|Tablets)/i, `(${vMatch[1]} ${vMatch[2]}`);
+          }
+        }
         const pdpCodNotice = document.getElementById('pdp-cod-threshold-notice');
         const pdpCodNoticeText = document.getElementById('pdp-cod-notice-text');
 
@@ -3509,7 +3517,15 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
       tabCod?.addEventListener('click', () => {
         const isNoCodTag = document.getElementById('payment-option-tabs')?.getAttribute('data-no-cod') === 'true';
         if (isNoCodTag) {
-          const pdpCodNotice = document.getElementById('pdp-cod-threshold-notice');
+          const mainTitleEl = document.getElementById('pdp-main-title');
+        if (mainTitleEl && productState.variantTitle) {
+          const baseT = mainTitleEl.getAttribute('data-base-title') || '';
+          const vMatch = productState.variantTitle.match(/\b(60|90|120|180)\s*(Capsules|Tablets)\b/i);
+          if (vMatch && /\(\s*\d+\s*(Capsules|Tablets)/i.test(baseT)) {
+            mainTitleEl.textContent = baseT.replace(/\(\s*\d+\s*(Capsules|Tablets)/i, `(${vMatch[1]} ${vMatch[2]}`);
+          }
+        }
+        const pdpCodNotice = document.getElementById('pdp-cod-threshold-notice');
           if (pdpCodNotice) {
             pdpCodNotice.classList.remove('hidden');
             pdpCodNotice.classList.add('ring-2', 'ring-amber-500', 'animate-pulse');
@@ -3703,15 +3719,10 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
             entries.forEach(entry => {
               if (window.innerWidth >= 768) {
                 hideStickyBar();
-                return;
-              }
-              // 🌟 Dual-Mode Smart Ghost Sentinel (Silicon Valley Grade CRO):
-              // 1. When in-page main buy buttons are in viewport -> HIDE sticky bar to eliminate double CTA collision (0% Clutter!)
-              // 2. When in-page buy buttons are NOT in viewport (either top of page or scrolled past into reviews/FAQs) -> SHOW sticky bar!
-              if (entry.isIntersecting) {
-                hideStickyBar();
-              } else {
+              } else if (!entry.isIntersecting && entry.boundingClientRect.top < 0) {
                 showStickyBar();
+              } else {
+                hideStickyBar();
               }
             });
           }, {
