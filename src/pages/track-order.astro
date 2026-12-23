@@ -183,7 +183,7 @@ const trackOrderSchemas = [
             <div>
               <div class="flex items-center gap-2 mb-1">
                 <span class="text-xs font-mono font-bold text-amber-400" id="display-order-id">ORDER #SUJATA-84920</span>
-                <span class="text-[10px] bg-emerald-900/80 border border-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded font-mono uppercase">Prepaid Express</span>
+                <span id="tracking-payment-badge" class="text-[10px] bg-emerald-900/80 border border-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded font-mono uppercase">Prepaid Express</span>
               </div>
               <h2 class="text-lg sm:text-xl font-['Playfair_Display'] font-black text-white" id="display-eta">
                 🚚 Expected Delivery: Thursday, Aug 28
@@ -478,12 +478,14 @@ const trackOrderSchemas = [
         if (displayOrderId) displayOrderId.innerText = formattedLabel;
 
         if (liveOrder) {
+          document.getElementById('tracking-payment-badge')?.classList.remove('hidden');
           document.getElementById('tracking-courier-meta')?.classList.remove('hidden');
           document.getElementById('tracking-stepper-box')?.classList.remove('hidden');
           document.getElementById('tracking-scans-box')?.classList.remove('hidden');
           if (displayEta) displayEta.innerText = `Status: ${liveOrder.fulfillment_status || 'Confirmed — Processing Dispatch'}`;
           if (displayAwb) displayAwb.innerText = liveOrder.tracking_number ? `AWB: ${liveOrder.tracking_number}` : 'AWB: Assigned on dispatch (within 24h)';
         } else {
+          document.getElementById('tracking-payment-badge')?.classList.add('hidden');
           document.getElementById('tracking-courier-meta')?.classList.add('hidden');
           document.getElementById('tracking-stepper-box')?.classList.add('hidden');
           document.getElementById('tracking-scans-box')?.classList.add('hidden');

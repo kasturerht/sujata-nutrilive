@@ -1850,11 +1850,11 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
   {/* UNIFIED LUXURY STORE HEADER */}
   <StoreHeader />
 
-  <main class="w-full overflow-x-hidden bg-[#FAF9F6] min-h-screen pt-24 md:pt-28 lg:pt-32 pb-36 md:pb-12 selection:bg-[#166534] selection:text-white">
+  <main class="w-full overflow-x-hidden bg-[#FAF9F6] min-h-screen pt-24 md:pt-24 lg:pt-28 pb-36 md:pb-12 selection:bg-[#166534] selection:text-white">
     <div class="w-full max-w-[85rem] mx-auto px-3.5 sm:px-6 lg:px-12 relative z-10">
 
       {/* Breadcrumb Navigation */}
-      <nav class="flex items-center justify-between mb-2.5 sm:mb-4 md:mb-8">
+      <nav class="flex items-center justify-between mb-2.5 sm:mb-3 md:mb-4">
         <div class="flex items-center gap-2 sm:gap-3">
           <a href="/" class="text-[10px] font-bold tracking-[0.2em] sm:tracking-[0.25em] uppercase text-gray-400 hover:text-[#166534] transition-colors py-1.5 sm:py-2 touch-manipulation flex items-center gap-1.5 group">
             <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-1 text-[#166534]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 12H5m7-7-7 7 7 7"/></svg>
@@ -1913,11 +1913,11 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
         </div>
 
         {/* 🌟 Right Column: Scientific & Commercial Interface (50% Width) */}
-        <div class="lg:col-span-6 space-y-6">
-          <div class="bg-white p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-[2rem] shadow-[0_20px_60px_rgba(0,0,0,0.02)] border border-gray-100">
+        <div class="lg:col-span-6 min-w-0 space-y-4">
+          <div class="bg-white p-4 sm:p-5 lg:p-5 rounded-2xl sm:rounded-[2rem] shadow-[0_20px_60px_rgba(0,0,0,0.02)] border border-gray-100">
             
             {/* Header Block */}
-            <div class="border-b border-gray-50 pb-4 mb-4 sm:pb-6 sm:mb-6">
+            <div class="border-b border-gray-50 pb-3 mb-3 sm:pb-3.5 sm:mb-3.5">
               {hasVerifiedReviews && (
                 <div class="flex items-center gap-2 mb-2.5">
                   <div class="jdgm-widget jdgm-preview-badge" data-id={rawNumericProductId}>
@@ -1978,7 +1978,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
             </div>
 
             {variants.length > 1 && (
-              <div class="mb-3.5 sm:mb-5 border-t border-gray-50 pt-3 sm:pt-4">
+              <div class="mb-2.5 sm:mb-3 border-t border-gray-50 pt-2.5 sm:pt-3">
                 <div class="flex items-center justify-between mb-1.5">
                   <span class="text-[10px] font-bold tracking-[0.18em] uppercase text-gray-400">Select Protocol / Duration</span>
                   <span class="text-[8.5px] font-bold text-emerald-800 uppercase tracking-wider bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/50">Verified Supply</span>
@@ -2048,7 +2048,7 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
             )}
 
             {/* 🌟 Silicon Valley High-Conversion Payment Option Selector: 10% UPI vs COD */}
-            <div class="mb-3.5 border-t border-gray-100 pt-3">
+            <div class="mb-2.5 border-t border-gray-100 pt-2.5">
               <div class="flex items-center justify-between mb-1.5">
                 <span class="text-[10px] font-bold tracking-[0.18em] uppercase text-gray-400">Payment Option</span>
                 <span class="text-[9px] text-emerald-800 font-extrabold uppercase tracking-wider bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/60 flex items-center gap-1">

@@ -48,16 +48,16 @@ export const GET: APIRoute = async ({ request }) => {
     const clientSecret = process.env.SHOPIFY_CLIENT_SECRET || '';
 
     if (!clientId || !clientSecret) {
-      return new Response(JSON.stringify({ success: false, error: 'Shopify Admin API credentials not configured' }), {
-        status: 500,
+      return new Response(JSON.stringify({ success: false, found: false, reason: 'lookup_unavailable' }), {
+        status: 200,
         headers: { 'Content-Type': 'application/json' }
       });
     }
 
     const token = await getShopifyAdminToken(domain, clientId, clientSecret);
     if (!token) {
-      return new Response(JSON.stringify({ success: false, error: 'Unable to authenticate with Shopify' }), {
-        status: 500,
+      return new Response(JSON.stringify({ success: false, found: false, reason: 'auth_unavailable' }), {
+        status: 200,
         headers: { 'Content-Type': 'application/json' }
       });
     }
