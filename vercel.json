@@ -17,6 +17,11 @@
       "permanent": true
     },
     {
+      "source": "/product/sujata-shilajit-capsules",
+      "destination": "/product/sujata-pure-himalayan-shilajit",
+      "permanent": true
+    },
+    {
       "source": "/products/:slug([a-z0-9-]+)",
       "destination": "/product/:slug",
       "permanent": true

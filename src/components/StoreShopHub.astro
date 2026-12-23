@@ -433,7 +433,9 @@ function getProductBadgeAndBenefit(product: any, currentPrice: number) {
         {/* Mobile (< md): single-row swipe rail. Desktop (md+): multi-column grid — mouse wheels can't scroll a hidden-scrollbar rail sideways. */}
         <div class="flex gap-2.5 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-2.5 sm:scroll-px-6 no-scrollbar -mx-2.5 px-2.5 sm:-mx-6 sm:px-6 pb-1 md:grid md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 md:gap-5 md:w-full md:overflow-visible md:snap-none md:mx-0 md:px-0 md:pb-0" role="list">
           {exploreProducts.map((product: any) => {
-            const firstVariant = product.variants?.edges?.[0]?.node;
+            const rawExploreVars = product.variants?.edges?.map((e: any) => e.node) || [];
+            const activeExploreVars = rawExploreVars.filter((v: any) => v.sku !== 'SJT-SP-TAB-60' && !/60\s*tablets/i.test(v.title || ''));
+            const firstVariant = activeExploreVars[0] || rawExploreVars[0];
             const price = parseFloat(firstVariant?.price?.amount || product.priceRange?.minVariantPrice?.amount || "0");
             const compare = firstVariant?.compareAtPrice?.amount ? parseFloat(firstVariant.compareAtPrice.amount) : 0;
             const meta = getProductBadgeAndBenefit(product, price);
