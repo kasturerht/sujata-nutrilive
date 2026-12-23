@@ -528,7 +528,11 @@ try {
         return;
       }
 
-      container.innerHTML = items.map(item => `
+      container.innerHTML = items.map(item => {
+        const displaySub = (selectedMode === 'cod' && isCodEligible && /UPI/i.test(item.subtitle || ''))
+          ? 'Cash on Delivery Eligible'
+          : (item.subtitle || '');
+        return `
         <div class="flex gap-2.5 sm:gap-3 p-2.5 sm:p-3 bg-white rounded-xl sm:rounded-2xl border border-gray-200/90 shadow-2xs relative group">
           <div class="w-14 h-14 sm:w-16 sm:h-16 bg-[#FAF9F6] rounded-lg sm:rounded-xl p-1 flex items-center justify-center shrink-0 border border-gray-100">
             <img src="${item.image || '/spirulina-bottle.png'}" alt="${item.title}" class="w-full h-full object-contain drop-shadow-sm" />
@@ -538,7 +542,7 @@ try {
             <div class="flex items-start justify-between gap-1">
               <div class="min-w-0 flex-1 pr-1">
                 <p class="text-xs sm:text-[13px] font-bold text-[#111827] font-sans truncate leading-snug" title="${item.title}">${item.title}</p>
-                <span class="text-[9.5px] sm:text-[10px] text-[#166534] font-semibold block mt-0.5 truncate">${item.subtitle || ''}</span>${item.unavailable ? '<span class="text-[10px] text-red-700 font-bold block mt-0.5">Currently out of stock: please remove to continue</span>' : ''}
+                <span class="text-[9.5px] sm:text-[10px] text-[#166534] font-semibold block mt-0.5 truncate">${displaySub}</span>${item.unavailable ? '<span class="text-[10px] text-red-700 font-bold block mt-0.5">Currently out of stock: please remove to continue</span>' : ''}
               </div>
               <button class="cart-remove-btn shrink-0 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gray-100 hover:bg-red-50 hover:text-red-600 text-gray-400 text-xs flex items-center justify-center transition-colors cursor-pointer touch-manipulation" data-id="${item.id}" title="Remove item" aria-label="Remove ${item.title}">
                 ✕
@@ -556,7 +560,7 @@ try {
             </div>
           </div>
         </div>
-      `).join('') + renderAddonOffer(items) + `
+      `; }).join('') + renderAddonOffer(items) + `
         <div class="mt-2.5 p-3 bg-gradient-to-r from-amber-50/90 to-emerald-50/80 border border-amber-200/80 rounded-xl flex items-start gap-2.5 shadow-2xs">
           <span class="text-base shrink-0 mt-0.5">🛡️</span>
           <div class="text-[10px] sm:text-[10.5px] text-emerald-950 font-medium leading-relaxed">

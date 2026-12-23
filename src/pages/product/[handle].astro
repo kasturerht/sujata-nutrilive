@@ -2032,7 +2032,11 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
                   })}
                 </div>
 
-                <p class="mt-1 text-[10px] text-gray-500 font-sans">Per-day cost at the lowest label dose (2 tablets or capsules a day); bigger packs cost less per day.</p>
+                <p class="mt-1 text-[10px] text-gray-500 font-sans">
+                  {handle === 'sujata-spirulina-sea-buckthorn-combo'
+                    ? 'Per-day cost over 30 days (limited by 60 Sea Buckthorn capsules; 120 Tabs includes 15 extra days of Spirulina).'
+                    : 'Per-day cost at the lowest label dose (2 tablets or capsules a day); bigger packs cost less per day.'}
+                </p>
 
                 {/* 🌟 Tier 2: Dynamic Perk & Savings Banner (High Contrast Reassurance) */}
                 {(() => {

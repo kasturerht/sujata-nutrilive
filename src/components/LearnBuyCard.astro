@@ -37,6 +37,27 @@ const T = {
 
 const cardId = `buy-${handle}-${placement}`.replace(/[^a-z0-9-]/gi, '-');
 const displayTitle = heading || product.title;
+const localizePack = (title: string) => {
+  if (lang === 'en') return title;
+  if (lang === 'mr') {
+    return title
+      .replace(/1-Month Pack/gi, '१ महिन्याचा पॅक')
+      .replace(/2-Month Pack \(\+ 2 Free Soaps\)/gi, '२ महिन्यांचा पॅक (+ २ मोफत साबण)')
+      .replace(/2-Month Pack/gi, '२ महिन्यांचा पॅक')
+      .replace(/3-Month Mega Pack \(\+ Free Chikki\)/gi, '३ महिन्यांचा मेगा पॅक (+ मोफत चिक्की)')
+      .replace(/3-Month Mega Pack/gi, '३ महिन्यांचा मेगा पॅक')
+      .replace(/Capsules/gi, 'कॅप्सूल्स')
+      .replace(/Tablets/gi, 'टॅब्लेट्स');
+  }
+  return title
+    .replace(/1-Month Pack/gi, '1 महीने का पैक')
+    .replace(/2-Month Pack \(\+ 2 Free Soaps\)/gi, '2 महीने का पैक (+ 2 मुफ्त साबुन)')
+    .replace(/2-Month Pack/gi, '2 महीने का पैक')
+    .replace(/3-Month Mega Pack \(\+ Free Chikki\)/gi, '3 महीने का मेगा पैक (+ मुफ्त चिक्की)')
+    .replace(/3-Month Mega Pack/gi, '3 महीने का मेगा पैक')
+    .replace(/Capsules/gi, 'कैप्सूल')
+    .replace(/Tablets/gi, 'टैबलेट');
+};
 
 ---
 {isListed(handle) && (<Fragment>
@@ -93,7 +114,7 @@ const displayTitle = heading || product.title;
                 data-price={vr.price}
                 data-compare={vr.compareAt ?? ''}
                 data-title={`${product.title} - ${vr.title}`}
-              >{vr.title} — {formatINR(vr.price)}</option>
+              >{localizePack(vr.title)} — {formatINR(vr.price)}</option>
             ))}
           </select>
         </label>
