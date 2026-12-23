@@ -1,0 +1,110 @@
+---
+// /about — Official About Us, Founder, Lab Transparency & FSSAI Entity page (E-E-A-T & Knowledge Graph hub).
+import StoreLayout from '../layouts/StoreLayout.astro';
+import StoreHeader from '../components/StoreHeader.astro';
+import StoreFooter from '../components/StoreFooter.astro';
+import { BRAND_CONFIG } from '../config/brand';
+import { EDITORIAL_TEAM, SITE_URL } from '../config/editorial.mjs';
+import { NABL_REPORTS } from '../config/lab-reports.mjs';
+
+const lab = NABL_REPORTS['LAL-NN-131125023'];
+const pageTitle = 'About Sujata Nutrilive Agrotech | Nashik Brand, Founder & Lab Standards';
+const pageDescription = 'Learn about Sujata Nutrilive Agrotech (Nashik, Maharashtra), founded in 2024 by Yash Rajendra Suryawanshi. FSSAI Central License 11526999001381 & NABL-tested spirulina.';
+const reviewedOn = '2026-12-23';
+
+const url = `${SITE_URL}/about`;
+const schema = [
+  {
+    '@type': 'AboutPage',
+    '@id': `${url}#page`,
+    name: pageTitle,
+    description: pageDescription,
+    url,
+    inLanguage: 'en-IN',
+    dateModified: reviewedOn,
+    mainEntity: { '@id': `${SITE_URL}/#organization` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'About Us', item: url },
+    ],
+  },
+];
+---
+<StoreLayout title={pageTitle} description={pageDescription} extraSchema={schema}>
+  <StoreHeader />
+  <main class="bg-[#FAF9F6] text-[#1F2937] py-12 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <nav class="text-xs text-gray-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:underline">Home</a> › <span>About Us</span>
+      </nav>
+
+      <span class="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#166534] mb-2">
+        Brand &amp; Legal Entity
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 font-serif leading-tight">
+        About Sujata Nutrilive Agrotech
+      </h1>
+      <p class="mt-4 text-gray-700 leading-relaxed">
+        <strong>Sujata Nutrilive</strong> is an independent Indian nutrition &amp; food supplement brand owned and operated by <strong>Sujata Nutrilive Agrotech</strong> in <strong>Nashik, Maharashtra</strong>, founded in 2024 by <strong>Yash Rajendra Suryawanshi</strong>.
+      </p>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl border border-gray-200 bg-white p-5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Legal Entity &amp; Address</p>
+          <h2 class="mt-1 font-bold text-gray-900">Sujata Nutrilive Agrotech</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+            Plot No 125, Sai Niwas, Dhandai Colony, Khutwad Nagar, Kamatwade, Nashik, Maharashtra 422008, India.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-gray-200 bg-white p-5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">FSSAI Central License</p>
+          <h2 class="mt-1 font-bold text-gray-900 font-mono">{EDITORIAL_TEAM.fssaiRegistration}</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+            Registered under FSSAI Central Licensing for Trade/Retail food supplements (valid through 21 Nov 2027). Direct orders are dispatched from Nashik.
+          </p>
+        </div>
+      </div>
+
+      <section class="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-6">
+        <h2 class="text-xl font-bold text-gray-900 mb-2">Independent NABL Lab Evidence (Spirulina)</h2>
+        <p class="text-sm text-gray-700 leading-relaxed mb-3">
+          Rather than relying on generic marketing claims, we publish our independent NABL-accredited test report for Sujata Spirulina from <strong>{lab.lab}</strong> (Report <strong>#{lab.number}</strong>, issued {lab.issued}):
+        </p>
+        <ul class="space-y-1.5 text-sm text-gray-800 list-disc pl-5">
+          <li><strong>Protein (IS 7219):</strong> 62.39%</li>
+          <li><strong>Iron (as Fe):</strong> 290.89 mg/kg</li>
+          <li><strong>Calcium (as Ca):</strong> 1,407.91 mg/kg · <strong>Potassium (as K):</strong> 13,972.57 mg/kg</li>
+        </ul>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href="/science" class="inline-flex items-center rounded-xl bg-[#064E3B] text-white px-4 py-2 text-xs font-bold hover:bg-[#166534]">Inspect Full NABL Report →</a>
+          <a href="/NABL-Report-Sujata.pdf" target="_blank" rel="noopener" class="inline-flex items-center rounded-xl border border-[#064E3B] text-[#064E3B] px-4 py-2 text-xs font-bold hover:bg-white">Download PDF</a>
+        </div>
+      </section>
+
+      <section class="mt-8 rounded-2xl border border-gray-200 bg-white p-6">
+        <h2 class="text-lg font-bold text-gray-900 mb-2">Pack Labelling &amp; Third-Party Contract Manufacturing</h2>
+        <p class="text-sm text-gray-700 leading-relaxed">
+          Sujata Nutrilive Agrotech is the brand owner and marketer. As required by FSSAI labelling regulations, our bottles also print our third-party contract manufacturer's details (Spiru Swastha India Pvt Ltd, Surat, Manufacturer FSSAI 10723998000433). Spiru Swastha is an independent contract manufacturer and a separate business entity from Sujata Nutrilive.
+        </p>
+      </section>
+
+      <section class="mt-8 rounded-2xl border border-gray-200 bg-white p-6">
+        <h2 class="text-lg font-bold text-gray-900 mb-2">Customer Support &amp; Direct-Order Guarantees</h2>
+        <ul class="space-y-2 text-sm text-gray-700">
+          <li><strong>Phone &amp; WhatsApp:</strong> {BRAND_CONFIG.supportPhone} ({BRAND_CONFIG.operatingHours})</li>
+          <li><strong>Email:</strong> <a href={`mailto:${BRAND_CONFIG.supportEmail}`} class="text-emerald-800 underline">{BRAND_CONFIG.supportEmail}</a></li>
+          <li><strong>Direct Benefits:</strong> Free Cash on Delivery across India, 10% instant discount on UPI, and a 90-day satisfaction return (<a href="/refund-policy" class="text-emerald-800 underline">Refund Policy</a>).</li>
+        </ul>
+      </section>
+
+      <p class="mt-8 text-xs text-gray-500">
+        Food supplements, not medicines. Not intended to diagnose, treat, cure or prevent any disease.
+      </p>
+    </div>
+  </main>
+  <StoreFooter />
+</StoreLayout>

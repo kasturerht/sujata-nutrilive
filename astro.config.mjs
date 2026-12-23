@@ -115,6 +115,7 @@ export default defineConfig({
         `${siteUrl}/learn/vitamin-b12-capsules-benefits-and-dosage`,
         `${siteUrl}/faq`,
         `${siteUrl}/reviews`,
+        `${siteUrl}/about`,
         `${siteUrl}/learn/spirulina-skincare-and-haircare-guide`,
         // 🌟 All 16 Active Shopify Products for Google Shopping & GSC Indexing
         `${siteUrl}/product/sujata-spirulina-tablets`,
