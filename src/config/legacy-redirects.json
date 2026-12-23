@@ -68,13 +68,8 @@
     },
     {
       "source": "/about-us",
-      "destination": "/science",
-      "reason": "ShopDeck about page (98 impressions); /science is the brand and lab-proof page"
-    },
-    {
-      "source": "/about",
-      "destination": "/science",
-      "reason": "WooCommerce about page"
+      "destination": "/about",
+      "reason": "ShopDeck about page (98 impressions); points to /about entity page"
     },
     {
       "source": "/testimonials",

@@ -103,7 +103,7 @@ const td = "py-3 px-3";
       <section class={`${card} border-emerald-300 bg-emerald-50/60`}>
         <h2 class={h2}>Key facts</h2>
         <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
-          <div><dt class="text-gray-500">Laboratory</dt><dd class="font-semibold text-gray-900">{report.lab} (NABL accreditation certificate TC-7179)</dd></div>
+          <div><dt class="text-gray-500">Laboratory</dt><dd class="font-semibold text-gray-900">{report.lab} (<a href="https://nabl-india.org/" target="_blank" rel="noopener" class="text-emerald-800 underline">NABL accreditation certificate TC-7179</a>)</dd></div>
           <div><dt class="text-gray-500">Report number and date</dt><dd class="font-semibold text-gray-900">{REPORT_ID}, issued 17 November 2025</dd></div>
           <div><dt class="text-gray-500">Sample tested</dt><dd class="font-semibold text-gray-900">{report.sample}</dd></div>
           <div><dt class="text-gray-500">Original document</dt><dd class="font-semibold"><a href={`${dossier}#page=4`} class="text-emerald-800 underline">Pages 4–5 of the dossier PDF</a></dd></div>

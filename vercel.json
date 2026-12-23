@@ -88,12 +88,7 @@
     },
     {
       "source": "/about-us",
-      "destination": "/science",
-      "permanent": true
-    },
-    {
-      "source": "/about",
-      "destination": "/science",
+      "destination": "/about",
       "permanent": true
     },
     {

@@ -56,7 +56,19 @@ const articleSchema = [
     "inLanguage": "en-IN",
     "mainEntityOfPage": pageUrl,
     "datePublished": "2026-02-25T09:00:00+05:30",
-    "dateModified": new Date().toISOString(),
+    "dateModified": "2026-12-23T12:00:00+05:30",
+    "citation": [
+      {
+        "@type": "ScholarlyArticle",
+        "name": "Spirulina in Clinical Practice: Evidence-Based Human Applications",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18955364/"
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "name": "United States Pharmacopeia safety evaluation of spirulina",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21793723/"
+      }
+    ],
     "author": {
       "@type": "Organization",
       "name": "Sujata Nutrilive Nutrition Research Team",
@@ -276,6 +288,15 @@ const articleSchema = [
             </details>
           ))}
         </div>
+      </section>
+
+      <section class="rounded-2xl border border-emerald-900/40 bg-black/30 p-6 text-xs sm:text-sm text-gray-300 space-y-2 mt-8">
+        <h2 class="text-base font-bold text-white">Scientific &amp; Regulatory References</h2>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/18955364/" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline">Spirulina in Clinical Practice: Evidence-Based Human Applications (PubMed PMID: 18955364)</a></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/21793723/" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline">United States Pharmacopeia Safety Evaluation of Spirulina (PubMed PMID: 21793723)</a></li>
+          <li><a href="https://foscos.fssai.gov.in/" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline">FSSAI FoSCoS License Verification Portal (Brand License: 11526999001381)</a></li>
+        </ul>
       </section>
 
     </div>

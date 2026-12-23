@@ -38,14 +38,12 @@ export const homeFaqs: HomeFaq[] = [
     answer: "It depends on your routine. A capsule gives a fixed amount (500 mg sea buckthorn extract in each Sujata veg capsule) and is easy to carry; juices vary by brand in sugar, preservatives and storage, so read the juice label. Our capsule label lists 0 g sugar per capsule."
   },
   {
-    question: "सी बकथॉर्न क्या है और इसे क्यों लिया जाता है?",
-    answer: "सी बकथॉर्न (Hippophae rhamnoides) ठंडे इलाकों में उगने वाली एक नारंगी बेरी है, जिसे रोज़मर्रा के पोषण के लिए लिया जाता है। सुजाता सी बकथॉर्न के हर वेज कैप्सूल में 500 मि.ग्रा. एक्सट्रैक्ट है; लेबल पर प्रति कैप्सूल ओमेगा 3, 6, 9, विटामिन C और 0 ग्राम शुगर दर्ज है। लेबल के अनुसार दिन में दो बार 1 कैप्सूल, भोजन के बाद लें।",
-    lang: 'hi'
+    question: "What is Sea Buckthorn and why do people take it?",
+    answer: "Sea buckthorn (Hippophae rhamnoides) is an orange berry used for everyday antioxidant nutrition. Each Sujata Sea Buckthorn veg capsule provides 500 mg extract powder with Omega 3, 6 & 9 fatty acids, Vitamin C, E, A, and 0 g sugar per capsule (label dose: 1 capsule twice daily after meals).",
   },
   {
-    question: "स्पिरुलिना म्हणजे काय आणि ते का घेतात?",
-    answer: `स्पिरुलिना (Spirulina) हे एक नैसर्गिक सुपरफूड आहे. सुजाता स्पिरुलिनाच्या लॅब रिपोर्टनुसार (${lab.number}) त्यात ${lab.proteinPct}% प्रथिने (Protein) आणि ${lab.ironMgPerKg} mg/kg नैसर्गिक लोह (Iron) आहे. रोजच्या आहारात वनस्पती प्रथिने वाढवण्यासाठी आणि दिवसभर नैसर्गिक ऊर्जा टिकवण्यासाठी अनेक जण ते घेतात.`,
-    lang: 'mr'
+    question: "What is Spirulina and why is it part of a daily routine?",
+    answer: `Spirulina is a protein-rich blue-green microalga. Per Sujata's NABL report (${lab.number}), our spirulina measures ${lab.proteinPct}% plant protein and ${lab.ironMgPerKg} mg/kg natural iron, supporting everyday nutrition alongside a balanced diet.`,
   },
   {
     question: "How does your 90-Day Satisfaction Return Policy work?",
