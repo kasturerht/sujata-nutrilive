@@ -3,7 +3,7 @@
 import { BRAND_CONFIG, getWhatsAppLink } from '../config/brand';
 ---
 
-<footer class="relative bg-[#050B08] pt-20 pb-24 md:pb-10 font-['Inter'] selection:bg-emerald-500 selection:text-white border-t border-emerald-900/30 overflow-hidden z-10">
+<footer class="relative bg-[#050B08] pt-14 pb-24 md:pb-10 font-['Inter'] selection:bg-emerald-500 selection:text-white border-t border-emerald-900/30 overflow-hidden z-10">
   
   {/* ==========================================
       0. AMBIENT LUXURY GLOWS (Background)
@@ -21,7 +21,7 @@ import { BRAND_CONFIG, getWhatsAppLink } from '../config/brand';
     {/* ==========================================
         PART 1: THE VIP CLUB (Lead Generation Engine)
         ========================================== */}
-    <div class="relative bg-gradient-to-br from-[#0A1A12] to-[#050B08] border border-emerald-900/50 rounded-[2.5rem] p-8 md:p-12 lg:p-16 mb-20 shadow-[0_30px_60px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-10">
+    <div class="relative bg-gradient-to-br from-[#0A1A12] to-[#050B08] border border-emerald-900/50 rounded-[2.5rem] p-6 md:p-10 lg:p-12 mb-12 shadow-[0_30px_60px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
       
       {/* Decorative inner glow */}
       <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top_left,rgba(22,101,52,0.15)_0%,transparent_60%)] pointer-events-none"></div>
@@ -67,7 +67,7 @@ import { BRAND_CONFIG, getWhatsAppLink } from '../config/brand';
     {/* ==========================================
         PART 2: THE DIRECTORY (Brand & Links)
         ========================================== */}
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-6 mb-14">
       
       {/* Column 1: Brand Info (Span 3) */}
       <div class="lg:col-span-3 flex flex-col">
@@ -100,7 +100,7 @@ import { BRAND_CONFIG, getWhatsAppLink } from '../config/brand';
       </div>
 
       {/* Column 2: Pure Formulations Directory (Neural Mesh Internal Linking for Googlebot) */}
-      <div class="lg:col-span-4 flex flex-col">
+      <div class="lg:col-span-3 flex flex-col">
         <h3 class="text-white font-bold text-sm uppercase tracking-widest mb-6">Formulations</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5">
           <ul class="flex flex-col gap-2.5">
@@ -124,27 +124,26 @@ import { BRAND_CONFIG, getWhatsAppLink } from '../config/brand';
         </div>
       </div>
 
-      {/* Column 3: Quick Links (Span 2) */}
-      <div class="lg:col-span-2 flex flex-col">
+      {/* Column 3: Quick Links (Span 3, 2-col grid for balanced footer height) */}
+      <div class="lg:col-span-3 flex flex-col">
         <h3 class="text-white font-bold text-sm uppercase tracking-widest mb-6">Explore</h3>
-        <ul class="flex flex-col gap-3">
-          <li><a href="/track-order" class="text-white font-bold text-xs hover:text-emerald-400 hover:translate-x-1 transition-all inline-block">Track Your Order 🚚</a></li>
-          <li><a href="/quiz" class="text-emerald-400 font-bold text-xs hover:text-white hover:translate-x-1 transition-all inline-block">1-Min Routine Quiz <span class="ml-1 bg-emerald-500/20 text-emerald-300 text-[9px] px-1 py-0.5 rounded uppercase font-black">Quiz</span></a></li>
-          <li><a href="/supplement-calculator" class="text-emerald-400 font-bold text-xs hover:text-white hover:translate-x-1 transition-all inline-block">Supplement Cost Calculator</a></li>
-          <li><a href="/learn" class="text-gray-400 text-xs hover:text-emerald-400 hover:translate-x-1 transition-all inline-block">All Health &amp; Supplement Guides</a></li>
-          <li><a href="/faq" class="text-gray-400 text-xs hover:text-emerald-400 hover:translate-x-1 transition-all inline-block">Frequently Asked Questions</a></li>
-          <li><a href="/reviews" class="text-gray-400 text-xs hover:text-emerald-400 hover:translate-x-1 transition-all inline-block">Lab Trust &amp; Reviews</a></li>
-          <li><a href="/learn/moringa" class="text-gray-400 text-xs hover:text-emerald-400 hover:translate-x-1 transition-all inline-block">Moringa Powder Guide</a></li>
-          <li><a href="/learn/vitamin-b12" class="text-gray-400 text-xs hover:text-emerald-400 hover:translate-x-1 transition-all inline-block">Plant-Based Vitamin B12</a></li>
-          <li><a href="/science" class="text-gray-400 text-xs hover:text-emerald-400 hover:translate-x-1 transition-all inline-block">Science & Lab Reports <span class="ml-1 bg-emerald-500/20 text-emerald-300 text-[9px] px-1 py-0.5 rounded uppercase font-black">PDF</span></a></li>
-          <li><a href="/learn/spirulina-in-marathi" class="text-gray-400 text-xs hover:text-amber-400 hover:translate-x-1 transition-all inline-block">Spirulina in Marathi <span class="text-amber-400 text-[10px]">मराठी</span></a></li>
-          <li><a href="/learn/sea-buckthorn-in-hindi" class="text-gray-400 text-xs hover:text-amber-400 hover:translate-x-1 transition-all inline-block">Sea Buckthorn in Hindi <span class="text-amber-400 text-[10px]">हिंदी</span></a></li>
-          <li><a href="/learn/best-spirulina-brand-in-india" class="text-gray-400 text-xs hover:text-amber-400 hover:translate-x-1 transition-all inline-block">Best Spirulina Guide</a></li>
-          <li><a href="/learn/which-company-sea-buckthorn-is-best" class="text-gray-400 text-xs hover:text-amber-400 hover:translate-x-1 transition-all inline-block">Best Sea Buckthorn Guide</a></li>
-          <li><a href="/learn/spirulina-tablets-vs-capsules-vs-powder" class="text-gray-400 text-xs hover:text-emerald-400 hover:translate-x-1 transition-all inline-block">Tablets vs Capsules Guide <span class="ml-1 bg-emerald-500/20 text-emerald-300 text-[9px] px-1 py-0.5 rounded uppercase font-black">2026</span></a></li>
-          <li><a href="/learn/spirulina-price-in-india-buyers-guide" class="text-gray-400 text-xs hover:text-emerald-400 hover:translate-x-1 transition-all inline-block">Spirulina Price in India Guide</a></li>
-          <li><a href="/learn/sea-buckthorn-capsules-buyers-guide" class="text-gray-400 text-xs hover:text-emerald-400 hover:translate-x-1 transition-all inline-block">Sea Buckthorn Capsules Guide</a></li>
-          <li><a href="/learn/spirulina-side-effects-in-marathi" class="text-gray-400 text-xs hover:text-amber-400 hover:translate-x-1 transition-all inline-block">Spirulina Side Effects <span class="text-amber-400 text-[10px]">मराठी</span></a></li>
+        <ul class="grid grid-cols-2 gap-x-4 gap-y-2.5">
+          <li><a href="/track-order" class="text-white font-bold text-xs hover:text-emerald-400 transition-colors inline-block">Track Order 🚚</a></li>
+          <li><a href="/quiz" class="text-emerald-400 font-bold text-xs hover:text-white transition-colors inline-block">1-Min Quiz</a></li>
+          <li><a href="/supplement-calculator" class="text-emerald-400 font-bold text-xs hover:text-white transition-colors inline-block">Cost Calculator</a></li>
+          <li><a href="/learn" class="text-gray-400 text-xs hover:text-emerald-400 transition-colors inline-block">All Guides</a></li>
+          <li><a href="/faq" class="text-gray-400 text-xs hover:text-emerald-400 transition-colors inline-block">FAQs</a></li>
+          <li><a href="/reviews" class="text-gray-400 text-xs hover:text-emerald-400 transition-colors inline-block">Lab Trust &amp; Reviews</a></li>
+          <li><a href="/science" class="text-gray-400 text-xs hover:text-emerald-400 transition-colors inline-block">Science &amp; PDF</a></li>
+          <li><a href="/learn/moringa" class="text-gray-400 text-xs hover:text-emerald-400 transition-colors inline-block">Moringa Guide</a></li>
+          <li><a href="/learn/vitamin-b12" class="text-gray-400 text-xs hover:text-emerald-400 transition-colors inline-block">Vitamin B12</a></li>
+          <li><a href="/learn/spirulina-in-marathi" class="text-gray-400 text-xs hover:text-amber-400 transition-colors inline-block">Spirulina मराठी</a></li>
+          <li><a href="/learn/sea-buckthorn-in-hindi" class="text-gray-400 text-xs hover:text-amber-400 transition-colors inline-block">Sea Buckthorn हिंदी</a></li>
+          <li><a href="/learn/best-spirulina-brand-in-india" class="text-gray-400 text-xs hover:text-amber-400 transition-colors inline-block">Best Spirulina</a></li>
+          <li><a href="/learn/which-company-sea-buckthorn-is-best" class="text-gray-400 text-xs hover:text-amber-400 transition-colors inline-block">Best Sea Buckthorn</a></li>
+          <li><a href="/learn/spirulina-tablets-vs-capsules-vs-powder" class="text-gray-400 text-xs hover:text-emerald-400 transition-colors inline-block">Tablets vs Capsules</a></li>
+          <li><a href="/learn/spirulina-price-in-india-buyers-guide" class="text-gray-400 text-xs hover:text-emerald-400 transition-colors inline-block">Spirulina Price</a></li>
+          <li><a href="/learn/sea-buckthorn-capsules-buyers-guide" class="text-gray-400 text-xs hover:text-emerald-400 transition-colors inline-block">Sea Buckthorn Guide</a></li>
         </ul>
       </div>
 

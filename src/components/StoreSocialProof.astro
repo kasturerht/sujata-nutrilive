@@ -67,14 +67,15 @@ const socialProofSchema = {
 <!-- 🎯 Google & AI Engine Schema Injection -->
 <script type="application/ld+json" set:html={JSON.stringify(socialProofSchema)} />
 
-<section id="social-proof-engine" class="relative bg-[#FCFBF7] py-20 lg:py-28 font-sans selection:bg-[#166534] selection:text-white border-t border-b border-gray-100 text-[#111827] overflow-hidden z-10">
+<section id="social-proof-engine" class="relative bg-[#FCFBF7] py-12 lg:py-16 font-sans selection:bg-[#166534] selection:text-white border-t border-b border-gray-100 text-[#111827] overflow-hidden z-10">
   
-  <div class="max-w-[92rem] mx-auto px-5 md:px-8 lg:px-12 relative z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
     
+    <div class={videoStories.length === 1 ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center' : ''}>
     <!-- ==========================================
         ZONE 1: CLEAN LUXURY EDITORIAL HEADER
         ========================================== -->
-    <div class="flex flex-col items-center text-center mb-12 sm:mb-16">
+    <div class={videoStories.length === 1 ? 'lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left' : 'flex flex-col items-center text-center mb-10 sm:mb-12'}>
       
       <!-- Verifiable order-count badge (no star rating: see BRAND_CONFIG.trust) -->
       <div class="inline-flex items-center gap-3 mb-4 bg-white px-5 py-2 rounded-full border border-gray-200/70 shadow-sm">
@@ -84,20 +85,27 @@ const socialProofSchema = {
         <span class="text-xs font-bold text-gray-500 uppercase tracking-widest font-sans">since {BRAND_CONFIG.trust.ordersSince}</span>
       </div>
 
-      <h2 class="text-3xl sm:text-5xl lg:text-6xl font-serif font-normal text-[#111827] tracking-tight mb-4">
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-[#111827] tracking-tight mb-4 leading-tight">
         Spirulina Reviews from <span class="italic text-[#166534]">Real Customers.</span>
       </h2>
 
-      <p class="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed font-sans">
+      <p class="text-gray-600 text-sm sm:text-base max-w-xl leading-relaxed font-sans mb-5">
         Unscripted video reviews from verified Sujata buyers about their daily routine. Individual experiences vary.
       </p>
+
+      {videoStories.length === 1 && (
+        <div class="flex flex-wrap justify-center lg:justify-start gap-3">
+          <a href="/reviews" class="inline-flex items-center justify-center rounded-xl bg-[#064E3B] hover:bg-[#166534] text-white text-xs font-bold px-4 py-2.5 transition-colors">Quality &amp; Reviews Hub →</a>
+          <a href="/product/sujata-spirulina-capsules" class="inline-flex items-center justify-center rounded-xl border border-gray-300 text-gray-800 hover:bg-white text-xs font-semibold px-4 py-2.5 transition-colors">Shop Spirulina Capsules</a>
+        </div>
+      )}
 
     </div>
 
     <!-- ==========================================
-        ZONE 2: 4 CLEAN EDITORIAL CARDS (No Khichadi)
+        ZONE 2: EDITORIAL VIDEO CARD(S)
         ========================================== -->
-    <div id="video-stories-track" class={`grid grid-cols-1 gap-6 lg:gap-8 pb-8 mx-auto ${videoStories.length === 1 ? 'max-w-sm' : videoStories.length === 2 ? 'sm:grid-cols-2 max-w-3xl' : 'sm:grid-cols-2 lg:grid-cols-4'}`}>
+    <div id="video-stories-track" class={`grid grid-cols-1 gap-6 lg:gap-8 mx-auto w-full ${videoStories.length === 1 ? 'lg:col-span-6 max-w-md' : videoStories.length === 2 ? 'sm:grid-cols-2 max-w-3xl' : 'sm:grid-cols-2 lg:grid-cols-4'}`}>
       
       {videoStories.map((story) => (
         <div 
@@ -176,6 +184,7 @@ const socialProofSchema = {
         </div>
       ))}
 
+    </div>
     </div>
 
     <!-- ==========================================

@@ -27,7 +27,7 @@ const videos = [
 ];
 ---
 
-<section id="authority-vault" aria-labelledby="founder-heading" class="py-16 md:py-24 bg-[#FAF9F6] text-[#111827] border-t border-gray-200/80 font-sans">
+<section id="authority-vault" aria-labelledby="founder-heading" class="py-12 md:py-16 bg-[#FAF9F6] text-[#111827] border-t border-gray-200/80 font-sans">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
 
     {/* ================= 1. FOUNDER & PROOF ================= */}
@@ -42,7 +42,7 @@ const videos = [
       </p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mb-12 items-start">
 
       {/* Videos (lite facades — iframe injected only on click) */}
       <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -87,8 +87,8 @@ const videos = [
       </div>
 
       {/* Lab report certificate */}
-      <div id="lab-report" class="lg:col-span-5 bg-white rounded-2xl border border-gray-200 shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row lg:flex-col gap-5">
-        <a href={lab.pdfUrl} target="_blank" rel="noopener" class="block shrink-0 sm:w-44 lg:w-full lg:max-w-[260px] lg:mx-auto rounded-lg overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+      <div id="lab-report" class="lg:col-span-5 bg-white rounded-2xl border border-gray-200 shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row gap-5 items-start">
+        <a href={lab.pdfUrl} target="_blank" rel="noopener" class="block shrink-0 w-36 sm:w-40 mx-auto sm:mx-0 rounded-lg overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
           <img
             src="/lab/lilaba-report-LAL-NN-131125023-p1.webp"
             alt={`Lilaba Analytical Laboratories test report ${lab.number}, page 1`}
@@ -147,7 +147,7 @@ const videos = [
         </div>
       </div>
 
-      <div class="lg:col-span-5 bg-[#064E3B] text-white rounded-3xl p-7 sm:p-9 shadow-md">
+      <div class="lg:col-span-5 bg-[#064E3B] text-white rounded-3xl p-7 sm:p-9 shadow-md lg:sticky lg:top-24">
         <span class="text-[10px] font-black uppercase tracking-widest bg-emerald-800/80 text-emerald-200 border border-emerald-500/30 px-3 py-1 rounded-full inline-block mb-6">Risk-Free</span>
         <h3 class="text-2xl font-serif font-normal mb-3 leading-snug">
           90-Day Satisfaction Return.<br/>

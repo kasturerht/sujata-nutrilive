@@ -201,7 +201,7 @@ function getProductBadgeAndBenefit(product: any, currentPrice: number) {
   } else if (t.includes('capsule') && t.includes('spirulina')) {
     purityDifferentiator = "100% Veg Caps • 500mg Pure";
   } else if (t.includes('sea buckthorn')) {
-    purityDifferentiator = "Himalayan • No Added Sugar";
+    purityDifferentiator = "500mg Extract • No Added Sugar";
   } else if (t.includes('combo') || t.includes('bundle')) {
     purityDifferentiator = "Spirulina + Sea Buckthorn";
   }
@@ -220,7 +220,7 @@ function getProductBadgeAndBenefit(product: any, currentPrice: number) {
 ---
 
 <!-- 🛍️ ZONE 2: Core 4 (99% of revenue) + Explore Rail (rest of catalogue). Single SSR render, zero client fetch. -->
-<section id="product-ecosystem" class="pt-7 sm:pt-12 pb-14 md:py-20 bg-[#FBF9F5] text-[#111827] relative">
+<section id="product-ecosystem" class="pt-7 sm:pt-10 pb-12 md:py-14 bg-[#FBF9F5] text-[#111827] relative">
   <div id="bundle-offers" class="absolute -top-24 left-0 w-full pointer-events-none"></div>
   <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-12">
     {/* 1. HEADER */}
@@ -308,20 +308,22 @@ function getProductBadgeAndBenefit(product: any, currentPrice: number) {
 
               {/* In-Card Multi-Variant Pill Selector or Purity Differentiator (Symmetric min-h-[26px]) */}
               {hasMultipleVariants ? (
-                <div class="product-variant-pills flex items-center gap-1 mb-1.5 overflow-x-auto no-scrollbar min-h-[44px]">
+                <div class="product-variant-pills flex flex-wrap items-center gap-1.5 mb-2 min-h-[44px]">
                   {rawVariants.slice(0, 3).map((v: any, vIdx: number) => {
                     const vPrice = parseFloat(v.price?.amount || "0");
                     const vCompare = v.compareAtPrice?.amount ? parseFloat(v.compareAtPrice.amount) : 0;
                     const shortTitle = v.title
-                      .replace(/Tablets/i, 'Tabs')
-                      .replace(/Capsules/i, 'Caps')
-                      .replace(/\(500mg\)/i, '')
-                      .replace(/\(30 Days\)/i, '')
+                      .replace(/Spirulina\s+/ig, '')
+                      .replace(/Sea Buckthorn\s+/ig, '')
+                      .replace(/Tablets/ig, 'Tabs')
+                      .replace(/Capsules/ig, 'Caps')
+                      .replace(/\(500mg\)/ig, '')
+                      .replace(/\(30 Days\)/ig, '')
                       .trim();
                     return (
                       <button 
                         type="button" 
-                        class="variant-pill-btn group/pill h-11 min-w-[44px] flex items-center justify-center shrink-0 cursor-pointer touch-manipulation"
+                        class="variant-pill-btn group/pill min-h-[36px] flex items-center justify-center shrink-0 cursor-pointer touch-manipulation"
                         aria-pressed={vIdx === 0 ? 'true' : 'false'}
                         data-variant-id={v.id}
                         data-price={vPrice}
