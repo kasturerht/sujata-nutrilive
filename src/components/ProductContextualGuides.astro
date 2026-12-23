@@ -1,0 +1,96 @@
+---
+// src/components/ProductContextualGuides.astro
+// Handle-specific contextual internal links from Product Pages to /learn/* guides & /supplement-calculator.
+// Strictly isolated by product ingredient so Shilajit links never appear on Spirulina/Sea Buckthorn PDPs.
+interface Props {
+  handle: string;
+}
+
+const { handle = '' } = Astro.props;
+const h = handle.toLowerCase();
+
+interface GuideLink {
+  href: string;
+  label: string;
+  tag: string;
+}
+
+let links: GuideLink[] = [];
+
+if (h.includes('combo')) {
+  links = [
+    { href: '/learn/spirulina-and-sea-buckthorn-together', label: 'How to Take Spirulina & Sea Buckthorn Together', tag: 'Dosage' },
+    { href: '/learn/best-spirulina-brand-in-india', label: 'Best Spirulina Brand in India (NABL Comparison)', tag: 'Lab Proof' },
+    { href: '/learn/sea-buckthorn-capsules-buyers-guide', label: 'Sea Buckthorn 500 mg Capsules Buyer Guide', tag: 'Guide' },
+    { href: '/supplement-calculator', label: 'Calculate Your ₹/Day Routine Cost & 10% UPI Savings', tag: 'Calculator' },
+  ];
+} else if (h.includes('spirulina') && (h.includes('tablet') || h.includes('capsule') || h.includes('powder'))) {
+  links = [
+    { href: '/learn/how-to-take-spirulina', label: 'How to Take Spirulina: Dosage & Timing', tag: 'Dosage' },
+    { href: '/learn/spirulina-tablets-vs-capsules-vs-powder', label: 'Spirulina Tablets vs Capsules vs Powder', tag: 'Compare' },
+    { href: '/learn/spirulina-in-marathi', label: 'Spirulina in Marathi (फायदे, डोस व किंमत)', tag: 'मराठी' },
+    { href: '/learn/spirulina-in-hindi', label: 'Spirulina in Hindi (फायदे, खुराक व कीमत)', tag: 'हिंदी' },
+    { href: '/supplement-calculator', label: 'Daily Supplement Cost & Dosage Calculator', tag: 'Calculator' },
+    { href: '/science', label: 'Inspect NABL Lab Report #LAL-NN-131125023', tag: 'Lab PDF' },
+  ];
+} else if (h.includes('sea-buckthorn')) {
+  links = [
+    { href: '/learn/sea-buckthorn-capsules-buyers-guide', label: 'Sea Buckthorn Capsules: Uses, Dosage & Price', tag: 'Guide' },
+    { href: '/learn/sea-buckthorn-benefits-uses', label: 'Sea Buckthorn Benefits & Daily Uses', tag: 'Benefits' },
+    { href: '/learn/sea-buckthorn-benefits-for-skin', label: 'Sea Buckthorn for Skin & Antioxidant Nutrition', tag: 'Skin' },
+    { href: '/learn/sea-buckthorn-in-hindi', label: 'Sea Buckthorn in Hindi (सी बकथॉर्न के फायदे)', tag: 'हिंदी' },
+    { href: '/learn/sea-buckthorn-in-marathi', label: 'Sea Buckthorn in Marathi (सी बकथॉर्न माहिती)', tag: 'मराठी' },
+    { href: '/supplement-calculator', label: 'Daily Supplement Cost & Dosage Calculator', tag: 'Calculator' },
+  ];
+} else if (h.includes('moringa')) {
+  links = [
+    { href: '/learn/moringa', label: 'Moringa Powder Benefits, Uses & Price in India', tag: 'Guide' },
+    { href: '/learn/moringa-powder-side-effects-and-dosage', label: 'Moringa Powder Dosage & Safety Checklist', tag: 'Dosage' },
+    { href: '/learn/moringa-powder-in-hindi', label: 'Moringa Powder in Hindi (मोरिंगा के फायदे)', tag: 'हिंदी' },
+    { href: '/learn/moringa-powder-in-marathi', label: 'Moringa Powder in Marathi (शेवग्याची पावडर)', tag: 'मराठी' },
+    { href: '/supplement-calculator', label: 'Daily Supplement Cost & Dosage Calculator', tag: 'Calculator' },
+  ];
+} else if (h.includes('b12')) {
+  links = [
+    { href: '/learn/vitamin-b12', label: 'Plant-Based Vitamin B12 Capsules Guide', tag: 'Guide' },
+    { href: '/learn/vitamin-b12-capsules-benefits-and-dosage', label: 'Vitamin B12 Capsules Benefits & Dosage', tag: 'Dosage' },
+    { href: '/learn/vitamin-b12-in-hindi', label: 'Vitamin B12 in Hindi (शाकाहारी कैप्सूल)', tag: 'हिंदी' },
+    { href: '/learn/vitamin-b12-in-marathi', label: 'Vitamin B12 in Marathi (शाकाहारी कॅप्सूल)', tag: 'मराठी' },
+    { href: '/supplement-calculator', label: 'Daily Supplement Cost & Dosage Calculator', tag: 'Calculator' },
+  ];
+} else if (h.includes('shilajit')) {
+  links = [
+    { href: '/learn/shilajit', label: 'Sujata Shilajit Capsules: Benefits, Dosage & Price', tag: 'Guide' },
+    { href: '/learn/shilajit-capsules-benefits-and-price', label: 'Shilajit Capsules Purity Checklist & Price', tag: 'Compare' },
+    { href: '/learn/shilajit-in-hindi', label: 'Shilajit in Hindi (शिलाजीत कैप्सूल जानकारी)', tag: 'हिंदी' },
+    { href: '/learn/shilajit-in-marathi', label: 'Shilajit in Marathi (शिलाजीत कॅप्सूल माहिती)', tag: 'मराठी' },
+  ];
+} else {
+  links = [
+    { href: '/learn/spirulina-skincare-and-haircare-guide', label: 'Spirulina Skincare & Haircare Routine Guide', tag: 'Routine' },
+    { href: '/faq', label: 'Frequently Asked Questions (Shipping, COD & Returns)', tag: 'FAQ' },
+    { href: '/about', label: 'About Sujata Nutrilive Agrotech (Nashik)', tag: 'About' },
+  ];
+}
+---
+{links.length > 0 && (
+  <section aria-label="Related Ingredient Guides" class="w-full bg-[#FAF9F6] border-t border-gray-200/70 py-10 px-4 sm:px-6 lg:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        <div>
+          <span class="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#166534] block mb-1">Research &amp; Dosage Guides</span>
+          <h2 class="text-xl sm:text-2xl font-serif text-[#111827]">Read Before You Start Your Routine</h2>
+        </div>
+        <a href="/learn" class="text-xs font-bold text-[#166534] hover:underline">Browse All Guides →</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {links.map((item) => (
+          <a href={item.href} class="flex items-center justify-between gap-3 rounded-2xl border border-gray-200/90 bg-white px-4 py-3.5 hover:border-[#166534] hover:bg-emerald-50/40 transition-colors">
+            <span class="text-xs sm:text-sm font-semibold text-[#111827] leading-snug">{item.label}</span>
+            <span class="shrink-0 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-[#166534] border border-emerald-200/70">{item.tag}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

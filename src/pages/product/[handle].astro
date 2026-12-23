@@ -4,6 +4,7 @@ import StoreHeader from '../../components/StoreHeader.astro';
 import StoreFooter from '../../components/StoreFooter.astro';
 import JudgeMeReviews from '../../components/JudgeMeReviews.astro';
 import StoreRelatedFormulations from '../../components/StoreRelatedFormulations.astro';
+import ProductContextualGuides from '../../components/ProductContextualGuides.astro';
 import { BRAND_CONFIG, getWhatsAppLink } from '../../config/brand';
 import { getJudgeMeSsrData, parseJudgeMeRating } from '../../lib/judgeme-ssr';
 import { resolveDynamicProductEntity } from '../../lib/product-entity-resolver';
@@ -2711,6 +2712,9 @@ function getVariantDetails(title: string, numericPrice: number, productTitleStr:
       initialWidgetHtml={judgeMeWidgetHtml}
     />
   )}
+
+  {/* 📚 CONTEXTUAL INGREDIENT GUIDES & CALCULATOR (SEO Internal Linking, Google Ads Safe) */}
+  <ProductContextualGuides handle={handle || ''} />
 
   {/* 🧬 NEURAL MESH CROSS-LINKING ENGINE (Related Formulations Grid for Googlebot & Shoppers) */}
   <StoreRelatedFormulations currentHandle={handle} />
