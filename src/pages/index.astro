@@ -120,17 +120,17 @@ if (catalogUnavailable) {
   {/* 🌟 1. SINGLE STATIC HERO (the page's only H1) */}
   <StoreHero products={products} />
 
-  {/* NABL lab proof + capsule combo offer: balanced 2-col desktop split, zero dead white space */}
-  <section class="w-full bg-[#FAF9F6] border-b border-gray-200/70 py-6 sm:py-8 px-4 sm:px-6 lg:px-12">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-      <div class="lg:col-span-5 bg-white rounded-3xl border border-gray-200/80 p-5 sm:p-6 shadow-sm">
-        <span class="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#166534] bg-emerald-50 border border-emerald-200/70 rounded-full px-3 py-1 mb-3">
+  {/* NABL lab proof + capsule combo offer: balanced 2-col desktop split, compact on mobile */}
+  <section class="w-full bg-[#FAF9F6] border-b border-gray-200/70 py-4 sm:py-8 px-3.5 sm:px-6 lg:px-12">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
+      <div class="lg:col-span-5 bg-white rounded-2xl sm:rounded-3xl border border-gray-200/80 p-4 sm:p-6 shadow-sm">
+        <span class="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#166534] bg-emerald-50 border border-emerald-200/70 rounded-full px-3 py-1 mb-2.5">
           ✓ Verified NABL &amp; FSSAI Evidence
         </span>
-        <h2 class="text-xl sm:text-2xl font-serif text-[#111827] leading-snug mb-2">
+        <h2 class="text-lg sm:text-2xl font-serif text-[#111827] leading-snug mb-2">
           Lab-Tested Spirulina &amp; Sea Buckthorn Daily Routine
         </h2>
-        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+        <p class="hidden sm:block text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
           Every Sujata spirulina batch is backed by NABL report <strong>#LAL-NN-131125023</strong> (62.39% protein, 290.89 mg/kg iron) and FSSAI Central License 11526999001381.
         </p>
         <div class="flex flex-wrap gap-2">
@@ -139,7 +139,7 @@ if (catalogUnavailable) {
           <a href="/quiz" class="inline-flex items-center justify-center rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-50 text-xs font-semibold px-3.5 py-2 transition-colors">1-Min Quiz</a>
         </div>
       </div>
-      <div class="lg:col-span-7 [&_.learn-buy-card]:my-0">
+      <div class="lg:col-span-7 [&_.learn-buy-card]:my-0 [&>aside]:shadow-sm">
         <LearnLabComboCard lang="en" placement="home-top" />
       </div>
     </div>
