@@ -143,7 +143,7 @@ import { BRAND_CONFIG, getWhatsAppLink } from '../config/brand';
   
   <aside 
     id="mobile-nav-drawer" 
-    class="fixed top-0 left-0 bottom-0 z-[250] w-[88vw] sm:w-[380px] max-w-full h-[100dvh] bg-[#022C22] text-white shadow-[25px_0_60px_rgba(0,0,0,0.75)] transform -translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col justify-between lg:hidden border-r border-emerald-500/20 font-sans"
+    class="fixed top-0 left-0 bottom-0 z-[250] w-[88vw] sm:w-[380px] max-w-full h-[100dvh] bg-[#022C22] text-white invisible pointer-events-none transform -translate-x-full transition-[transform,visibility] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col justify-between lg:hidden border-r border-emerald-500/20 font-sans"
     aria-label="Mobile Navigation"
   >
     {/* 1. Header (Pinned Top) */}
@@ -500,8 +500,8 @@ import { BRAND_CONFIG, getWhatsAppLink } from '../config/brand';
       if (!menuDrawer || !menuOverlay) return;
       menuOverlay.classList.remove('opacity-0', 'pointer-events-none');
       menuOverlay.classList.add('opacity-100', 'pointer-events-auto');
-      menuDrawer.classList.remove('-translate-x-full');
-      menuDrawer.classList.add('translate-x-0');
+      menuDrawer.classList.remove('-translate-x-full', 'invisible', 'pointer-events-none');
+      menuDrawer.classList.add('translate-x-0', 'shadow-[25px_0_60px_rgba(0,0,0,0.75)]');
       document.body.style.overflow = 'hidden';
       (window as any).sujataOverlay?.opened('menu', hideMenu);
     };
@@ -510,8 +510,8 @@ import { BRAND_CONFIG, getWhatsAppLink } from '../config/brand';
       if (!menuDrawer || !menuOverlay) return;
       menuOverlay.classList.remove('opacity-100', 'pointer-events-auto');
       menuOverlay.classList.add('opacity-0', 'pointer-events-none');
-      menuDrawer.classList.remove('translate-x-0');
-      menuDrawer.classList.add('-translate-x-full');
+      menuDrawer.classList.remove('translate-x-0', 'shadow-[25px_0_60px_rgba(0,0,0,0.75)]');
+      menuDrawer.classList.add('-translate-x-full', 'invisible', 'pointer-events-none');
       document.body.style.overflow = '';
     };
 
